@@ -59,7 +59,12 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.25
+# publish_dist.py writes the dist README's version sentence from it. 0.3.26
+# (2026-11-30, serial 150) says how a writer names and refuses element files: the id tail is
+# the id's last eight code points, cut from the id with its dashes removed when that cut begins
+# with `-` or holds `--`; an id whose `<id>.json` is not one file name a world file's name check
+# passes is not written; two elements of one type whose file names are one name once folded are
+# not written; this lint names no files and gained no check. 0.3.25
 # (2026-11-25, serial 148) says an element file in which an object or array sits more than 200
 # levels deep is not read, `too_deep`; this lint counts the depth itself (_too_deep). 0.3.24
 # (2026-11-14, serial 128) says a multi-link names each element once: a reader served a
@@ -70,7 +75,7 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.25"
+FORMAT_VERSION = "0.3.26"
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS
