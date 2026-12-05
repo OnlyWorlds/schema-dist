@@ -1039,7 +1039,7 @@
       "field": "parent_narrative",
       "page": "profiles/message.md",
       "line": 16,
-      "quote": "| `parent_narrative` | the message this one answers; a thread is the chain of these |"
+      "quote": "| `parent_narrative` | the message this one answers or, for a line in a room, the board entry it hangs under (the room profile); a thread is the chain of these |"
     },
     {
       "row": "room-line",
@@ -1060,7 +1060,7 @@
       "field": "parent_narrative",
       "page": "profiles/message.md",
       "line": 16,
-      "quote": "| `parent_narrative` | the message this one answers; a thread is the chain of these |"
+      "quote": "| `parent_narrative` | the message this one answers or, for a line in a room, the board entry it hangs under (the room profile); a thread is the chain of these |"
     }
   ],
   "tables": {

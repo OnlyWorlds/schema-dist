@@ -6,7 +6,8 @@
     "mark: x_room_of, the id of the world or the sitting the room belongs to; a room element carries it, a lore element never does.",
     "item: x_room_item, written only on a Take, the id of the work item the take is on; it makes nothing a room element, the pair and the mark do.",
     "cases: element gives type, supertype and x_room_of as a body might carry them, or is a value that is not an object (null, a list, a string), which is no room element; in_room is what isRoomElement must answer: the pair AND the mark. A case's note, where one is given, is prose for the reader of the fixture, never an input.",
-    "talk_cases: each element is a Narrative as a body carries it, with its links; only a line in the room (the pair narrative + Message and the mark) is in a talk on an element, so any other element (a Message without the mark, a board entry) is in none; talks is every talk on an element the line is in, each {type, id}: an id in objects as object, an id in constructs as construct, read from the line alone, compared as a set; an entry that is not a string, or is empty once trimmed of White_Space (the room profile's set), names no element, a field that is not a list names none, and every other entry is an id read as written, a space left on it included, never folded to lowercase. No other field puts a line in a talk on an element: characters are its recipients, and a work item it hangs on (the report profile's anchor) is no talk on an element."
+    "talk_cases: each element is a Narrative as a body carries it, with its links; only a line in the room (the pair narrative + Message and the mark) is in a talk on an element, so any other element (a Message without the mark, a board entry) is in none; talks is every talk on an element the line is in, each {type, id}: an id in objects as object, an id in constructs as construct, compared as a set; an entry that is not a string, or is empty once trimmed of White_Space (the room profile's set), names no element, a field that is not a list names none, and every other entry is an id read as written, a space left on it included, never folded to lowercase. No other field names an element for such a talk: characters are its recipients, and a work item it hangs on is no talk on an element. Each case's world is its element alone, but for the one case that also gives elements, the other elements the reader holds (the work item its relations names), and work_items, the work items the line hangs on, read as hang_cases reads them.",
+    "hang_cases: each case is a small world, elements, the elements a reader holds in the order given; want lists every line in it (a room element with the pair narrative + Message), each {line, talks, sitting}, and an element not listed is no line. talks is every talk the line is in, each {type, id} compared as a set: board for a board entry its parent_narrative names, work_item for a work item its relations names, object and construct as in talk_cases, and the same for everything its chain of parent_narrative reaches (the climb). An id in relations names a work item only when the reader holds an element with that id that is a Relation with the pair relation + Work item and the mark; parent_narrative names a board entry only when the reader holds an element with that id that is a board entry (the pair narrative + Board and the mark). The climb is the message profile's thread walk: it goes up through every parent the reader holds, a line or not, and ends at a parent_narrative that is not a string, at an id already visited, and at a parent the reader does not hold; an element on it that is no line is walked through and is in no talk. sitting is the id of the sitting the line's x_room_of names when the reader holds that sitting (the pair event + Sitting and the mark), and null otherwise, its parent's sitting never carried to it; created_at never places a line."
   ],
   "pairs": [
     {
@@ -542,7 +543,7 @@
     },
     {
       "name": "a-line-beside-a-work-item-is-still-in-the-talk-on-the-object-it-names",
-      "note": "Its relations names a work item. Whatever field a tool reads as the work item a line hangs on, the line is in the talk on the Object as well, and the work item is no talk on an element.",
+      "note": "Its relations names a work item, which the reader holds (elements): the line hangs on the work item (work_items) and is in the talk on the Object as well, and the work item is no talk on an element.",
       "element": {
         "id": "019a8b00-0000-7000-8000-000000000104",
         "type": "narrative",
@@ -560,6 +561,18 @@
           "type": "object",
           "id": "019a8b00-0000-7000-8000-000000000201"
         }
+      ],
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000000000221",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "work_items": [
+        "019a8b00-0000-7000-8000-000000000221"
       ]
     },
     {
@@ -716,6 +729,1113 @@
         ]
       },
       "talks": []
+    }
+  ],
+  "hang_cases": [
+    {
+      "name": "a-line-whose-parent-is-a-board-entry-hangs-on-the-entry",
+      "note": "parent_narrative on a line names the line it answers, or the board entry it hangs under: here a board entry, so the line is in the entry's talk.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510101",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "orange",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510102",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510101"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510102",
+          "talks": [
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001510101"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-reply-to-a-line-on-a-work-item-is-in-the-work-items-talk",
+      "note": "The reply names nothing; its parent names the work item in relations, and the climb puts the reply in the work item's talk too.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510201",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510202",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510201"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510203",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510202"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510202",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510201"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001510203",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510201"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-reply-to-a-line-naming-an-object-is-in-the-objects-talk",
+      "note": "The Object is not among the elements: an id in objects is an Object's, read without a look-up (the talk on an element). The reply names nothing and is in the Object's talk by its parent.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510302",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001510301"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510303",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510302"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510302",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510301"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001510303",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510301"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-reply-under-a-line-under-a-board-entry-is-in-the-entrys-talk",
+      "note": "The reply's chain of parents reaches the line, then the entry, so the reply is in the entry's talk; it cannot name the entry itself, since parent_narrative holds its parent.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510401",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "orange",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510402",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510401"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510403",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510402"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510402",
+          "talks": [
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001510401"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001510403",
+          "talks": [
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001510401"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-reply-naming-a-work-item-of-its-own-under-a-line-on-another-is-in-both-talks",
+      "note": "The reply names the second work item in its relations and answers a line on the first: it is in the talk of everything it names and of everything its chain of parents reaches, so in both. A reader that lets a line's own work item stand in for its parent's answers the second alone.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510501",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510502",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510503",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510501"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510504",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510503",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510502"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510503",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510501"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001510504",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510502"
+            },
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510501"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "the-climb-ends-at-a-parent-the-reader-does-not-hold",
+      "note": "The line's parent_narrative names an id the reader does not hold: the climb ends there, and each line is in the talks reached so far, the reply in its own Object's talk and in its parent's.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510603",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-0000015106ff",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001510601"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510604",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510603",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001510602"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510603",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510601"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001510604",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510602"
+            },
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510601"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "the-climb-stops-at-an-id-already-visited",
+      "note": "Two lines name each other as parent, and a third answers one of them: each climb stops at an id it has already visited, as the message profile's thread walk does, and every line is in the talks its chain reached before the stop.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510701",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510704",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510705",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001510702"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510705",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510704",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510701"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510706",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001510704",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001510703"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510704",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510702"
+            },
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510701"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001510705",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510701"
+            },
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510702"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001510706",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510703"
+            },
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510702"
+            },
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001510701"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-lore-relation-in-relations-is-no-work-item",
+      "note": "The id in relations is a Relation with no room mark and another supertype: no work item, so the line hangs on nothing.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510801",
+          "type": "relation",
+          "supertype": "Alliance"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510802",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510801"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510802",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-take-in-relations-is-no-work-item",
+      "note": "The id in relations is a room Relation, a Take, which holds a work item's id in x_room_item: a Take is no work item, and a reader does not follow x_room_item to one, so the line hangs on nothing.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510901",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510902",
+          "type": "relation",
+          "supertype": "Take",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "x_room_item": "019a8b00-0000-7000-8000-000001510901"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510903",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510902"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510903",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "an-id-in-relations-the-reader-does-not-hold-names-nothing",
+      "note": "Whether an id in relations is a work item is known only by looking it up; this one the reader does not hold, so the line hangs on nothing.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510a01",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510aff"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510a01",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-work-item-without-the-mark-is-no-anchor-for-a-line",
+      "note": "The id in relations is a Relation with the supertype Work item and no room mark: for a line it is no anchor (a reader of reports reads such a work item for a report, and that reading stays the report's).",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510b01",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510b02",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001510b01"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510b02",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-marked-with-a-sitting-was-said-in-it",
+      "note": "x_room_of holds the sitting's id: the line was said in that sitting.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510c01",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:00:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510c02",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001510c01",
+          "created_at": "2026-12-05T09:30:00Z"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510c02",
+          "talks": [],
+          "sitting": "019a8b00-0000-7000-8000-000001510c01"
+        }
+      ]
+    },
+    {
+      "name": "a-line-marked-with-the-world-is-in-no-sitting-whenever-it-was-said",
+      "note": "x_room_of holds the world's id: the line was said in the world's room and in no sitting, though its created_at falls between the first sitting's and the next one's. Nothing of time places a line.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510d01",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:00:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510d02",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T10:00:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510d03",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:30:00Z"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510d03",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-marked-with-a-sitting-the-room-does-not-hold-is-in-no-sitting",
+      "note": "x_room_of holds an id that is no sitting the reader holds: the line is in no sitting, though its created_at falls after the one sitting's start.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510e01",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:00:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510e02",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001510eff",
+          "created_at": "2026-12-05T09:30:00Z"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510e02",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-in-a-sitting-naming-an-object-is-in-both-talks",
+      "note": "The line names an Object and is marked with the sitting: it is in the talk on the Object and, by its mark, in its sitting's talk, both.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001510f01",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:00:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001510f03",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001510f01",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001510f02"
+          ],
+          "created_at": "2026-12-05T09:30:00Z"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001510f03",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001510f02"
+            }
+          ],
+          "sitting": "019a8b00-0000-7000-8000-000001510f01"
+        }
+      ]
+    },
+    {
+      "name": "a-line-that-names-nothing-hangs-on-nothing-and-is-placed-by-its-mark",
+      "note": "Neither line names anything: each hangs on nothing, the first, marked with the world, is in no sitting, and the second, marked with the sitting, was said in it.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511001",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:00:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511002",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:10:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511003",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001511001",
+          "created_at": "2026-12-05T09:20:00Z"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511002",
+          "talks": [],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001511003",
+          "talks": [],
+          "sitting": "019a8b00-0000-7000-8000-000001511001"
+        }
+      ]
+    },
+    {
+      "name": "a-reply-marked-with-the-world-under-a-line-in-a-sitting-is-in-no-sitting",
+      "note": "The line was said in the sitting and names an Object; the reply under it is marked with the world. The climb puts the reply in the Object's talk, and it does not carry the sitting: a sitting's talk is by the mark alone, so the reply is in no sitting.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511101",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "created_at": "2026-12-05T09:00:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511103",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001511101",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001511102"
+          ],
+          "created_at": "2026-12-05T09:10:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511104",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511103",
+          "created_at": "2026-12-05T09:20:00Z"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511103",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001511102"
+            }
+          ],
+          "sitting": "019a8b00-0000-7000-8000-000001511101"
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001511104",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001511102"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-reply-whose-parent-is-a-report-under-a-board-entry-is-in-the-entrys-talk",
+      "note": "The line's parent is a report (a room element, no line) whose parent is a board entry: the chain goes up through every parent the reader holds, as the message profile's thread walk does, so the line is in the entry's talk; the report is walked through and is in no talk.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511201",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "orange",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511202",
+          "type": "narrative",
+          "supertype": "Report",
+          "subtype": "completed",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511201"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511203",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511202"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511203",
+          "talks": [
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001511201"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-reply-whose-parent-is-a-lore-message-under-a-line-on-a-work-item-is-in-its-talk",
+      "note": "The reply's parent is a Message without the room mark (lore, no line) whose parent is a line on a work item, and the lore Message names an Object of its own: the chain walks through it to that line, so the reply is in the work item's talk, and not in the Object's, since only a line on the chain adds what it names; the lore Message is no line and is in no talk.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511301",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511302",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001511301"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511303",
+          "type": "narrative",
+          "supertype": "Message",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511302",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001511305"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511304",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511303"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511302",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001511301"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001511304",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001511301"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-reply-whose-parent-is-a-note-under-a-board-entry-is-in-the-entrys-talk",
+      "note": "The line's parent is a Note whose parent is a board entry: the chain walks through the Note, so the line is in the entry's talk.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511401",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "orange",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511402",
+          "type": "narrative",
+          "supertype": "Note",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511401"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511403",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511402"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511403",
+          "talks": [
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001511401"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-board-without-the-mark-as-parent-is-no-anchor",
+      "note": "The line's parent is a Narrative with the supertype Board and no room mark: lore, no board entry, so the line hangs on nothing.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511501",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "orange"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511502",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511501"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511502",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-chain-four-lines-deep-is-in-the-talk-its-first-line-hangs-on",
+      "note": "Four lines, each answering the one before, the first on a work item: every one of them is in the work item's talk, however far its chain goes.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511601",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511602",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001511601"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511603",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511602"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511604",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511603"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511605",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511604"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511602",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001511601"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001511603",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001511601"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001511604",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001511601"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001511605",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001511601"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-mark-naming-a-sitting-without-the-mark-names-no-sitting",
+      "note": "The line's mark holds the id of an Event with the supertype Sitting that carries no room mark: lore, no sitting the room holds, so the line is in no sitting.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511701",
+          "type": "event",
+          "supertype": "Sitting",
+          "subtype": "open",
+          "created_at": "2026-12-05T09:00:00Z"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511702",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001511701",
+          "created_at": "2026-12-05T09:30:00Z"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511702",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-mark-naming-a-held-work-item-names-no-sitting",
+      "note": "The line's mark holds the id of a work item the reader holds: no sitting, so the line is in no sitting, and it is in no talk on the work item, since its relations name none.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511801",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511802",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001511801"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511802",
+          "talks": [],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-work-item-last-of-two-in-relations-is-an-anchor",
+      "note": "relations holds a lore Relation, then a work item: each entry is read for itself, so the line hangs on the work item.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511901",
+          "type": "relation",
+          "supertype": "Alliance"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511902",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511903",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001511901",
+            "019a8b00-0000-7000-8000-000001511902"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511903",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001511902"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-under-a-board-entry-under-a-board-entry-is-in-both-talks",
+      "note": "The line's parent is a board entry whose own parent is another board entry: the chain walks on past the first entry, so the line is in the talk of both, as it is in the thread of both.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001511a01",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "orange",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511a02",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "green",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511a01"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001511a03",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001511a02"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001511a03",
+          "talks": [
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001511a02"
+            },
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001511a01"
+            }
+          ],
+          "sitting": null
+        }
+      ]
     }
   ]
 }

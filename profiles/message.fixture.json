@@ -10,7 +10,7 @@
     "mark: readMarkOf(relations, character, members): of the Read relations given, the id of the reader's mark: actor the reader, written by the reader's own hand (the sender rule on actor: verified) or carrying no created_by at all (a folder, an export: no hand to check), and, where it carries changed_by, last changed by its creator (changed_by equal to created_by; a changed_by with no created_by beside it is ignored); the newest updated_at when there are several, whatever their order in the list; null when the reader has none, and always null for an empty character id. keyless true is a body served without a credential (the keyless public reader, served no created_by or changed_by): no mark counts there, so readMarkOf(relations, characterId, members, { keyless }) is null; a case without keyless has a credential, or is a folder.",
     "order: created_at, read as an instant (an offset and a fraction of a second count; a time with no offset is UTC) in the one form the page gives, matched whole, every part in its range, a year any four of the digits 0 to 9 from 0000 on the Gregorian calendar run on in both directions (the leap rule on the year's number as written, so 0000 is a leap year), and a fraction counted to its sixth digit, and two at the same instant keep the order of the list given (the server's list order); a created_at that cannot be read as a date and time (absent, null, 09:61, a word) comes after every readable one, in the order of the list given.",
     "unread: unreadFor(messages, reader, read_mark, members) for reader: messages only (a Note never), addressed to the reader, not sent by the reader, not on the mark; as ids in created_at order; read_mark null is a reader with no mark. Sent by the reader: a message with no created_by key (a folder, an export) is the reader's own when its narrator is the reader; one with created_by is the reader's own only when senderStatus against members is verified (a mismatch, an author off the list, no members list: unread for the Character it claims). A case without members reads the world's members; members null is a reader with no members list.",
-    "thread: every message whose chain of parent_narrative reaches root, the root included, as ids in created_at order; a parent_narrative that is not a string (a number, null, an object) ends the chain there.",
+    "thread: every message whose chain of parent_narrative reaches root, the root itself only when it is a message (a board entry as the root is not in its own thread), as ids in created_at order; a parent_narrative that is not a string (a number, null, an object) ends the chain there.",
     "edited: editedBy(message, members) as {edited, by}: edited is true when the message carries changed_by and it is not equal to its created_by (an absent created_by is never equal; null is the owner on both); by is the Character of the changed_by membership on members, null when it plays none, is off the list, or there is no list, and null whenever edited is false. The sender's answer never changes for an edit.",
     "note: noteOf(notes, character, members) is line: of the narratives given, the id of the Character's line: a Note (note_pair, trimmed and folded like pair) whose narrator is the character, neither hidden (hidden true) nor proposed (x_review_proposed an object), and in its author's hand (no created_by key: trusted, a folder; with created_by: senderStatus verified); the newest by the order above whose created_at can be read, or the last in the list when none can; null when there is none. A case without members reads the world's members.",
     "Every case has a kind and a name; a reader dispatches on kind. A case's note is prose for the reader of the fixture, never an input. A body, a read mark or an entry of a list that is not an object (null, a list, a string, a number, true or false) is no element: each kind's reader answers for it as for a body that is not a message and holds none of the fields, never fails, and passes over such an entry in a list."
@@ -4063,6 +4063,123 @@
       ],
       "reader": "019a3b10-0000-7000-8000-0000000000a1",
       "mark": "019a3b10-0000-7000-8000-0000000000d0"
+    },
+    {
+      "kind": "thread",
+      "name": "thread-of-a-board-entry-holds-the-messages-under-it-not-the-entry",
+      "note": "The root is a board entry, a room Narrative that is no message: its thread is the messages whose chain of parents reaches it, a line on the entry and a reply under that line, and not the entry itself, since a thread holds messages.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000000f51",
+          "type": "narrative",
+          "supertype": "Board",
+          "subtype": "orange",
+          "name": "Entry",
+          "story": "",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a2"
+          ],
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "created_at": "2026-12-05T09:00:00Z"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-000000000f52",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message f52",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a1",
+          "characters": [],
+          "parent_narrative": "019a3b10-0000-7000-8000-000000000f51",
+          "created_at": "2026-12-05T09:01:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-000000000f53",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message f53",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "characters": [],
+          "parent_narrative": "019a3b10-0000-7000-8000-000000000f52",
+          "created_at": "2026-12-05T09:02:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "root": "019a3b10-0000-7000-8000-000000000f51",
+      "thread": [
+        "019a3b10-0000-7000-8000-000000000f52",
+        "019a3b10-0000-7000-8000-000000000f53"
+      ]
+    },
+    {
+      "kind": "addressed",
+      "name": "addressed-a-reply-with-no-recipients-is-to-everyone",
+      "note": "A reply's characters are its recipients as on any message: empty, it is addressed to every member, whoever its parent was addressed to.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000000f54",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message f54",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a1",
+        "characters": [],
+        "parent_narrative": "019a3b10-0000-7000-8000-000000000f52",
+        "created_at": "2026-12-05T09:03:00Z"
+      },
+      "character": "019a3b10-0000-7000-8000-0000000000a3",
+      "addressed": true
+    },
+    {
+      "kind": "thread",
+      "name": "thread-lists-messages-only-a-report-under-the-root-is-walked-through",
+      "note": "Under the root message is a report (the report profile's pair and the room's mark), and under the report a message: the walk goes up through the report to the root, so the last message is in the root's thread, and the report is no message and is not listed. A thread lists messages only, the root and everything under it alike.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000000f55",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message f55",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a1",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a2"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-05T10:00:00Z"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-000000000f56",
+          "type": "narrative",
+          "supertype": "Report",
+          "subtype": "handed in",
+          "name": "Report f56",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a3b10-0000-7000-8000-000000000f55",
+          "created_at": "2026-12-05T10:01:00Z"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-000000000f57",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message f57",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a1",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a2"
+          ],
+          "parent_narrative": "019a3b10-0000-7000-8000-000000000f56",
+          "created_at": "2026-12-05T10:02:00Z"
+        }
+      ],
+      "root": "019a3b10-0000-7000-8000-000000000f55",
+      "thread": [
+        "019a3b10-0000-7000-8000-000000000f55",
+        "019a3b10-0000-7000-8000-000000000f57"
+      ]
     }
   ]
 }
