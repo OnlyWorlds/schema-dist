@@ -10,7 +10,8 @@ world's profile found three hundred of: `creature.characters`,
 `event.location`, `event.actor`), a value of the wrong shape for its kind, and
 a link that does not resolve inside the folder or resolves to the wrong type.
 Server-managed keys (`type`, `created_at`, `updated_at`, `change_seq`,
-`created_by`, `changed_by`, `changed_via`, `changed_client`, `doors`), the folder format's own keys (`local_updated_at`,
+`created_by`, `changed_by`, `changed_via`, `changed_client`, `doors`) and marks (`hidden` when
+it is true or false, `known_of` when it is true), the folder format's own keys (`local_updated_at`,
 `server_updated_at`, `image_media_id`) and extension prefixes (`x_`, `atlas_`,
 `shadow_`) pass; nothing else undeclared does. A string field may be null on
 disk (read as "", the unset string). A known-of stub (`known_of: true`, folder
@@ -59,7 +60,10 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.27
+# publish_dist.py writes the dist README's version sentence from it. 0.3.28
+# (2026-12-07, serial 154) says a world file's name check refuses a name that is not well-formed
+# Unicode, so an id that holds half of a surrogate pair gives no file name and its element is
+# not written; this lint names no files and gained no check. 0.3.27
 # (2026-12-06, serial 153) says which keys of an element are the world's own fields, and the
 # distribution lists the keys the server adds in `server_fields.json`; this lint gained no
 # check. 0.3.26 (2026-11-30, serial 150) says how a writer names and refuses element files: the id tail is
@@ -77,7 +81,7 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.27"
+FORMAT_VERSION = "0.3.28"
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS

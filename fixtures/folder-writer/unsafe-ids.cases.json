@@ -1,5 +1,5 @@
 {
-  "about": "Element ids a world folder writer refuses and ids it writes: the npm SDK's folder writer (worldFolderFiles, convertKanka) and the Python package's write_folder. The same bytes in both repositories; both suites hold its sha256. An id is refused when used as <id>.json it would not be one plain file name: it is empty, it holds / or a backslash, it holds a colon (on Windows C:evil.json is a path on drive C), it holds a control character U+0000 to U+001F, or it is . or .. (checked in that order), or a world file's name check refuses the one segment <id>.json (<>\"|?*, every other control character, a Windows device name; folder spec §3.2), so a folder that writes always packs, whatever the name, since the collision rule can fall back to the full id. A refusal names the type, the id as JSON text and the why given here; no file is written. A written case gives the file's path. Cases written by hand.",
+  "about": "Element ids a world folder writer refuses and ids it writes: the npm SDK's folder writer (worldFolderFiles, convertKanka) and the Python package's write_folder. The same bytes in both repositories; both suites hold its sha256. An id is refused when used as <id>.json it would not be one plain file name: it is empty, it holds / or a backslash, it holds a colon (on Windows C:evil.json is a path on drive C), it holds a control character U+0000 to U+001F, or it is . or .. (checked in that order), or a world file's name check refuses the one segment <id>.json (<>\"|?*, every other control character, a Windows device name, half of a surrogate pair, whose cases are in lone-surrogate-ids.cases.json; folder spec §3.2), so a folder that writes always packs, whatever the name, since the collision rule can fall back to the full id. A refusal names the type, the id as JSON text and the why given here; no file is written. A written case gives the file's path. Cases written by hand.",
   "version": 1,
   "refused": [
     {
@@ -148,6 +148,16 @@
       "id": "a.",
       "name": "",
       "path": "elements/character/a..json"
+    },
+    {
+      "id": "abc�",
+      "name": "",
+      "path": "elements/character/abc�.json"
+    },
+    {
+      "id": "abc😀",
+      "name": "",
+      "path": "elements/character/abc😀.json"
     }
   ]
 }

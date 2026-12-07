@@ -1,0 +1,17 @@
+{
+  "about": "Two more ids a world folder writer refuses, kept apart from unsafe-ids.cases.json because each holds half of a surrogate pair, written here as a JSON escape, and not every JSON reader can hold such a string: some refuse the file, some change the id to U+FFFD. A world file's name check refuses the segment <id>.json as not well-formed Unicode (folder spec §3.2). A refusal names the type, the id as JSON text and the why given here; no file is written. Cases written by hand.",
+  "version": 1,
+  "refused": [
+    {
+      "id": "abc\ud800",
+      "name": "",
+      "why": "as \"abc\\ud800.json\" it is not well-formed Unicode: it holds half of a surrogate pair"
+    },
+    {
+      "id": "abc\udc00",
+      "name": "Low",
+      "why": "as \"abc\\udc00.json\" it is not well-formed Unicode: it holds half of a surrogate pair"
+    }
+  ],
+  "written": []
+}
