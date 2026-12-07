@@ -11,10 +11,12 @@ world's profile found three hundred of: `creature.characters`,
 a link that does not resolve inside the folder or resolves to the wrong type.
 Server-managed keys (`type`, `created_at`, `updated_at`, `change_seq`,
 `created_by`, `changed_by`, `changed_via`, `changed_client`, `doors`) and marks (`hidden` when
-it is true or false, `known_of` when it is true), the folder format's own keys (`local_updated_at`,
-`server_updated_at`, `image_media_id`) and extension prefixes (`x_`, `atlas_`,
-`shadow_`) pass; nothing else undeclared does. A string field may be null on
-disk (read as "", the unset string). A known-of stub (`known_of: true`, folder
+it is true or false, `known_of` when it is true, `x_served_trimmed` when it is a list), the key a
+tool sends back (`left_out_seal` when it is a string that is not empty), the folder format's own
+keys (`local_updated_at`, `server_updated_at`, `image_media_id`) and extension prefixes (`x_`,
+`atlas_`, `shadow_`) pass; nothing else undeclared does, and a mark or `left_out_seal` that holds
+anything else, `null` among them, is a problem. A string field may be null on disk (read as "",
+the unset string). A known-of stub (`known_of: true`, folder
 spec 4.4) passes with only the keys it keeps; one that writes an unset field
 is reported. `records/` (spec 4.5) is not elements and is not read. A `world.json`
 whose `format_version` is newer than FORMAT_VERSION below gets one warning line,
@@ -60,7 +62,10 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.28
+# publish_dist.py writes the dist README's version sentence from it. 0.3.29
+# (2026-12-07, serial 155) says an element's file may keep `left_out_seal`, the key a tool sends
+# back with a write, byte for byte; this lint passes it when it is a string that is not empty
+# (SENT_BACK_KEYS). 0.3.28
 # (2026-12-07, serial 154) says a world file's name check refuses a name that is not well-formed
 # Unicode, so an id that holds half of a surrogate pair gives no file name and its element is
 # not written; this lint names no files and gained no check. 0.3.27
@@ -81,13 +86,19 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.28"
+FORMAT_VERSION = "0.3.29"
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS
 # minus `world`, which bodies never carry). Extension prefixes as served.
 BODY_EXTRA_KEYS = {"type", "created_at", "updated_at", "change_seq", "created_by",
                    "changed_by", "changed_via", "changed_client", "doors"}
+# The key a tool sends back with a write (server_fields.json's `sent_back`): an opaque string
+# naming, sealed, the ids left out of a copy served to a reader who is not served everything. A
+# file keeps it byte for byte with that copy's values; it must be a string, and a seal is never
+# empty (checked below). Apart from BODY_EXTRA_KEYS, which a package holds equal to the
+# `server_fields` list.
+SENT_BACK_KEYS = {"left_out_seal"}
 # Keys the folder format itself puts in an element file (folder spec section 5,
 # the linked-folder guidance): Atlas's two sync stamps and the media id. A
 # linked folder carries them on every edited element; the first run on the
@@ -377,6 +388,10 @@ def lint_folder(src: Path, decoded: dict) -> Report:
             # extension pass below would wave any shape through: check it first.
             if key == "x_served_trimmed" and not isinstance(value, list):
                 report.add(f"{rel}: `x_served_trimmed` must be an array of field names, not {value!r}")
+                continue
+            if key in SENT_BACK_KEYS:
+                if not isinstance(value, str) or value == "":
+                    report.add(f"{rel}: `{key}` must be a string that is not empty, not {value!r}")
                 continue
             if key in LINK_EXTENSIONS and isinstance(value, list):
                 _repeat_warnings(report, rel, key, value)
