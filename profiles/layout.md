@@ -520,6 +520,12 @@ It takes the graph and `placed`, the ids of the elements the Map's Pins stand fo
 
 **Which graph.** `unplaced` answers for the graph it is given and promises no more than this: the same graph and the same `placed` give the same answer in every tool. Which graph a saved Map was laid out from the method word does not say (Not ruled here, above), so the count is of the graph the tool counts over, which is the tool's own choice, for the reader it is served for: an owner and a visitor may get different answers. Every node of the graph counts, whatever its type. A graph that holds the Map itself, its Pins or a Marker as nodes counts them, so a tool that counts leaves those three types out of the graph it hands in: Map, Pin and Marker. A Zone stays: it is a node like any other in the lens profile's graph: `by-kind` places it, and `by-links-3d` places it as it places any other node. For an `around` Map only a tool that holds the focus and `steps` can make this reading.
 
+**Who reads it.**
+
+- The TypeScript SDK (`@onlyworlds/sdk`): `layoutByKind` and `layoutAround` since 4.167.0, `unplacedByKind` and `unplacedAround` since 4.170.0; `layoutByLinks3d` as this page writes it since 4.182.0 (the name since 4.171.0, whose earlier points this page does not promise), `unplacedByLinks3d` since 4.173.0. Its tests replay the fixtures beside this page from its pin of this distribution.
+- The Python package (`onlyworlds`): `layout_by_kind` and `layout_around` since 0.127.0, `unplaced_by_kind` and `unplaced_around` since 0.129.0; `layout_by_links_3d` as this page writes it since 0.136.0 (the name since 0.130.0), `unplaced_by_links_3d` since 0.131.0. Its tests replay the same files from its pin.
+- onlyworlds.com's graph page (`/w/<world id or slug>/graph`) draws `by-kind` for a world of up to 3,000 nodes: its points are the Python package's, the same as the SDK's to the last bit.
+
 ## The fixture
 
 `layout.fixture.json` holds everything `by-kind` and `around` read besides the graph: `anchors` (the table of rule 3, keyed by `k` as a string), `groups` and `group_order` (the kinds' order), then three suites. Three fields are about the file and feed no method: `profile` names the profile, `profile_page` its page (this one), and `compare` says in words how each suite's `want` is compared, as written out here.

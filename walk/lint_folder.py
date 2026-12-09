@@ -62,7 +62,14 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.29
+# publish_dist.py writes the dist README's version sentence from it. 0.3.30
+# (2026-12-09, serial 156) says a world file's name check refuses the 22 device names and no
+# other (`COM0`, `LPT0` and a name with a superscript digit pass); that an id given to a writer
+# two or more times in one type is one element, as it was last given; that an id given under
+# two or more types is written under none of them; and that of three or more elements whose
+# file names are still one name once folded after the renaming, a writer names at least the two
+# whose ids come first in code point order. This lint names no files and gained no check: its duplicate-id problem
+# already reports one id in two files anywhere in a folder, under one type or two. 0.3.29
 # (2026-12-07, serial 155) says an element's file may keep `left_out_seal`, the key a tool sends
 # back with a write, byte for byte; this lint passes it when it is a string that is not empty
 # (SENT_BACK_KEYS). 0.3.28
@@ -86,7 +93,7 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.29"
+FORMAT_VERSION = "0.3.30"
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS
