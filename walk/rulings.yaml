@@ -168,12 +168,39 @@ rulings:
     applies_to: fields the schema does not model (`x_`, and the tool prefixes `atlas_` and `shadow_`)
     rule: >
       Extension fields round-trip unconditionally: preserved on read, merged
-      back on write, never dropped, and never behind an opt-in flag.
+      back on write, never dropped (a key that holds null:
+      `extension-null-is-unset`), and never behind an opt-in flag.
     rationale: >
       A passthrough that depends on a caller remembering to ask for it fails
       exactly when it matters. A tool that drops another tool's data breaks
       the portability the standard exists to provide.
     since: "2026-07-28"
+    status: ruled
+
+  - id: extension-null-is-unset
+    applies_to: an extension key (`x_`, `atlas_`, `shadow_`) that holds null
+    rule: >
+      An extension key that holds null says what the key left out says:
+      unset. A reader reads the two alike, and does nothing with a null it
+      read that it would not do with the key absent. A writer may keep a
+      null it read or leave the key out: neither is a change, so either
+      keeps the value unchanged as `extension-passthrough` asks, and a
+      comparer of two folders counts a null key and the key left out equal. On the wire they differ
+      only in a PATCH, where null clears the key and a key left out is not
+      touched. Only null reads as unset: an extension key that holds an
+      empty string, an empty list or an empty object holds a value. What an empty
+      value means, and what a null inside a value means, is for the key's
+      profile to say, where it has one.
+      `fixtures/folder-reader/null-extension-key.cases.json` holds the cases.
+    rationale: >
+      Readers that give an extension key a meaning already read null as
+      unset, the Markdown profile's `x_properties` among them. A reader that
+      kept null apart from absent wrote a null it read back as a key, so a
+      round trip with no edits differed from a folder that left the key out.
+      Keeping null apart from absent, as a mark that a key was cleared, was
+      weighed and not taken: one reader acted on the difference, and not in
+      the same way for every key.
+    since: "2026-12-11"
     status: ruled
 
   - id: maximum-is-advisory-and-zero-means-unbounded

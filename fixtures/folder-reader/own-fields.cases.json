@@ -1,5 +1,5 @@
 {
-  "about": "Element bodies and which of their keys are the world's own fields, the rule under the README's \"Reading schema.json\": an element's base fields and its type's fields, as schema.json lists them, each under the key it has in a body (a link to an element of any type is two keys, its `type_key` and its `id_key`), and any key that starts with an extension prefix (`x_`, `atlas_`, `shadow_`), matched as written. Two of these are not fields: `world`, and a key that server_fields.json lists as a server field or a mark, whatever its prefix (`x_served_trimmed`). No other key in an element's body is a field of the world. Each case names the element's type, gives a body built to test keys, and lists in `own_fields` the keys of the body that are its own fields, in the body's order; a reader passes a case when it gives that list. The rule is about keys: a field with an unset value is still a field. Cases written by hand.",
+  "about": "Element bodies and which of their keys are the world's own fields, the rule under the README's \"Reading schema.json\": an element's base fields and its type's fields, as schema.json lists them, each under the key it has in a body (a link to an element of any type is two keys, its `type_key` and its `id_key`), and any key that starts with an extension prefix (`x_`, `atlas_`, `shadow_`), matched as written. Two of these are not fields: `world`, and a key that server_fields.json lists as a server field, a mark or a key a door derives, whatever its prefix (`x_served_trimmed`). No other key in an element's body is a field of the world, the key a tool sends back (`left_out_seal`) among them. Each case names the element's type, gives a body built to test keys, and lists in `own_fields` the keys of the body that are its own fields, in the body's order; a reader passes a case when it gives that list. The rule is about keys: a field with an unset value is still a field. Cases written by hand.",
   "version": 1,
   "cases": [
     {
@@ -294,6 +294,28 @@
         "id",
         "name",
         "birthplace"
+      ]
+    },
+    {
+      "name": "a key a door derives is not a field: an Event served with its dates' words",
+      "type": "event",
+      "body": {
+        "type": "event",
+        "id": "019a0000-0000-7000-8000-000000000019",
+        "name": "The Fall of the Farcasters",
+        "start_date": 732,
+        "end_date": 733,
+        "change_seq": 58,
+        "date_labels": {
+          "start_date": "Year 732 of the Hegira",
+          "end_date": "Year 733 of the Hegira"
+        }
+      },
+      "own_fields": [
+        "id",
+        "name",
+        "start_date",
+        "end_date"
       ]
     },
     {

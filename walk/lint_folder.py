@@ -12,10 +12,11 @@ a link that does not resolve inside the folder or resolves to the wrong type.
 Server-managed keys (`type`, `created_at`, `updated_at`, `change_seq`,
 `created_by`, `changed_by`, `changed_via`, `changed_client`, `doors`) and marks (`hidden` when
 it is true or false, `known_of` when it is true, `x_served_trimmed` when it is a list), the key a
-tool sends back (`left_out_seal` when it is a string that is not empty), the folder format's own
+tool sends back (`left_out_seal` when it is a string that is not empty), the key a door derives
+(`date_labels` when it is an object), the folder format's own
 keys (`local_updated_at`, `server_updated_at`, `image_media_id`) and extension prefixes (`x_`,
-`atlas_`, `shadow_`) pass; nothing else undeclared does, and a mark or `left_out_seal` that holds
-anything else, `null` among them, is a problem. A string field may be null on disk (read as "",
+`atlas_`, `shadow_`) pass; nothing else undeclared does, and a mark, `left_out_seal` or
+`date_labels` that holds anything else, `null` among them, is a problem. A string field may be null on disk (read as "",
 the unset string). A known-of stub (`known_of: true`, folder
 spec 4.4) passes with only the keys it keeps; one that writes an unset field
 is reported. `records/` (spec 4.5) is not elements and is not read. A `world.json`
@@ -62,7 +63,15 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.30
+# publish_dist.py writes the dist README's version sentence from it. 0.3.31
+# (2026-12-11, serial 158) says an extension key that holds null says what the key left out says,
+# unset: a reader reads the two alike, a writer may keep the null or leave the key out, and a
+# comparer of two folders counts a null key and the key left out equal; only null reads so (an
+# empty string, list or object is a value; what an empty value or a null inside a value means is
+# for the key's profile). It also says a key a door derives (`date_labels`) is computed each
+# time a door serves a body, stored nowhere by the platform and never carried by a write. This lint gained no check for the null: it already passes an extension key whatever it
+# holds. It passes `date_labels` when it is an object, and any other value is a problem
+# (DERIVED_KEYS), as a mark that holds the wrong shape is. 0.3.30
 # (2026-12-09, serial 156) says a world file's name check refuses the 22 device names and no
 # other (`COM0`, `LPT0` and a name with a superscript digit pass); that an id given to a writer
 # two or more times in one type is one element, as it was last given; that an id given under
@@ -93,7 +102,7 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.30"
+FORMAT_VERSION = "0.3.31"
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS
@@ -106,6 +115,13 @@ BODY_EXTRA_KEYS = {"type", "created_at", "updated_at", "change_seq", "created_by
 # empty (checked below). Apart from BODY_EXTRA_KEYS, which a package holds equal to the
 # `server_fields` list.
 SENT_BACK_KEYS = {"left_out_seal"}
+# The keys a door derives (server_fields.json's `derived`): computed by a door each time it serves
+# a body and added to it, as `date_labels`, the words for a body's dates in the world's calendar,
+# at the platform's MCP server. The platform stores it nowhere; a write never carries it. A file
+# may hold it.
+# It must be an object (checked below), as a mark must hold its one shape. Apart from
+# BODY_EXTRA_KEYS and SENT_BACK_KEYS, which the packages hold equal to the file's other lists.
+DERIVED_KEYS = {"date_labels"}
 # Keys the folder format itself puts in an element file (folder spec section 5,
 # the linked-folder guidance): Atlas's two sync stamps and the media id. A
 # linked folder carries them on every edited element; the first run on the
@@ -399,6 +415,10 @@ def lint_folder(src: Path, decoded: dict) -> Report:
             if key in SENT_BACK_KEYS:
                 if not isinstance(value, str) or value == "":
                     report.add(f"{rel}: `{key}` must be a string that is not empty, not {value!r}")
+                continue
+            if key in DERIVED_KEYS:
+                if not isinstance(value, dict):
+                    report.add(f"{rel}: `{key}` must be an object, not {value!r}")
                 continue
             if key in LINK_EXTENSIONS and isinstance(value, list):
                 _repeat_warnings(report, rel, key, value)
