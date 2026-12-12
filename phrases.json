@@ -1,0 +1,167 @@
+{
+ "version": 1,
+ "what": "A short phrase for each end of a link between two elements. A key under `phrases` names a link field as `type.field`; `out` reads from the element that holds the field, `back` from the element it names, and `side` says which of the two a tool shows when a line has room for one. A link field with no row here has no phrase. Presentation, not the standard.",
+ "ruled": "2026-12-11",
+ "phrases": {
+  "narrative.events": {
+   "out": "tells of",
+   "back": "told in",
+   "side": "back"
+  },
+  "narrative.protagonist": {
+   "out": "centers on",
+   "back": "protagonist",
+   "side": "back"
+  },
+  "character.location": {
+   "out": "is at",
+   "back": "location of",
+   "side": "out"
+  },
+  "event.locations": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "character.birthplace": {
+   "out": "born at",
+   "back": "birthplace of",
+   "side": "out"
+  },
+  "location.parent_location": {
+   "out": "part of",
+   "back": "contains",
+   "side": "out"
+  },
+  "collective.characters": {
+   "out": "includes",
+   "back": "part of",
+   "side": "back"
+  },
+  "collective.species": {
+   "out": "includes",
+   "back": "part of",
+   "side": "out"
+  },
+  "collective.equipment": {
+   "out": "equipped with",
+   "back": "equipment of",
+   "side": "out"
+  },
+  "character.family": {
+   "out": "belongs to",
+   "back": "includes",
+   "side": "out"
+  },
+  "character.institutions": {
+   "out": "affiliated with",
+   "back": "affiliated with",
+   "side": "out"
+  },
+  "character.species": {
+   "out": "belongs to",
+   "back": "includes",
+   "side": "out"
+  },
+  "character.traits": {
+   "out": "has",
+   "back": "trait of",
+   "side": "out"
+  },
+  "character.abilities": {
+   "out": "can use",
+   "back": "ability of",
+   "side": "out"
+  },
+  "character.languages": {
+   "out": "knows",
+   "back": "known by",
+   "side": "out"
+  },
+  "character.objects": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "creature.species": {
+   "out": "belongs to",
+   "back": "includes",
+   "side": "out"
+  },
+  "creature.location": {
+   "out": "found at",
+   "back": "location of",
+   "side": "out"
+  },
+  "creature.abilities": {
+   "out": "can use",
+   "back": "ability of",
+   "side": "out"
+  },
+  "creature.languages": {
+   "out": "knows",
+   "back": "known by",
+   "side": "out"
+  },
+  "creature.traits": {
+   "out": "has",
+   "back": "trait of",
+   "side": "out"
+  },
+  "event.characters": {
+   "out": "known to",
+   "back": "knows of",
+   "side": "back"
+  },
+  "object.location": {
+   "out": "is at",
+   "back": "holds",
+   "side": "out"
+  },
+  "title.holders": {
+   "out": "held by",
+   "back": "holds",
+   "side": "back"
+  },
+  "title.symbols": {
+   "out": "marked by",
+   "back": "symbol of",
+   "side": "back"
+  },
+  "language.spread": {
+   "out": "used in",
+   "back": "uses",
+   "side": "out"
+  },
+  "law.locations": {
+   "out": "applies in",
+   "back": "under",
+   "side": "out"
+  },
+  "law.zones": {
+   "out": "applies in",
+   "back": "under",
+   "side": "out"
+  },
+  "location.populations": {
+   "out": "home to",
+   "back": "residing in",
+   "side": "back"
+  },
+  "zone.populations": {
+   "out": "home to",
+   "back": "residing in",
+   "side": "back"
+  },
+  "phenomenon.environments": {
+   "out": "occurs at",
+   "back": "site of",
+   "side": "out"
+  },
+  "family.heirlooms": {
+   "out": "hands down",
+   "back": "heirloom of",
+   "side": "back"
+  }
+ }
+}
