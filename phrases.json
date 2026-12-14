@@ -162,6 +162,16 @@
    "out": "hands down",
    "back": "heirloom of",
    "side": "back"
+  },
+  "location.extraction_markets": {
+   "out": "sends extracted goods to",
+   "back": "extraction market of",
+   "side": "out"
+  },
+  "location.industry_markets": {
+   "out": "sends industry goods to",
+   "back": "industry market of",
+   "side": "out"
   }
  }
 }

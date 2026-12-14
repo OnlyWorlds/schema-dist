@@ -203,6 +203,25 @@ rulings:
     since: "2026-12-11"
     status: ruled
 
+  - id: multi-link-order-is-value
+    applies_to: a multi link (a field of kind `multi`)
+    rule: >
+      A multi-link's order is part of its value: a list that holds the same
+      ids in another order is another value. A writer writes the entries in
+      the order it holds them, and a tool that decides whether a list has
+      changed compares it place by place.
+      `fixtures/folder-reader/multi-link-order.cases.json` holds the cases.
+    rationale: >
+      Every writer asked keeps the order it was given, the platform stores
+      and serves the order written, and readers act on it: the first entry
+      of a list, which entries stay inside a cut, where an edge is drawn. A
+      tool that compared a list as a set did not send on a reorder a person
+      made alone. Reading a multi-link as a set was weighed and not taken:
+      tools already read its order. What the first entry means is not ruled
+      here.
+    since: "2026-12-14"
+    status: ruled
+
   - id: maximum-is-advisory-and-zero-means-unbounded
     applies_to: "`maximum:` and `minimum:` on integer fields"
     rule: >

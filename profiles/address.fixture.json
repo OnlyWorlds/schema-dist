@@ -8,6 +8,7 @@
     "parse cases: text is the string as a reader receives it; expect is the reading (form, world, world_is_slug, type, id, lens, moment, canonical; type and id null for a world's own address), or refuse the reason. canonical is true when the string as received is exactly what a writer writes for that reading.",
     "ids: any UUID version, in the hyphenated 8-4-4-4-12 form; read in either case of hex, always written lowercase.",
     "prose cases: text is a line as a reader finds it, and index is where in it the read is made; expect gives the address (the slice of text from index that the address covers, where it ends in prose) and its reading (what the parse cases answer for that slice). The whole-string parser is unchanged: handed the line's tail whole it may refuse. Every prose case is ASCII up to the end of its address but six: four hold a letter or a combining mark before the index (one of them followed by a space and then the address), and two hold one right after a slug's run, where no address is found. Where a letter above U+FFFF stands before the index (prose-start-glued-astral-letter, prose-start-astral-letter-then-space), `index` counts code points and `index_utf16` UTF-16 units, and a reader that indexes by UTF-16 units reads `index_utf16`; everywhere else the two counts agree. A reader that indexes by another unit (UTF-8 bytes) converts the code point `index` to its own.",
+    "a read at or past the end of the text answers none: a reader that, asked there, reads at the text's last place instead is no wrong reader on any input, since no address begins at a text's last place, so no case tells it apart.",
     "prose-all cases: text is a text read whole for every address it holds; found is the addresses found in it, in order, each the string as it stands in the text (the slice a finder answers), never indexes, so it reads the same in every language. Addresses do not overlap: read left to right, at each prefix the finder is asked; an address found takes its whole run and the reading goes on past its end, and a prefix inside that run is no start. A prose-all case carries found and neither expect nor refuse (every other kind carries one of the two)."
   ],
   "types": [
@@ -737,6 +738,27 @@
       "claim": "the world's text form takes the world's id, never a slug",
       "kind": "parse",
       "text": "ow://hyperion",
+      "refuse": "bad_world"
+    },
+    {
+      "name": "world-refuse-text-capitalised-type-word",
+      "claim": "a lone segment is a type word only as written: Event alone is no type word, so it is read as a world, and it is no id",
+      "kind": "parse",
+      "text": "ow://Event",
+      "refuse": "bad_world"
+    },
+    {
+      "name": "world-refuse-text-uppercase-type-word",
+      "claim": "a lone segment is a type word only as written: EVENT alone is no type word, so it is read as a world, and it is no id",
+      "kind": "parse",
+      "text": "ow://EVENT",
+      "refuse": "bad_world"
+    },
+    {
+      "name": "world-refuse-human-capitalised-type-word",
+      "claim": "a lone segment is a type word only as written: Event alone after /w/ is no type word, so it is read as a world, and it is neither an id nor a slug (a slug is lowercase)",
+      "kind": "parse",
+      "text": "https://www.onlyworlds.com/w/Event",
       "refuse": "bad_world"
     },
     {
@@ -2348,6 +2370,70 @@
       "kind": "prose",
       "text": "see ow://character/01890000-0000-7000-8000-000000000001 here",
       "index": 0,
+      "expect": {
+        "address": null,
+        "reading": null
+      }
+    },
+    {
+      "name": "prose-a-read-past-the-end-of-the-text-finds-none",
+      "claim": "a reader asked for the address at a place at or past the end of the text answers none: this line is 17 characters long and the read is made at 99",
+      "kind": "prose",
+      "text": "see ow://w/x here",
+      "index": 99,
+      "expect": {
+        "address": null,
+        "reading": null
+      }
+    },
+    {
+      "name": "prose-an-address-that-ends-the-text-read-where-it-begins",
+      "claim": "the control for the two cases after it: in a line that ends with an address, a read where the address begins answers it, the world's own, ending at the text's end",
+      "kind": "prose",
+      "text": "see ow://0193a1c2-7d3e-7f00-8a11-3c5e7b9d2f40",
+      "index": 4,
+      "expect": {
+        "address": "ow://0193a1c2-7d3e-7f00-8a11-3c5e7b9d2f40",
+        "reading": {
+          "form": "text",
+          "world": "0193a1c2-7d3e-7f00-8a11-3c5e7b9d2f40",
+          "world_is_slug": false,
+          "type": null,
+          "id": null,
+          "lens": null,
+          "moment": null,
+          "canonical": true
+        }
+      }
+    },
+    {
+      "name": "prose-a-read-at-the-end-of-a-text-that-ends-with-an-address-finds-none",
+      "claim": "a reader asked for the address at the end of the text answers none, though the text ends with an address: this line is 45 characters long and the read is made at 45",
+      "kind": "prose",
+      "text": "see ow://0193a1c2-7d3e-7f00-8a11-3c5e7b9d2f40",
+      "index": 45,
+      "expect": {
+        "address": null,
+        "reading": null
+      }
+    },
+    {
+      "name": "prose-a-read-past-the-end-of-a-text-that-ends-with-an-address-finds-none",
+      "claim": "a reader asked for the address past the end of the text answers none, though the text ends with an address: this line is 45 characters long and the read is made at 50",
+      "kind": "prose",
+      "text": "see ow://0193a1c2-7d3e-7f00-8a11-3c5e7b9d2f40",
+      "index": 50,
+      "expect": {
+        "address": null,
+        "reading": null
+      }
+    },
+    {
+      "name": "prose-a-read-at-the-end-of-a-text-that-is-one-address-finds-none",
+      "claim": "a reader asked for the address at the end of the text answers none, though the text is one address from its start to its end: this line is 41 characters long and the read is made at 41, so a reader that reads from the start instead, or wraps the index round, finds the address and fails",
+      "kind": "prose",
+      "text": "ow://0193a1c2-7d3e-7f00-8a11-3c5e7b9d2f40",
+      "index": 41,
       "expect": {
         "address": null,
         "reading": null

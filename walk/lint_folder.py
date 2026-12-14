@@ -63,7 +63,11 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.31
+# publish_dist.py writes the dist README's version sentence from it. 0.3.32
+# (2026-12-14, serial 161) says a multi-link's order is part of its value: a list that holds the
+# same ids in another order is another value, a writer writes the entries in the order it holds
+# them, and a tool that decides whether a list has changed compares it place by place. This lint
+# compares nothing and gained no check. 0.3.31
 # (2026-12-11, serial 158) says an extension key that holds null says what the key left out says,
 # unset: a reader reads the two alike, a writer may keep the null or leave the key out, and a
 # comparer of two folders counts a null key and the key left out equal; only null reads so (an
@@ -102,7 +106,7 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.31"
+FORMAT_VERSION = "0.3.32"
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS
