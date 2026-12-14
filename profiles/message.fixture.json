@@ -13,7 +13,7 @@
     "thread: every message whose chain of parent_narrative reaches root, the root itself only when it is a message (a board entry as the root is not in its own thread), as ids in created_at order; a parent_narrative that is not a string (a number, null, an object) ends the chain there.",
     "edited: editedBy(message, members) as {edited, by}: edited is true when the message carries changed_by and it is not equal to its created_by (an absent created_by is never equal; null is the owner on both); by is the Character of the changed_by membership on members, null when it plays none, is off the list, or there is no list, and null whenever edited is false. The sender's answer never changes for an edit.",
     "note: noteOf(notes, character, members) is line: of the narratives given, the id of the Character's line: a Note (note_pair, trimmed and folded like pair) whose narrator is the character, neither hidden (hidden true) nor proposed (x_review_proposed an object), and in its author's hand (no created_by key: trusted, a folder; with created_by: senderStatus verified); the newest by the order above whose created_at can be read, or the last in the list when none can; null when there is none. A case without members reads the world's members.",
-    "Every case has a kind and a name; a reader dispatches on kind. A case's note is prose for the reader of the fixture, never an input. A body, a read mark or an entry of a list that is not an object (null, a list, a string, a number, true or false) is no element: each kind's reader answers for it as for a body that is not a message and holds none of the fields, never fails, and passes over such an entry in a list."
+    "Every case has a kind and a name; a reader dispatches on kind. A case's note is prose for the reader of the fixture, never an input. A body, a read mark or an entry of a list that is not an object (null, a list, a string, a number, true or false) is no element: each kind's reader answers for it as for a body that is not a message and holds none of the fields, never fails, and passes over such an entry in a list. A message that carries x_room_of (a line in a room) is read by every kind as one without it: the mark changes nothing in addressing, the sender, unread or the thread (the page's rule 6; the cases whose names start room-mark-)."
   ],
   "pair": {
     "type": "narrative",
@@ -4180,6 +4180,237 @@
         "019a3b10-0000-7000-8000-000000000f55",
         "019a3b10-0000-7000-8000-000000000f57"
       ]
+    },
+    {
+      "kind": "unread",
+      "name": "room-mark-a-marked-line-is-unread-for-its-recipient",
+      "note": "Pins rule 6 of the page's rule for readers: a line in a room (it carries x_room_of) names Ada and Mara and is narrated by Mara, served on the wire with created_by, by which Mara is the verified sender. The mark changes nothing in the unread rule: the line is unread for Ada, a recipient who did not send it.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001631",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1631",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "created_by": "019a3b10-0000-7000-8000-0000000000b2",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a1",
+            "019a3b10-0000-7000-8000-0000000000a2"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:31:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a1",
+      "read_mark": null,
+      "unread": [
+        "019a3b10-0000-7000-8000-000000001631"
+      ]
+    },
+    {
+      "kind": "unread",
+      "name": "room-mark-a-marked-line-is-not-unread-for-its-verified-sender",
+      "note": "Pins rule 6 of the page's rule for readers: the same line read for Mara, who is named among its recipients and is its verified sender (created_by against members). A message X verifiably sent is never unread for X, whoever it is addressed to, and the mark changes nothing in that: not unread for Mara.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001631",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1631",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "created_by": "019a3b10-0000-7000-8000-0000000000b2",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a1",
+            "019a3b10-0000-7000-8000-0000000000a2"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:31:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a2",
+      "read_mark": null,
+      "unread": []
+    },
+    {
+      "kind": "unread",
+      "name": "room-mark-a-marked-line-in-a-folder-is-unread-for-its-recipient",
+      "note": "Pins rule 6 of the page's rule for readers: the same line as a folder holds it, with no created_by. Unread for Ada, a recipient who did not send it.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001632",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1632",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a1",
+            "019a3b10-0000-7000-8000-0000000000a2"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:32:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a1",
+      "read_mark": null,
+      "unread": [
+        "019a3b10-0000-7000-8000-000000001632"
+      ]
+    },
+    {
+      "kind": "unread",
+      "name": "room-mark-a-marked-line-in-a-folder-is-not-unread-for-its-narrator",
+      "note": "Pins rule 6 of the page's rule for readers: the same line as a folder holds it, read for Mara, named among its recipients and its narrator. With no created_by the reader trusts narrator, as for any message: Mara's own, not unread for Mara.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001632",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1632",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a1",
+            "019a3b10-0000-7000-8000-0000000000a2"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:32:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a2",
+      "read_mark": null,
+      "unread": []
+    },
+    {
+      "kind": "unread",
+      "name": "room-mark-a-marked-line-that-names-nobody-is-unread-for-every-member",
+      "note": "Pins rule 6 of the page's rule for readers: a line in a room whose characters is empty and that carries no x_served_trimmed is addressed to every member of the world, as any message is, and so unread for Wren, who did not send it.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001633",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1633",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "created_by": "019a3b10-0000-7000-8000-0000000000b2",
+          "characters": [],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:33:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a3",
+      "read_mark": null,
+      "unread": [
+        "019a3b10-0000-7000-8000-000000001633"
+      ]
+    },
+    {
+      "kind": "unread",
+      "name": "room-mark-a-marked-line-on-the-read-mark-is-not-unread",
+      "note": "Pins rule 6 of the page's rule for readers: two lines in a room to Ada; Ada's read mark holds the first. The read mark reads a marked line as any other: the first is not unread for Ada, the second is.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001634",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1634",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "created_by": "019a3b10-0000-7000-8000-0000000000b2",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a1"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:34:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-000000001635",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1635",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a3",
+          "created_by": "019a3b10-0000-7000-8000-0000000000b3",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a1"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:35:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a1",
+      "read_mark": {
+        "id": "019a3b10-0000-7000-8000-000000001636",
+        "type": "relation",
+        "supertype": "Read",
+        "name": "Read: Ada",
+        "actor": "019a3b10-0000-7000-8000-0000000000a1",
+        "narratives": [
+          "019a3b10-0000-7000-8000-000000001634"
+        ],
+        "updated_at": "2026-12-14T10:00:00Z",
+        "created_by": null
+      },
+      "unread": [
+        "019a3b10-0000-7000-8000-000000001635"
+      ]
+    },
+    {
+      "kind": "addressed",
+      "name": "room-mark-a-marked-line-is-not-addressed-to-a-member-it-does-not-name",
+      "note": "Pins rule 6 of the page's rule for readers: a line in a room that names Ada and is narrated by Mara is not addressed to Wren, a member it does not name and who did not send it: the mark addresses nobody.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001637",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1637",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-14T09:37:00Z",
+        "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+      },
+      "character": "019a3b10-0000-7000-8000-0000000000a3",
+      "addressed": false
+    },
+    {
+      "kind": "unread",
+      "name": "room-mark-a-marked-line-is-not-unread-for-a-member-it-does-not-name",
+      "note": "Pins rule 6 of the page's rule for readers: the same line, unread read for Wren, neither named nor its sender: not addressed to Wren, so not unread for Wren.",
+      "messages": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001637",
+          "type": "narrative",
+          "supertype": "Message",
+          "name": "Message 1637",
+          "story": "",
+          "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+          "created_by": "019a3b10-0000-7000-8000-0000000000b2",
+          "characters": [
+            "019a3b10-0000-7000-8000-0000000000a1"
+          ],
+          "parent_narrative": null,
+          "created_at": "2026-12-14T09:37:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a3",
+      "read_mark": null,
+      "unread": []
     }
   ]
 }
