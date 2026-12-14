@@ -2,9 +2,9 @@
  "profile": "markdown",
  "profile_page": "profiles/markdown.md",
  "notes": [
-  "what this is: the cases of the Markdown profile (`profiles/markdown.md`) that a reader can be run against with no writer, no Obsidian and no network. They were measured on one writer and reader that sends field by field, the OnlyWorlds plugin for Obsidian, and, for the cases with `reader_kind: whole-folder` cut from a run and not from the page's rule 11 (below), on a specimen writer and reader that writes a whole folder. A plugin case is a row of a run of the plugin in a real Obsidian against onlyworlds.com, at the build its `measured.build` names: 3.24.4 for most, a working tree between releases for the two from obsidian-two-runs-run.json, the released 3.24.6 for those from obsidian-profile-q11-run.json, -q12-, -q13-, -q15-, -q16-, -lookup-, -pin-type- and -unset-names-run.json, the released 3.24.7 for the one from obsidian-profile-17-run.json, 3.24.8 for the one from obsidian-profile-17-a1-run.json, a working tree of 2026-12-04, before 3.26.0, for the one from obsidian-profile-17-hidden-run.json, the released 3.27.0 for those from obsidian-serial152-run.json, and the reference writer's 3.27.1, released, for those from obsidian-serial152-run-3.27.1-rows5to8.json. Five cases (the hidden mark and `doors`) come instead from the specimen's whole-folder runs: three from a trip printed whole in hidden-doors-whole.md (a world folder to a vault and back to a new folder, no edit between), two from a run printed in hidden-text-run.txt (a line typed into a note between); seven more (five readings of the case of a name, two of them as a pair by kind) take their vaults from the specimen reader's rows, printed in run-r5-8.txt, where the plugin's record of the same reading keeps its linked-to notes as paths (`measured.at_3_27_1` quotes the plugin's row), and three (two readings, one of them as a pair) from its rows printed in run-r9-10.txt; `measured` names the run or the print and its rows or files. Some cases are written from the page and not cut from a run: the field-by-field twins (below), a link to names that hold a comma, a hidden element's note read back by a whole-folder reader, and 31 cases an outside reader wrote to turn red a reader that passed the rest (names opening `p2-` and `p3-`); `measured.expected_from` says so on each. The reference writer's 3.28.0 has since been run on this whole file (obsidian-cases-run-3.28.0.json, and, for the cases its walk first judged wrongly, again on the corrected walk, obsidian-cases-run-3.28.0-only-e25f33aa.json). A case that had said it was not yet run on the reference writer records that run in `measured.at_3_28_0` where the run played it, with what it showed (it gives what the case expects, or it differs as the case's `reference_differs` says); a whole-folder case is another reader's kind, so that run did not play it, and its `measured` says so.",
+  "what this is: the cases of the Markdown profile (`profiles/markdown.md`) that a reader can be run against with no writer, no Obsidian and no network. They were measured on one writer and reader that sends field by field, the OnlyWorlds plugin for Obsidian, and, for the cases with `reader_kind: whole-folder` cut from a run and not from the page's rule 11 (below), on a specimen writer and reader that writes a whole folder. A plugin case is a row of a run of the plugin in a real Obsidian against onlyworlds.com, at the build its `measured.build` names: 3.24.4 for most, a working tree between releases for the two from obsidian-two-runs-run.json, the released 3.24.6 for those from obsidian-profile-q11-run.json, -q12-, -q13-, -q15-, -q16-, -lookup-, -pin-type- and -unset-names-run.json, the released 3.24.7 for the one from obsidian-profile-17-run.json, 3.24.8 for the one from obsidian-profile-17-a1-run.json, a working tree of 2026-12-04, before 3.26.0, for the one from obsidian-profile-17-hidden-run.json, the released 3.27.0 for those from obsidian-serial152-run.json, the reference writer's 3.27.1, released, for those from obsidian-serial152-run-3.27.1-rows5to8.json, and the released 3.32.3 for the four from obsidian-trim-harness-3.32.3-run.json and the two from obsidian-seal-harness-3.32.3-run.json, which are rows of its own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian, the real app's rows of the same claims, or of an element of the same shape, against onlyworlds.com named in `measured.real_app` where it has one. Five cases (the hidden mark and `doors`) come instead from the specimen's whole-folder runs: three from a trip printed whole in hidden-doors-whole.md (a world folder to a vault and back to a new folder, no edit between), two from a run printed in hidden-text-run.txt (a line typed into a note between); seven more (five readings of the case of a name, two of them as a pair by kind) take their vaults from the specimen reader's rows, printed in run-r5-8.txt, where the plugin's record of the same reading keeps its linked-to notes as paths (`measured.at_3_27_1` quotes the plugin's row), three (two readings, one of them as a pair) from its rows printed in run-r9-10.txt, and one (the trimmed mark and the seal) from a trip kept as files in seal-trip-2026-12-14 (a folder to a vault and back to a new folder, no edit between), moved into the plugin's layout as its `measured.layout` says; `measured` names the run or the print and its rows or files. Some cases are written from the page and not cut from a run: the field-by-field twins (below), a link to names that hold a comma, a hidden element's note read back by a whole-folder reader, and 31 cases an outside reader wrote to turn red a reader that passed the rest (names opening `p2-` and `p3-`); `measured.expected_from` says so on each. The reference writer's 3.28.0 has since been run on this whole file (obsidian-cases-run-3.28.0.json, and, for the cases its walk first judged wrongly, again on the corrected walk, obsidian-cases-run-3.28.0-only-e25f33aa.json). A case that had said it was not yet run on the reference writer records that run in `measured.at_3_28_0` where the run played it, with what it showed (it gives what the case expects, or it differs as the case's `reference_differs` says); a whole-folder case is another reader's kind, so that run did not play it, and its `measured` says so.",
   "kind: `read` gives a vault and what a reader must answer for some of its notes; `write` gives a field's value as the server held it and the section text the writer wrote for it.",
-  "vault: every file of the case as {path: text}, the text byte for byte (LF line endings, tabs, no-break spaces and backslashes kept). It holds the note the row measured and the notes that note names (and, where the run's vault held one, a person's own note with the name of a note it names), not every note the run's vault held. The paths are the plugin's own layout, which \u00a73 rule 2 reads as any other: the world's folder is `world_folder`, its element notes under `Elements/<Type>/`. The runs' vault also held a `World.md` with the world's key in its body; it is never copied, and no case of the plugin's runs has a `world.json` (the cases were cut from notes alone): a reader under test is handed the folder `world_folder` names, and its stop on a missing `world.json` (\u00a72 Files) is not what these cases try. A file outside the world's folder (a person's README at the vault's root) is a note no rule reads. The three specimen cases from hidden-doors-whole.md keep the specimen's layout: `world.json` at the vault's root, so their `world_folder` is the empty string (the vault's root), and the note at `<Type>/<slug>--<last 8 of the id>.md`; their files are the print's bytes, the ids replaced as below and the file names kept. The two from hidden-text-run.txt are moved into the plugin's layout, `world.json` with them, their bytes and file names kept (`measured.layout` says so).",
+  "vault: every file of the case as {path: text}, the text byte for byte (LF line endings, tabs, no-break spaces and backslashes kept). It holds the note the row measured and the notes that note names (and, where the run's vault held one, a person's own note with the name of a note it names), not every note the run's vault held. The paths are the plugin's own layout, which \u00a73 rule 2 reads as any other: the world's folder is `world_folder`, its element notes under `Elements/<Type>/`. The runs' vault also held a `World.md` with the world's key in its body; it is never copied, and no case of the plugin's runs has a `world.json` (the cases were cut from notes alone, or left the run's out): a reader under test is handed the folder `world_folder` names, and its stop on a missing `world.json` (\u00a72 Files) is not what these cases try. A file outside the world's folder (a person's README at the vault's root) is a note no rule reads. The three specimen cases from hidden-doors-whole.md keep the specimen's layout: `world.json` at the vault's root, so their `world_folder` is the empty string (the vault's root), and the note at `<Type>/<slug>--<last 8 of the id>.md`; their files are the print's bytes, the ids replaced as below and the file names kept. The two from hidden-text-run.txt are moved into the plugin's layout, `world.json` with them, their bytes and file names kept (`measured.layout` says so).",
   "expect: per note path, either {type, fields, extension}, or {refused, why}, or {not_sent, why}: nothing is sent from the note, which stays as it is and is no refusal (\u00a72 item 6, a note with the known-of mark; a reader answers {\"not_sent\": reason}, and only the answer's kind is compared). `type` is the type a reader takes the note for. `fields` holds only the fields the row measured, as the server held them after the plugin sent them (in a specimen case, as the file the reader wrote held them): a reader's other fields are not compared, and each listed field is compared with the reader's value for it, equal or red. A listed field the note does not hold (an unset field of a new element) is the world's unset value after the save; a reader that sends field by field answers it as the world it writes to then holds it. `absent` lists keys that must not be in the reader's answer for the note. `extension` is every `x_` key of the element as the row read it, `{}` when it held none: a reader's `x_` keys are compared with it whole. A note with no entry in `expect` is in the vault so that a link can name it; nothing is expected of it.",
   "what the Save sent: in the cases whose `measured.expected_from` is 'what the Save sent' (the runs whose walk recorded each Save's request), `fields` is the request's body: the keys that Save carried, each with its value (`x_` keys among them). The plugin sends only what changed since its last write, so a reader may answer more keys than a case lists; only the listed keys and `absent` are compared. There is no `extension`, and `measured.server_after` stands beside it only where the server then held another value. `absent` lists keys a reader must not give for the note: the Save sent no such key, and it would have sent one it had read.",
   "reader_kind: present only on a case that the two kinds of reader answer differently (\u00a73 rules 6 and 11): `field-by-field` for a reader that sends an element field by field, `whole-folder` for one that writes a whole folder. A case without it is for every reader. A case with a kind is for a reader of that kind only: a runner runs it only for such a reader, and names every case it skips. Where \u00a73 rule 11 refuses one field, a case expects the note refused for a reader that writes a whole folder, and its twin, named with `-field-by-field` at the end and holding the same vault, expects for a reader that sends field by field the refused field in `absent` and the note's typed description sent (`measured.twin_of` names the first); the twin's `measured` is the row's, and where the plugin did other than the page, `reference_differs` says what it did.",
@@ -13,7 +13,7 @@
   "write: `value` is the field's value as the server held it (in a specimen case, as the world folder's file held it). `section` is what the writer wrote under the field's heading, from the line after the blank line under the heading to the end of the value, without the line ending after it (\u00a72 Body: a heading, a blank line, the value and a line ending). It is cut from the note the pull wrote. `second_save` is what the plugin said when that note was saved again with no edit: 'already up to date' means it read the section back as the value; it adds no expectation. A key the writer writes as a property and not as a section has `section: null` and `property`, the property's line as the pull wrote it (\u00a72 Body and item 4); a writer that writes no section for it passes, and the line is compared only where a writer can give it. `heading_in_note` is a heading the note already held for the key before the pull, and `heading` the heading line the pull then wrote (kept as the person wrote it, \u00a72 Body).",
   "ids: every UUID is replaced by 00000000-0000-7000-8000-0000000000NN through one table per case (the same id gives the same replacement within a case, not across cases); an id typed in capitals keeps its capitals. Link values in `fields` and `extension` are ids, never names.",
   "server fields: the typed notes carry none. In a note the pull wrote, `created_at`, `updated_at`, `change_seq` and `changed_via` are replaced by fixed made-up values (2000-01-01T00:00:00+00:00, 1, api); no case is about them, and no `expect` holds one of them. `doors`, a server field too (\u00a72 item 6), is expected in one specimen case as the file the reader wrote held it.",
-  "measured: the run file, its rows, the plugin build, what was done, and the plugin's last notice (`plugin_said`). `refused_by: \"the platform\"` marks a refusal onlyworlds.com made, not the plugin: the plugin sent the value and the API refused it (its error is in the row), and the element stood as it was; in a case of several notes it is an object, the note's path to \"the platform\". A refused note without it was refused by the plugin itself (it said nothing was sent), or its case carries `reference_differs`. A run is a file of the plugin keeper's walks; its world was made for the run and deleted after it. In a specimen case `run` is the print, `rows` the print's files, and `build` names the specimen's writer and reader. `refused_by` on a field-by-field case whose refused field is in `absent` says the platform refused the save that carried it; `sent` is what that save carried. `at_3_27_0` names the row of a run on the plugin's 3.27.0 that shows what the case expects, and `at_3_27_1` a row of the reference writer's 3.27.1 (on a case written from the page or cut from the specimen's rows, what that release did with the same reading), and `at_3_28_0` the case's row in the run of this file on the reference writer's 3.28.0, where it shows what the case expects. `specimen_said` is the specimen reader's own words for a note it refused. In a case written from the page, `build` says so, `expected_from` says whose answer it is and who is to run it, and `catches` (the outside reader's block) names the wrong reader the case turns red. `whole_folder_reader`, where present, says that a specimen reader that writes a whole folder gives the case's answer too. `vault_note` says where a note of the vault came from when it is not the row's own.",
+  "measured: the run file, its rows, the plugin build, what was done, and the plugin's last notice (`plugin_said`). `refused_by: \"the platform\"` marks a refusal onlyworlds.com made, not the plugin: the plugin sent the value and the API refused it (its error is in the row), and the element stood as it was; in a case of several notes it is an object, the note's path to \"the platform\". A refused note without it was refused by the plugin itself (it said nothing was sent), or its case carries `reference_differs`. A run is a file of the plugin keeper's walks; its world was made for the run and deleted after it, a harness run's on a mock server. In a specimen case `run` is the print, `rows` the print's files, and `build` names the specimen's writer and reader. `refused_by` on a field-by-field case whose refused field is in `absent` says the platform refused the save that carried it; `sent` is what that save carried. `at_3_27_0` names the row of a run on the plugin's 3.27.0 that shows what the case expects, and `at_3_27_1` a row of the reference writer's 3.27.1 (on a case written from the page or cut from the specimen's rows, what that release did with the same reading), and `at_3_28_0` the case's row in the run of this file on the reference writer's 3.28.0, where it shows what the case expects. `specimen_said` is the specimen reader's own words for a note it refused. In a case written from the page, `build` says so, `expected_from` says whose answer it is and who is to run it, and `catches` (the outside reader's block) names the wrong reader the case turns red. `whole_folder_reader`, where present, says that a specimen reader that writes a whole folder gives the case's answer too. `vault_note` says where a note of the vault came from when it is not the row's own.",
   "schema: field kinds and labels are read from schema-dist's schema.json as pinned with the page; the types here are character, narrative, location, event and pin.",
   "not written: one row where the run and the page then differed (a wikilink in a foreign key read back as an id, before \u00a73 rule 7 said so) has no case; \u00a73 rule 7 has cases of its own."
  ],
@@ -6533,6 +6533,224 @@
     "rows": [
      "p3-02-a-foreign-list-item-naming-no-element-note-stays-text-beside-a-good-one"
     ]
+   }
+  },
+  {
+   "name": "32-a-the-trimmed-mark-is-a-property-as-served",
+   "kind": "write",
+   "pins": "\u00a72 item 4 (`x_served_trimmed` is a foreign key, written as any foreign key is) and item 8 (a list of strings is a block list); \u00a73 rule 7 says what a reader then does with it",
+   "type": "narrative",
+   "field": "x_served_trimmed",
+   "value": [
+    "characters"
+   ],
+   "section": null,
+   "property": "x_served_trimmed:\n  - characters",
+   "measured": {
+    "run": "obsidian-trim-harness-3.32.3-run.json",
+    "rows": [
+     "vault_after_download"
+    ],
+    "build": "3.32.3 (b93bce8), the released plugin's own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian",
+    "action": "Download world wrote the note of a Message served with `characters` trimmed and the mark naming it",
+    "real_app": "obsidian-trim-3.32.3-2bbbe77fe06c.json, T2: the note after Download world holds `x_served_trimmed:` as a block list naming `characters`",
+    "replay": "a live replay stages the element by a read that is served trimmed and sealed, never by writing it: the platform refuses a write that carries `x_served_trimmed`, and never stores a seal a write carries"
+   }
+  },
+  {
+   "name": "32-b-the-seal-is-a-property-as-served",
+   "kind": "write",
+   "pins": "\u00a72 item 6 (the note of an element served with `left_out_seal` carries it as a property, the string as it was served) and item 8",
+   "type": "narrative",
+   "field": "left_out_seal",
+   "value": "AAECAwQFBgcICQoLDA0ODw",
+   "section": null,
+   "property": "left_out_seal: AAECAwQFBgcICQoLDA0ODw",
+   "measured": {
+    "run": "obsidian-trim-harness-3.32.3-run.json",
+    "rows": [
+     "vault_after_download"
+    ],
+    "build": "3.32.3 (b93bce8), the released plugin's own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian",
+    "action": "Download world wrote the note of a Message served with a seal",
+    "real_app": "obsidian-trim-3.32.3-2bbbe77fe06c.json, T2: the note holds `left_out_seal:` with the served string, double-quoted there since that seal starts with a digit (item 8)",
+    "vault_note": "the seal is the harness's own made-up string",
+    "replay": "a live replay stages the element by a read that is served trimmed and sealed, never by writing it: the platform refuses a write that carries `x_served_trimmed`, and never stores a seal a write carries"
+   }
+  },
+  {
+   "name": "32-c-a-trimmed-note-with-its-story-edited-sends-the-story-and-the-seal",
+   "kind": "read",
+   "pins": "\u00a73 rule 7 (a reader that sends field by field sends neither `x_served_trimmed` nor a field it names) and \u00a72 item 6 (it sends the seal, as it stands in the note, with every write from the note)",
+   "reader_kind": "field-by-field",
+   "world_folder": "OnlyWorlds/Worlds/World",
+   "vault": {
+    "OnlyWorlds/Worlds/World/Elements/Narrative/Letter One.md": "---\nname: Letter One\nid: 00000000-0000-7000-8000-0000000000a1\nsupertype: Message\nsubtype: \"\"\nimage_url: \"\"\nstart_date:\nend_date:\norder:\ncharacters:\n  - \"[[Kit]]\"\nparent_narrative: \"\"\nprotagonist: \"\"\nantagonist: \"\"\nnarrator: \"\"\nconservator: \"\"\nevents: []\nobjects: []\nlocations: []\nspecies: []\ncreatures: []\ninstitutions: []\ntraits: []\ncollectives: []\nzones: []\nabilities: []\nphenomena: []\nlanguages: []\nfamilies: []\nrelations: []\ntitles: []\nconstructs: []\nlaws: []\nx_served_trimmed:\n  - characters\nleft_out_seal: AAECAwQFBgcICQoLDA0ODw\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Story\n\nCome to the old well.\n\n### Description\n\n\n### Consequences\n\n\n",
+    "OnlyWorlds/Worlds/World/Elements/Character/Kit.md": "---\nname: Kit\nid: 00000000-0000-7000-8000-0000000000a2\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nfriends: []\nrivals: []\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n"
+   },
+   "expect": {
+    "OnlyWorlds/Worlds/World/Elements/Narrative/Letter One.md": {
+     "type": "narrative",
+     "fields": {
+      "story": "Come to the old well.",
+      "left_out_seal": "AAECAwQFBgcICQoLDA0ODw"
+     },
+     "absent": [
+      "x_served_trimmed",
+      "characters"
+     ]
+    }
+   },
+   "measured": {
+    "run": "obsidian-trim-harness-3.32.3-run.json",
+    "rows": [
+     "a"
+    ],
+    "build": "3.32.3 (b93bce8), the released plugin's own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian",
+    "action": "Download world, then the Letter's story edited in the note, `characters` untouched, and Save element",
+    "expected_from": "what the Save sent",
+    "plugin_said": "Narrative saved.",
+    "real_app": "obsidian-trim-3.32.3-2bbbe77fe06c.json, T4: after an unhide, the note typed into and saved: saved, `characters` not sent, the recipient hidden then shown kept",
+    "vault_note": "the run's vault is a world `W` with the Characters `Vee` and `Wen`; here it is the cases' world folder and two names the cases already use (Vee is Kit, Wen is Orin), the ids replaced and the server stamps made up as the notes say, every other byte the run's. The seal is the harness's own made-up string. Left out: the plugin's README.md in `OnlyWorlds/` and its W.base (no notes), world.json (no case of the plugin's runs carries one) and World.md (in this row the save harness's own, a line with a made-up key)"
+   }
+  },
+  {
+   "name": "32-d-a-recipient-typed-into-a-trimmed-list-is-not-sent",
+   "kind": "read",
+   "pins": "\u00a73 rule 7 (`x_served_trimmed` is never sent in a write, nor a field it names, changed or not)",
+   "reader_kind": "field-by-field",
+   "world_folder": "OnlyWorlds/Worlds/World",
+   "vault": {
+    "OnlyWorlds/Worlds/World/Elements/Narrative/Letter One.md": "---\nname: Letter One\nid: 00000000-0000-7000-8000-0000000000a1\nsupertype: Message\nsubtype: \"\"\nimage_url: \"\"\nstart_date:\nend_date:\norder:\ncharacters:\n  - \"[[Kit]]\"\n  - \"[[Orin]]\"\nparent_narrative: \"\"\nprotagonist: \"\"\nantagonist: \"\"\nnarrator: \"\"\nconservator: \"\"\nevents: []\nobjects: []\nlocations: []\nspecies: []\ncreatures: []\ninstitutions: []\ntraits: []\ncollectives: []\nzones: []\nabilities: []\nphenomena: []\nlanguages: []\nfamilies: []\nrelations: []\ntitles: []\nconstructs: []\nlaws: []\nx_served_trimmed:\n  - characters\nleft_out_seal: AAECAwQFBgcICQoLDA0ODw\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Story\n\nCome to the well.\n\n### Description\n\n\n### Consequences\n\n\n",
+    "OnlyWorlds/Worlds/World/Elements/Character/Kit.md": "---\nname: Kit\nid: 00000000-0000-7000-8000-0000000000a2\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nfriends: []\nrivals: []\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n",
+    "OnlyWorlds/Worlds/World/Elements/Character/Orin.md": "---\nname: Orin\nid: 00000000-0000-7000-8000-0000000000a3\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nfriends: []\nrivals: []\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n"
+   },
+   "expect": {
+    "OnlyWorlds/Worlds/World/Elements/Narrative/Letter One.md": {
+     "type": "narrative",
+     "fields": {},
+     "absent": [
+      "x_served_trimmed",
+      "characters"
+     ]
+    }
+   },
+   "measured": {
+    "run": "obsidian-trim-harness-3.32.3-run.json",
+    "rows": [
+     "b"
+    ],
+    "build": "3.32.3 (b93bce8), the released plugin's own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian",
+    "action": "Download world, then a second recipient (Orin) typed into the Letter's trimmed `characters`, nothing else changed, and Save element",
+    "expected_from": "what the Save sent",
+    "plugin_said": "Narrative \"Letter One\": \"characters\" not sent. You were shown it with someone hidden from you, so onlyworlds.com keeps its own; Download world to see what it holds now.",
+    "sent": "nothing (the harness's server saw a read of the element and no write)",
+    "real_app": "obsidian-trim-3.32.3-2bbbe77fe06c.json, T6: a second recipient typed into the trimmed `characters` and saved: the field is not sent, and the person is told",
+    "vault_note": "the run's vault is a world `W` with the Characters `Vee` and `Wen`; here it is the cases' world folder and two names the cases already use (Vee is Kit, Wen is Orin), the ids replaced and the server stamps made up as the notes say, every other byte the run's. The seal is the harness's own made-up string. Left out: the plugin's README.md in `OnlyWorlds/` and its W.base (no notes), world.json (no case of the plugin's runs carries one) and World.md (in this row the save harness's own, a line with a made-up key)"
+   }
+  },
+  {
+   "name": "32-e-the-trimmed-mark-and-the-seal-read-back-whole-folder",
+   "kind": "read",
+   "pins": "\u00a73 rule 7 (a key that starts with `x_` crosses and comes back as itself) and \u00a72 item 6 (a reader that writes a whole folder writes the seal back to the file as it came; the profile's key, never a person's own)",
+   "reader_kind": "whole-folder",
+   "world_folder": "OnlyWorlds/Worlds/World",
+   "vault": {
+    "OnlyWorlds/Worlds/World/Elements/Narrative/letter--000000a1.md": "---\nid: 00000000-0000-7000-8000-0000000000a1\nname: Letter\nx_served_trimmed:\n- characters\nleft_out_seal: sealed-abc123\n---\n\n### Description\n\n\n### Story\n\nMeet me.\n\n### Consequences\n\n\n",
+    "OnlyWorlds/Worlds/World/world.json": "{\"id\": \"00000000-0000-7000-8000-0000000000a2\", \"name\": \"W\"}\n"
+   },
+   "expect": {
+    "OnlyWorlds/Worlds/World/Elements/Narrative/letter--000000a1.md": {
+     "type": "narrative",
+     "fields": {
+      "left_out_seal": "sealed-abc123"
+     },
+     "extension": {
+      "x_served_trimmed": [
+       "characters"
+      ]
+     }
+    }
+   },
+   "measured": {
+    "run": "seal-trip-2026-12-14",
+    "rows": [
+     "src/elements/narrative/letter--000000a1.json",
+     "vault/Narrative/letter--000000a1.md",
+     "back/elements/narrative/letter--000000a1.json"
+    ],
+    "build": "a specimen writer and reader, whole-folder",
+    "action": "make-vault.py wrote the folder in src/ to the vault, and read-vault.py read the vault, with no edit, to a new folder (back/)",
+    "file_after": "the file after holds `left_out_seal` and `x_served_trimmed` at its top level as the folder before held them, no `x_properties`, and every field of the type, the unset ones in their empty shape; it also holds `created_by`, `changed_by` and `changed_via`, each null, which the folder before lacked; only the fields listed and the x_ keys are compared, not those three",
+    "vault_note": "the folder before was made up for the trip, not served by the platform: a Narrative with no `supertype` holding `x_served_trimmed`, which the platform sets only on a Message or a lens, and a seal of 13 characters, which the platform would not read (it reads a seal only as unpadded URL-safe base64, and no such text is 13 characters long)",
+    "layout": "the note stood at `Narrative/` at the vault's root beside `world.json`; it is moved here into the cases file's layout (`world_folder` and `Elements/Narrative/`), its bytes and its file name unchanged, and `world.json` with it. The vault's other files (two notes of a person's own, a `.base` file, `README.md` and `World.md`) are not copied"
+   }
+  },
+  {
+   "name": "32-f-a-friend-typed-into-a-sealed-note-sends-the-list-and-the-seal",
+   "kind": "read",
+   "pins": "\u00a72 item 6 (a reader that sends field by field sends the seal, as it stands in the note, with every write from the note: here a note with a seal and no `x_served_trimmed`)",
+   "reader_kind": "field-by-field",
+   "world_folder": "OnlyWorlds/Worlds/World",
+   "vault": {
+    "OnlyWorlds/Worlds/World/Elements/Character/Kit.md": "---\nname: Kit\nid: 00000000-0000-7000-8000-0000000000a1\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nfriends:\n  - \"[[Mia]]\"\n  - \"[[Orin]]\"\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nrivals: []\nleft_out_seal: AAECAwQFBgcICQoLDA0ODw\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\nAbout Kit.\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n",
+    "OnlyWorlds/Worlds/World/Elements/Character/Mia.md": "---\nname: Mia\nid: 00000000-0000-7000-8000-0000000000a2\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nfriends: []\nrivals: []\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n",
+    "OnlyWorlds/Worlds/World/Elements/Character/Orin.md": "---\nname: Orin\nid: 00000000-0000-7000-8000-0000000000a3\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nfriends: []\nrivals: []\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n"
+   },
+   "expect": {
+    "OnlyWorlds/Worlds/World/Elements/Character/Kit.md": {
+     "type": "character",
+     "fields": {
+      "friends": [
+       "00000000-0000-7000-8000-0000000000a2",
+       "00000000-0000-7000-8000-0000000000a3"
+      ],
+      "left_out_seal": "AAECAwQFBgcICQoLDA0ODw"
+     }
+    }
+   },
+   "measured": {
+    "run": "obsidian-seal-harness-3.32.3-run.json",
+    "rows": [
+     "b"
+    ],
+    "build": "3.32.3 (b93bce8), the released plugin's own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian",
+    "action": "Download world on a Character served with a seal and one friend, no mark; a second friend (Orin) typed into `friends`, nothing else changed, and Save element",
+    "expected_from": "what the Save sent",
+    "plugin_said": "Character saved.",
+    "vault_note": "the run's vault is a world `W` with the Characters `Kit`, `Vee` and `Wen`; here it is the cases' world folder and names the cases already use (Vee is Mia, Wen is Orin), the ids replaced and the server stamps made up as the notes say, every other byte the run's. The seal is the harness's own made-up string. Left out: the plugin's README.md in `OnlyWorlds/` and its W.base (no notes), world.json and World.md (in this row the save harness's own, a line with a made-up key)"
+   }
+  },
+  {
+   "name": "32-g-a-sealed-note-with-its-description-edited-sends-the-seal",
+   "kind": "read",
+   "pins": "\u00a72 item 6 (a reader that sends field by field sends the seal, as it stands in the note, with every write from the note: here a note with a seal and no `x_served_trimmed`)",
+   "reader_kind": "field-by-field",
+   "world_folder": "OnlyWorlds/Worlds/World",
+   "vault": {
+    "OnlyWorlds/Worlds/World/Elements/Character/Kit.md": "---\nname: Kit\nid: 00000000-0000-7000-8000-0000000000a1\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nfriends:\n  - \"[[Mia]]\"\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nrivals: []\nleft_out_seal: AAECAwQFBgcICQoLDA0ODw\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\nAbout Kit, edited.\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n",
+    "OnlyWorlds/Worlds/World/Elements/Character/Mia.md": "---\nname: Mia\nid: 00000000-0000-7000-8000-0000000000a2\nsupertype: \"\"\nsubtype: \"\"\nimage_url: \"\"\nheight:\nweight:\nbirth_date:\ncharisma:\ncoercion:\ncompetence:\ncompassion:\ncreativity:\ncourage:\nlevel:\nhit_points:\nSTR:\nDEX:\nCON:\nINT:\nWIS:\nCHA:\nspecies: []\ntraits: []\nabilities: []\nbirthplace: \"\"\nlanguages: []\nlocation: \"\"\nobjects: []\ninstitutions: []\nfamily: []\nfriends: []\nrivals: []\ncreated_at: \"2000-01-01T00:00:00+00:00\"\nupdated_at: \"2000-01-01T00:00:00+00:00\"\nchange_seq: 1\nchanged_via: api\n---\n\n### Description\n\n\n### Physicality\n\n\n### Mentality\n\n\n### Background\n\n\n### Motivations\n\n\n### Reputation\n\n\n"
+   },
+   "expect": {
+    "OnlyWorlds/Worlds/World/Elements/Character/Kit.md": {
+     "type": "character",
+     "fields": {
+      "description": "About Kit, edited.",
+      "left_out_seal": "AAECAwQFBgcICQoLDA0ODw"
+     }
+    }
+   },
+   "measured": {
+    "run": "obsidian-seal-harness-3.32.3-run.json",
+    "rows": [
+     "a"
+    ],
+    "build": "3.32.3 (b93bce8), the released plugin's own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian",
+    "action": "Download world on a Character served with a seal and one friend, no mark; its description edited in the note, `friends` untouched, and Save element",
+    "expected_from": "what the Save sent",
+    "plugin_said": "Character saved.",
+    "real_app": "obsidian-trim-3.32.3-2bbbe77fe06c.json, M1: an element of the same shape, a friends list pulled while one was hidden, its description saved after the unhide: both friends stay; the row does not show what the save sent",
+    "vault_note": "the run's vault is a world `W` with the Characters `Kit`, `Vee` and `Wen`; here it is the cases' world folder and names the cases already use (Vee is Mia, Wen is Orin), the ids replaced and the server stamps made up as the notes say, every other byte the run's. The seal is the harness's own made-up string. Left out: the plugin's README.md in `OnlyWorlds/` and its W.base (no notes), world.json and World.md (in this row the save harness's own, a line with a made-up key)"
    }
   }
  ]
