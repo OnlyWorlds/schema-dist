@@ -6,7 +6,7 @@
     "profile_tag": "v0.33.0-dist.68",
     "profile_page": "profiles/calendar.md"
   },
-  "generated_by": "@onlyworlds/sdk scripts/calendar-fixture-cases.mjs (the amendment's cases) over the 4.42.2 fixture; serial 89's cases written from the profile's rulings of 2026-10-29, their steps read from the SDK's kernel; serial 90's case (a refusal, no steps) written from its ruling of the same day; serial 149's cases (the bounds) written from its ruling of 2026-11-26 and the outside read of 2026-11-27, their steps read from the Python package's kernel (onlyworlds 0.149.0), which holds none of the bounds; two of them (offset-at-the-line-...) written by the SDK's owner and replayed on both kernels; serial 164's cases written from its rulings, their steps read from a copy of the SDK's kernel (@onlyworlds/sdk 4.256.1): an abbrev that is not a string with the abbrev absent; an abbrev of \"\" as given; a direction, restart or step_name of the wrong kind with the key absent, which the kernel reads the same as given; and the three ends-an-open-era-before-it cases as given, on the copy with one comparison mended (an era of any direction but down ends an open era before it), which reads them as with the direction absent",
+  "generated_by": "@onlyworlds/sdk scripts/calendar-fixture-cases.mjs (the amendment's cases) over the 4.42.2 fixture; serial 89's cases written from the profile's rulings of 2026-10-29, their steps read from the SDK's kernel; serial 90's case (a refusal, no steps) written from its ruling of the same day; serial 149's cases (the bounds) written from its ruling of 2026-11-26 and the outside read of 2026-11-27, their steps read from the Python package's kernel (onlyworlds 0.149.0), which holds none of the bounds; two of them (offset-at-the-line-...) written by the SDK's owner and replayed on both kernels; serial 164's cases written from its rulings, their steps read from a copy of the SDK's kernel (@onlyworlds/sdk 4.256.1): an abbrev that is not a string with the abbrev absent; an abbrev of \"\" as given; a direction, restart or step_name of the wrong kind with the key absent, which the kernel reads the same as given; and the three ends-an-open-era-before-it cases as given, on the copy with one comparison mended (an era of any direction but down ends an open era before it), which reads them as with the direction absent; serial 165's cases written from its rulings, their steps read from a copy of the SDK's kernel (@onlyworlds/sdk 4.256.3) on the values as given",
   "notes": [
     "value: the raw atlas_calendar field value (an object, or a JSON string). valid: the SDK reader (readCalendarValue) returns a calendar; false means not a calendar, the reader shows bare numbers.",
     "words: exactly what formatStep prints. breakdown: breakdownStep with its keys, except era, which is the era's name (or null) in place of the era object.",
@@ -14,7 +14,7 @@
     "date_fields and world_points (one case, date-fields-by-their-name): the element fields that hold a date, each as type.field in sorted order, by the name alone (date, or ending in _date) in the schema of this serial; and the World's three fields on the same line, sorted. value is the smallest calendar, and its steps read as in any case.",
     "world and speaks (twelve cases, the world-names ones): the World's own keys, x_calendar among them when the World names a calendar, absent or null when it names none; and the id of the element whose calendar speaks, or null when none does. Every calendar in such a case is value, and its steps read as in any case; an element that carries a value that is not a calendar carries refuse-version's value.",
     "the bounds (serial 149): a case named <bound>-at-the-bound-<n> is a calendar at a bound's line and refuse-<bound>-past-the-bound-<n+1> the value one past it; where the bound is on a list's entry, the refusal comes twice, -in-the-first-entry and -in-the-last-entry, the entry that carries it first in one list of three and last in the other; a string's length is in Unicode code points, as decoded from the JSON.",
-    "a step shown as a plain number (serial 149: a date past the exact range, by its step, its year index plus a leap rule's offset, or its year in its era): words is the step as an integer, and every field of its breakdown is null."
+    "a step shown as a plain number (serial 149: a date past the exact range, by its step, its year index plus a leap rule's offset, or its year in its era): words is the step written in decimal digits, a string as every words is, with a minus sign before a negative step (\"-9007199254740992\"), and every field of its breakdown is null."
   ],
   "cases": [
     {
@@ -18449,6 +18449,686 @@
             "absYear": 7,
             "year": 3,
             "era": "Late",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "format-empty-token-takes-one-mark-a-side",
+      "why": "{day},, {weekday} {year}: the empty token (no week) takes at most one mark on a side, so of the two commas before it the nearer goes and the farther stays",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day},, {weekday} {year}"
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "6, 1",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "format-empty-token-between-brackets",
+      "why": "({weekday}) {day}: a bracket is none of the three marks, so the empty token (no week) takes nothing and becomes one space, and the bracket at the line's start stays, since only white space and the three marks are cut from the ends",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "({weekday}) {day}"
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "( ) 6",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "format-marks-at-the-edges-with-no-empty-token",
+      "why": ";{day};: a line with no empty token still has white space and the three marks cut from both ends",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": ";{day};"
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "6",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "format-empty-token-takes-the-nearest-mark-only",
+      "why": "{day} , ; {weekday} {year}: the empty token (no week) takes the white space beside it, the nearer mark and the white space beyond that mark; the farther comma stays",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day} , ; {weekday} {year}"
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "6 , 1",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "format-every-token-empty-reads-as-nothing",
+      "why": "{weekday}, {era}: every token is empty (no week, no era), so the words are the empty string",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{weekday}, {era}"
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-abbrev-empty-takes-the-comma-before-it",
+      "why": "{year}, {era} on an era whose abbrev is \"\": the era prints empty, so it is a token with no value and takes the white space and the comma before it",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{year}, {era}",
+        "eras": [
+          {
+            "name": "Old",
+            "abbrev": "",
+            "start": 0
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "2",
+          "breakdown": {
+            "absYear": 1,
+            "year": 2,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-abbrev-empty-between-brackets",
+      "why": "{year} ({era}) on an era whose abbrev is \"\": the empty era takes nothing between brackets and becomes one space, as a token with no value does",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{year} ({era})",
+        "eras": [
+          {
+            "name": "Old",
+            "abbrev": "",
+            "start": 0
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "2 ( )",
+          "breakdown": {
+            "absYear": 1,
+            "year": 2,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-down-with-a-space-after-is-not-down",
+      "why": "direction \"down \" is not the string down: it reads as if it were absent, so the era counts up from its start and holds no step before it (a reader that cuts white space from the end of the value reads a down era)",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0,
+            "direction": "down "
+          },
+          {
+            "name": "New",
+            "start": 100
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": -5,
+          "words": "6 Thaw, -1",
+          "breakdown": {
+            "absYear": -1,
+            "year": -1,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 5,
+          "words": "6 Frost, 1 Old",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 105,
+          "words": "6 Frost, 1 New",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "New",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "format-white-space-run-with-no-empty-token",
+      "why": "{day}  {month}: two spaces between two tokens that both have a value, on a line with no empty token, become one space, since the run pass runs on every line",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day}  {month}"
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "6 Frost",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "format-empty-token-between-no-break-spaces",
+      "why": "{day}, a no-break space (U+00A0), {weekday}, a no-break space, {month}: a no-break space is white space, so the empty token (no week) takes the one on each side and becomes one space (a reader whose white space is the ASCII space alone keeps both)",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day}\u00a0{weekday}\u00a0{month}"
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 25,
+          "words": "6 Frost",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-up-end-is-outside-the-era",
+      "why": "an up era from 0 with end 20 and no later era: step 19 is its last step, and the step on its end, 20, is in no era (a reader that holds the end in the era words it as year 1 of Old)",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0,
+            "end": 20
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 0,
+          "words": "1 Frost, 1 Old",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 19,
+          "words": "10 Thaw, 1 Old",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Old",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 10,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 20,
+          "words": "1 Frost, 1",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 21,
+          "words": "2 Frost, 1",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 2,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-down-end-is-inside-the-era",
+      "why": "a down era with its pivot at 0 and end -20: the step on its end, -20, is its lowest step and in the era, and step -21 is in no era (a reader that leaves the end out of the era words -20 as a bare year)",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Before",
+            "start": 0,
+            "direction": "down",
+            "end": -20
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": -21,
+          "words": "10 Thaw, -2",
+          "breakdown": {
+            "absYear": -2,
+            "year": -2,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 10,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": -20,
+          "words": "1 Frost, 1 Before",
+          "breakdown": {
+            "absYear": -1,
+            "year": 1,
+            "era": "Before",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": -19,
+          "words": "2 Frost, 1 Before",
+          "breakdown": {
+            "absYear": -1,
+            "year": 1,
+            "era": "Before",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 2,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": -1,
+          "words": "10 Thaw, 1 Before",
+          "breakdown": {
+            "absYear": -1,
+            "year": 1,
+            "era": "Before",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 10,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 0,
+          "words": "1 Frost, 0",
+          "breakdown": {
+            "absYear": 0,
+            "year": 0,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-open-end-runs-to-the-next-start-not-the-next-listed",
+      "why": "an up era with no end runs to the start of the next up era in order of start, wherever it stands in the list: Mid, listed first at 60, is not ended by Early, listed after it at 0, so step 70 is year 1 of Mid (a reader that takes the next era in list order ends Mid where Early starts, before Mid begins, and words step 70 as year 4 of Early)",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Mid",
+            "start": 60
+          },
+          {
+            "name": "Early",
+            "start": 0
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 30,
+          "words": "1 Thaw, 2 Early",
+          "breakdown": {
+            "absYear": 1,
+            "year": 2,
+            "era": "Early",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 70,
+          "words": "1 Thaw, 1 Mid",
+          "breakdown": {
+            "absYear": 3,
+            "year": 1,
+            "era": "Mid",
             "month": 2,
             "monthName": "Thaw",
             "day": 1,
