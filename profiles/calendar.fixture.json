@@ -6,7 +6,7 @@
     "profile_tag": "v0.33.0-dist.68",
     "profile_page": "profiles/calendar.md"
   },
-  "generated_by": "@onlyworlds/sdk scripts/calendar-fixture-cases.mjs (the amendment's cases) over the 4.42.2 fixture; serial 89's cases written from the profile's rulings of 2026-10-29, their steps read from the SDK's kernel; serial 90's case (a refusal, no steps) written from its ruling of the same day; serial 149's cases (the bounds) written from its ruling of 2026-11-26 and the outside read of 2026-11-27, their steps read from the Python package's kernel (onlyworlds 0.149.0), which holds none of the bounds; two of them (offset-at-the-line-...) written by the SDK's owner and replayed on both kernels",
+  "generated_by": "@onlyworlds/sdk scripts/calendar-fixture-cases.mjs (the amendment's cases) over the 4.42.2 fixture; serial 89's cases written from the profile's rulings of 2026-10-29, their steps read from the SDK's kernel; serial 90's case (a refusal, no steps) written from its ruling of the same day; serial 149's cases (the bounds) written from its ruling of 2026-11-26 and the outside read of 2026-11-27, their steps read from the Python package's kernel (onlyworlds 0.149.0), which holds none of the bounds; two of them (offset-at-the-line-...) written by the SDK's owner and replayed on both kernels; serial 164's cases written from its rulings, their steps read from a copy of the SDK's kernel (@onlyworlds/sdk 4.256.1): an abbrev that is not a string with the abbrev absent; an abbrev of \"\" as given; a direction, restart or step_name of the wrong kind with the key absent, which the kernel reads the same as given; and the three ends-an-open-era-before-it cases as given, on the copy with one comparison mended (an era of any direction but down ends an open era before it), which reads them as with the direction absent",
   "notes": [
     "value: the raw atlas_calendar field value (an object, or a JSON string). valid: the SDK reader (readCalendarValue) returns a calendar; false means not a calendar, the reader shows bare numbers.",
     "words: exactly what formatStep prints. breakdown: breakdownStep with its keys, except era, which is the era's name (or null) in place of the era object.",
@@ -2123,7 +2123,7 @@
     },
     {
       "name": "era-tie-up-wins-listed-second",
-      "why": "equal starts: the up era wins the tie over a non-up spelling listed first",
+      "why": "equal starts between two eras that both count up (a direction of sideways counts as up): the later-listed era, Upward, wins the tie, and Sideways, listed first, loses it",
       "value": {
         "version": 1,
         "grain": "month",
@@ -16765,6 +16765,1692 @@
             "era": null,
             "month": 1,
             "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-abbrev-an-object-is-ignored",
+      "why": "an era's abbrev that is not a string (an object) is ignored: {era} prints the era's name, as with the abbrev absent",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day} {month} {year} {era}",
+        "eras": [
+          {
+            "name": "Age of Tea",
+            "start": 0,
+            "abbrev": {
+              "short": "AT"
+            }
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 5,
+          "words": "6 Frost 1 Age of Tea",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Age of Tea",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-abbrev-a-number-is-ignored",
+      "why": "an era's abbrev that is not a string (the number 12) is ignored: {era} prints the era's name, as with the abbrev absent",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day} {month} {year} {era}",
+        "eras": [
+          {
+            "name": "Age of Tea",
+            "start": 0,
+            "abbrev": 12
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 5,
+          "words": "6 Frost 1 Age of Tea",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Age of Tea",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-abbrev-true-is-ignored",
+      "why": "an era's abbrev that is not a string (true) is ignored: {era} prints the era's name, as with the abbrev absent",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day} {month} {year} {era}",
+        "eras": [
+          {
+            "name": "Age of Tea",
+            "start": 0,
+            "abbrev": true
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 5,
+          "words": "6 Frost 1 Age of Tea",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Age of Tea",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-abbrev-a-list-of-300-letters-is-ignored",
+      "why": "an era's abbrev that is not a string (a list of 300 one-letter strings) is ignored: {era} prints the era's name, as with the abbrev absent, and the value counts toward no size bound, so the value is a calendar",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day} {month} {year} {era}",
+        "eras": [
+          {
+            "name": "Age of Tea",
+            "start": 0,
+            "abbrev": [
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a"
+            ]
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 5,
+          "words": "6 Frost 1 Age of Tea",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Age of Tea",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-sideways-on-the-older-era-counts-up",
+      "why": "an era's direction that is not the string down (\"sideways\") reads as if it were absent: the older era counts up from its start, and the newer ends it",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0,
+            "direction": "sideways"
+          },
+          {
+            "name": "New",
+            "start": 100
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": -5,
+          "words": "6 Thaw, -1",
+          "breakdown": {
+            "absYear": -1,
+            "year": -1,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 5,
+          "words": "6 Frost, 1 Old",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 105,
+          "words": "6 Frost, 1 New",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "New",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-in-capitals-is-not-down",
+      "why": "direction \"DOWN\" is not the string down: it reads as if it were absent, so the era counts up from its start and holds no step before it",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0,
+            "direction": "DOWN"
+          },
+          {
+            "name": "New",
+            "start": 100
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": -5,
+          "words": "6 Thaw, -1",
+          "breakdown": {
+            "absYear": -1,
+            "year": -1,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 5,
+          "words": "6 Frost, 1 Old",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 105,
+          "words": "6 Frost, 1 New",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "New",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-restart-no-reads-as-absent",
+      "why": "an era's restart is off only when it is false: \"no\" reads as if it were absent, so the era counts its years from its start",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Late",
+            "start": 100,
+            "restart": "no"
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 99,
+          "words": "10 Thaw, 4",
+          "breakdown": {
+            "absYear": 4,
+            "year": 4,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 10,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 100,
+          "words": "1 Frost, 1 Late",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "Late",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 150,
+          "words": "1 Thaw, 3 Late",
+          "breakdown": {
+            "absYear": 7,
+            "year": 3,
+            "era": "Late",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-restart-zero-reads-as-absent",
+      "why": "an era's restart is off only when it is false: 0 reads as if it were absent, so the era counts its years from its start",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Late",
+            "start": 100,
+            "restart": 0
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 99,
+          "words": "10 Thaw, 4",
+          "breakdown": {
+            "absYear": 4,
+            "year": 4,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 10,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 100,
+          "words": "1 Frost, 1 Late",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "Late",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 150,
+          "words": "1 Thaw, 3 Late",
+          "breakdown": {
+            "absYear": 7,
+            "year": 3,
+            "era": "Late",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "step-name-a-number-is-ignored",
+      "why": "a step_name that is not a string (the number 5) is ignored, as a format is: a calendar, its words those of the key absent",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "step_name": 5
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 0,
+          "words": "1 Frost, 0",
+          "breakdown": {
+            "absYear": 0,
+            "year": 0,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 25,
+          "words": "6 Frost, 1",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "step-name-a-list-of-300-strings-is-ignored",
+      "why": "a step_name that is not a string (a list of 300 strings) is ignored, as a format is: a calendar, its words those of the key absent",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "step_name": [
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step",
+          "step"
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 0,
+          "words": "1 Frost, 0",
+          "breakdown": {
+            "absYear": 0,
+            "year": 0,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 25,
+          "words": "6 Frost, 1",
+          "breakdown": {
+            "absYear": 1,
+            "year": 1,
+            "era": null,
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-sideways-ends-an-open-era-before-it",
+      "why": "an era's direction that is not the string down (\"sideways\") reads as if it were absent, so the era counts up: New, with an end, ends Old, which has none, and a step after New's end is in no era",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0
+          },
+          {
+            "name": "New",
+            "start": 100,
+            "end": 200,
+            "direction": "sideways"
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 50,
+          "words": "1 Thaw, 3 Old",
+          "breakdown": {
+            "absYear": 2,
+            "year": 3,
+            "era": "Old",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 150,
+          "words": "1 Thaw, 3 New",
+          "breakdown": {
+            "absYear": 7,
+            "year": 3,
+            "era": "New",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 250,
+          "words": "1 Thaw, 12",
+          "breakdown": {
+            "absYear": 12,
+            "year": 12,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-a-number-ends-an-open-era-before-it",
+      "why": "an era's direction that is not the string down (the number 1) reads as if it were absent, so the era counts up: New, with an end, ends Old, which has none, and a step after New's end is in no era",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0
+          },
+          {
+            "name": "New",
+            "start": 100,
+            "end": 200,
+            "direction": 1
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 50,
+          "words": "1 Thaw, 3 Old",
+          "breakdown": {
+            "absYear": 2,
+            "year": 3,
+            "era": "Old",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 150,
+          "words": "1 Thaw, 3 New",
+          "breakdown": {
+            "absYear": 7,
+            "year": 3,
+            "era": "New",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 250,
+          "words": "1 Thaw, 12",
+          "breakdown": {
+            "absYear": 12,
+            "year": 12,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-an-object-ends-an-open-era-before-it",
+      "why": "an era's direction that is not the string down (an object) reads as if it were absent, so the era counts up: New, with an end, ends Old, which has none, and a step after New's end is in no era",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0
+          },
+          {
+            "name": "New",
+            "start": 100,
+            "end": 200,
+            "direction": {}
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 50,
+          "words": "1 Thaw, 3 Old",
+          "breakdown": {
+            "absYear": 2,
+            "year": 3,
+            "era": "Old",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 150,
+          "words": "1 Thaw, 3 New",
+          "breakdown": {
+            "absYear": 7,
+            "year": 3,
+            "era": "New",
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 250,
+          "words": "1 Thaw, 12",
+          "breakdown": {
+            "absYear": 12,
+            "year": 12,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-abbrev-empty-prints-nothing-beside-the-year",
+      "why": "an era's abbrev of \"\" is a string, so it is present: {era} prints it, empty, and never the era's name; nothing stands between {year} and {era}, so the words are the same whatever a reader does with the space beside an empty value",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "format": "{day} {month} {year}{era}",
+        "eras": [
+          {
+            "name": "Age of Tea",
+            "start": 0,
+            "abbrev": ""
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 5,
+          "words": "6 Frost 1",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Age of Tea",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-down-after-a-space-is-not-down",
+      "why": "direction \" down\" is not the string down: it reads as if it were absent, so the era counts up from its start and holds no step before it (a reader that trims the value reads a down era)",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0,
+            "direction": " down"
+          },
+          {
+            "name": "New",
+            "start": 100
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": -5,
+          "words": "6 Thaw, -1",
+          "breakdown": {
+            "absYear": -1,
+            "year": -1,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 5,
+          "words": "6 Frost, 1 Old",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 105,
+          "words": "6 Frost, 1 New",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "New",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-direction-a-list-holding-down-is-not-down",
+      "why": "direction [\"down\"] is not the string down: it reads as if it were absent, so the era counts up from its start and holds no step before it (a reader that takes the value's text reads a down era)",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Old",
+            "start": 0,
+            "direction": [
+              "down"
+            ]
+          },
+          {
+            "name": "New",
+            "start": 100
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": -5,
+          "words": "6 Thaw, -1",
+          "breakdown": {
+            "absYear": -1,
+            "year": -1,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 5,
+          "words": "6 Frost, 1 Old",
+          "breakdown": {
+            "absYear": 0,
+            "year": 1,
+            "era": "Old",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 105,
+          "words": "6 Frost, 1 New",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "New",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 6,
+            "intercalary": null,
+            "weekday": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "era-restart-false-as-text-reads-as-absent",
+      "why": "an era's restart is off only when it is false: the string \"false\" reads as if it were absent, so the era counts its years from its start",
+      "value": {
+        "version": 1,
+        "grain": "day",
+        "bundles": {
+          "months": {
+            "names": [
+              "Frost",
+              "Thaw"
+            ],
+            "lengths": [
+              10,
+              10
+            ]
+          }
+        },
+        "eras": [
+          {
+            "name": "Late",
+            "start": 100,
+            "restart": "false"
+          }
+        ]
+      },
+      "valid": true,
+      "steps": [
+        {
+          "step": 99,
+          "words": "10 Thaw, 4",
+          "breakdown": {
+            "absYear": 4,
+            "year": 4,
+            "era": null,
+            "month": 2,
+            "monthName": "Thaw",
+            "day": 10,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 100,
+          "words": "1 Frost, 1 Late",
+          "breakdown": {
+            "absYear": 5,
+            "year": 1,
+            "era": "Late",
+            "month": 1,
+            "monthName": "Frost",
+            "day": 1,
+            "intercalary": null,
+            "weekday": null
+          }
+        },
+        {
+          "step": 150,
+          "words": "1 Thaw, 3 Late",
+          "breakdown": {
+            "absYear": 7,
+            "year": 3,
+            "era": "Late",
+            "month": 2,
+            "monthName": "Thaw",
             "day": 1,
             "intercalary": null,
             "weekday": null
