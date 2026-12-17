@@ -1,0 +1,2682 @@
+{
+  "profile": "x_identity_key",
+  "profile_page": "profiles/identity.md",
+  "notes": [
+    "what this is: the cases of the identity profile (`profiles/identity.md`) for two worlds' calendars (rule 5 and \"Two worlds' calendars\") and for a being's appearances by key (rule 1). Written from the page.",
+    "worlds: each world of a case by a short name, with `world` (the World's own keys, `x_calendar` among them when the World names a calendar) and `elements` (each with `id`, `type`, `name`, `supertype`, and `atlas_calendar` and `x_identity_key` where it carries them). Which calendar speaks in a world is the calendar profile's reading (`profiles/calendar.md`, \"Which calendar speaks\").",
+    "compare (kind compare): `pairs` lists pairs of worlds and whether their dates compare: true when a step in one is the same step in the other, false when they do not compare. A pair is read either way round.",
+    "appearances (kind appearances): `key` is a being's key, and `appearances` the elements, by world and id, that are that being's appearances. Compared as a set: the order is not part of the answer.",
+    "numbers as written: in `same-key-whole-numbers-written-otherwise` the second world's months' lengths are written `10.0` and `1e1` in this file's text; a reader that loads the file keeps them as its JSON reader gives them.",
+    "pins: the page's sentence that yields the case's answer; why: the case in prose.",
+    "The ids are made up but for Hyperion's own: the world, its Hegemony Standard and the Consul, as the example world holds them."
+  ],
+  "cases": [
+    {
+      "name": "same-key-equal-values",
+      "kind": "compare",
+      "why": "each world's speaking calendar is a Construct; the two carry one key and the same value, under two names",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct, and the two carry the same key and the same value",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "a-construct-with-another-supertype",
+      "kind": "compare",
+      "why": "the table's world keeps its calendar on a Construct whose supertype is Reckoning, not calendar: it carries a calendar by the field",
+      "pins": "On which element: a Construct that carries a calendar, as the calendar profile's \"On which element\" says, by the field, whatever its supertype",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Reckoning",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "same-key-an-eras-year-base-differs",
+      "kind": "compare",
+      "why": "the PC era counts from 1 in one world and from 0 in the other: step 0 is named another year, so the values differ",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct, and the two carry the same key and the same value; Two worlds' calendars: only the keys the calendar profile defines for the value's version are compared, at every depth (the eras' keys too)",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 1
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "same-key-the-grain-differs",
+      "kind": "compare",
+      "why": "one world keeps its calendar in days and the other in years, every other key equal: a step is a day in one and a year in the other",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct, and the two carry the same key and the same value; Two worlds' calendars: only the keys the calendar profile defines for the value's version are compared, at every depth (`grain` too)",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "day",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "same-key-a-restart-written-and-left-out",
+      "kind": "compare",
+      "why": "the PC era says `restart` true in one world and leaves it out in the other: both count alike, and they are not written alike",
+      "pins": "Two worlds' calendars: \"the same value\" is the value as it is written, never as a reader fills it in",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "same-key-a-year-base-written-and-left-out",
+      "kind": "compare",
+      "why": "the Old Earth era has no `year_base` in one world and `year_base` 1 in the other: both count alike, and they are not written alike",
+      "pins": "Two worlds' calendars: \"the same value\" is the value as it is written, never as a reader fills it in",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down",
+                    "year_base": 1
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "same-key-a-months-name-differs",
+      "kind": "compare",
+      "why": "the second month is Thaw in one world and Thew in the other",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct, and the two carry the same key and the same value; Two worlds' calendars: every string is compared exactly as written",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 1,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thaw"
+                    ],
+                    "lengths": [
+                      10,
+                      10
+                    ]
+                  }
+                }
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 1,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thew"
+                    ],
+                    "lengths": [
+                      10,
+                      10
+                    ]
+                  }
+                }
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "same-key-the-eras-in-another-order",
+      "kind": "compare",
+      "why": "the same two eras, listed the other way round",
+      "pins": "Two worlds' calendars: every list in its order; two calendars that list their eras in another order do not compare",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  },
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "same-key-a-tools-own-key-differs",
+      "kind": "compare",
+      "why": "one value carries keys the calendar profile does not define, at the top and inside an era; they are left out",
+      "pins": "Two worlds' calendars: a key it does not define (a tool's own, which a writer must keep) is left out",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0,
+                    "x_colour": "#335577"
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1,
+                "x_colour": "#112233"
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "same-key-whole-numbers-written-otherwise",
+      "kind": "compare",
+      "why": "the months' lengths are 10 and 10 in one world and 10.0 and 1e1 in the other: the same whole numbers",
+      "pins": "Two worlds' calendars: a whole number is its value however written (`10`, `10.0`, `1e1`)",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 1,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thaw"
+                    ],
+                    "lengths": [
+                      10,
+                      10
+                    ]
+                  }
+                }
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 1,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thaw"
+                    ],
+                    "lengths": [
+                      10.0,
+                      1e1
+                    ]
+                  }
+                }
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "same-key-a-string-against-the-same-object",
+      "kind": "compare",
+      "why": "one world stores the value as a JSON string of the object the other stores",
+      "pins": "Two worlds' calendars: a value stored as a JSON string is parsed first (strict JSON)",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": "{\"eras\": [{\"name\": \"Old Earth\", \"start\": 0, \"abbrev\": \"O.E.\", \"restart\": true, \"direction\": \"down\"}, {\"name\": \"PC\", \"start\": 0, \"restart\": true, \"year_base\": 0}], \"grain\": \"Year\", \"format\": \"{year} {era}\", \"version\": 1}",
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "equal-values-and-no-key",
+      "kind": "compare",
+      "why": "the values are equal, and neither Construct carries a key",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct, and the two carry the same key and the same value",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              }
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              }
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "equal-values-and-a-key-on-one-only",
+      "kind": "compare",
+      "why": "the values are equal, and only one Construct carries a key",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct, and the two carry the same key and the same value",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              }
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "equal-values-and-different-keys",
+      "kind": "compare",
+      "why": "the values are equal, and the two Constructs carry two keys",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct, and the two carry the same key and the same value",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b82"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "the-keys-in-different-letter-case",
+      "kind": "compare",
+      "why": "one key is written in lowercase and the other in uppercase: each is in the form, and they are not written the same",
+      "pins": "rule 1: two elements carrying the same key, written the same (the address profile's \"The same id\")",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019B0C4D-5E6F-7A10-8B2C-3D4E5F6A7B81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "a-key-not-in-the-form",
+      "kind": "compare",
+      "why": "both Constructs carry the same key, but it is a name and not in the address profile's form: ignored",
+      "pins": "rule 2: a value that is not, the whole of it, in the address profile's form is ignored",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "hegemony-standard"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "hegemony-standard"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "a-key-with-a-space-before-it",
+      "kind": "compare",
+      "why": "both Constructs carry the same key with a space before it: not the whole of it in the form, so ignored",
+      "pins": "rule 2: a value that is not, the whole of it, with nothing before it or after it, in the address profile's form is ignored",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": " 019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": " 019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "calendars-on-two-characters-that-share-a-beings-key",
+      "kind": "compare",
+      "why": "each world's speaking calendar is carried by a Character, the Consul and the Envoy, who carry one being's key",
+      "pins": "On which element: a key on a Character or a Creature stays a being's, even if that element also carries a calendar; rule 5: carried by a Construct",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e2ddb-83c6-71a7-8000-a45b8b711e25"
+          },
+          "elements": [
+            {
+              "id": "068e2ddb-83c6-71a7-8000-a45b8b711e25",
+              "type": "character",
+              "name": "The Consul",
+              "supertype": "",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016602"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016602",
+              "type": "character",
+              "name": "The Envoy",
+              "supertype": "",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "calendars-on-two-objects-with-a-key",
+      "kind": "compare",
+      "why": "each world's speaking calendar is carried by an Object, and the two carry one key and the same value",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016621"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016621",
+              "type": "object",
+              "name": "The Consul's ship's clock",
+              "supertype": "",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016604"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016604",
+              "type": "object",
+              "name": "The Envoy's clock",
+              "supertype": "",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "a-construct-against-an-object",
+      "kind": "compare",
+      "why": "one world's speaking calendar is a Construct, the other's an Object; one key, the same value",
+      "pins": "rule 5: the calendar that speaks in each is carried by a Construct",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016604"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016604",
+              "type": "object",
+              "name": "The Envoy's clock",
+              "supertype": "",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "version-1-values-that-differ-only-by-except",
+      "kind": "compare",
+      "why": "two version-1 values, one with an `except` on its leap day: version 1 does not define `except`, so it is left out",
+      "pins": "Two worlds' calendars: only the keys the calendar profile defines for the value's `version` are compared (the intercalary entries' keys too)",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 1,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thaw"
+                    ],
+                    "lengths": [
+                      10,
+                      10
+                    ]
+                  }
+                },
+                "intercalary": [
+                  {
+                    "name": "Leap",
+                    "after_month": 2,
+                    "every_years": 4
+                  }
+                ]
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 1,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thaw"
+                    ],
+                    "lengths": [
+                      10,
+                      10
+                    ]
+                  }
+                },
+                "intercalary": [
+                  {
+                    "name": "Leap",
+                    "after_month": 2,
+                    "every_years": 4,
+                    "except": [
+                      100,
+                      400
+                    ]
+                  }
+                ]
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "version-2-values-that-differ-only-by-except",
+      "kind": "compare",
+      "why": "two version-2 values, one with an `except` on its leap day: version 2 defines `except`, so the values differ",
+      "pins": "Two worlds' calendars: only the keys the calendar profile defines for the value's `version` are compared (the intercalary entries' keys too)",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 2,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thaw"
+                    ],
+                    "lengths": [
+                      10,
+                      10
+                    ]
+                  }
+                },
+                "intercalary": [
+                  {
+                    "name": "Leap",
+                    "after_month": 2,
+                    "every_years": 4
+                  }
+                ]
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "version": 2,
+                "grain": "day",
+                "bundles": {
+                  "months": {
+                    "names": [
+                      "Frost",
+                      "Thaw"
+                    ],
+                    "lengths": [
+                      10,
+                      10
+                    ]
+                  }
+                },
+                "intercalary": [
+                  {
+                    "name": "Leap",
+                    "after_month": 2,
+                    "every_years": 4,
+                    "except": [
+                      100,
+                      400
+                    ]
+                  }
+                ]
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "null-against-the-key-absent",
+      "kind": "compare",
+      "why": "one value holds `step_name` and the PC era's `direction` as null, the other leaves both out",
+      "pins": "Two worlds' calendars: `null` is the key absent",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0,
+                    "direction": null
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1,
+                "step_name": null
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "a-keyed-calendar-the-world-does-not-name",
+      "kind": "compare",
+      "why": "Hyperion holds the keyed calendar and another, and its World names the other: the keyed one does not speak",
+      "pins": "rule 5: the calendar that speaks in each, by the World's own rule (the calendar profile's \"Which calendar speaks\")",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016620"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            },
+            {
+              "id": "019a7f00-0000-7000-8000-000000016620",
+              "type": "construct",
+              "name": "Web Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "WS",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              }
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "a-keyed-calendar-beside-another-and-none-named",
+      "kind": "compare",
+      "why": "Hyperion holds the keyed calendar and another, and its World names none: with two calendars none speaks",
+      "pins": "rule 5: the calendar that speaks in each, by the World's own rule (the calendar profile's \"Which calendar speaks\")",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            },
+            {
+              "id": "019a7f00-0000-7000-8000-000000016620",
+              "type": "construct",
+              "name": "Web Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "WS",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              }
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "the-only-calendar-and-none-named",
+      "kind": "compare",
+      "why": "neither World names a calendar, and each holds only the keyed one: it speaks",
+      "pins": "rule 5: the calendar that speaks in each, by the World's own rule (the calendar profile's \"Which calendar speaks\")",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        }
+      ]
+    },
+    {
+      "name": "one-world-keyed-to-two-others",
+      "kind": "compare",
+      "why": "Hyperion holds two keyed calendars and names the Hegemony Standard; the table's world shares that one's key and value, a third world the other's: only the speaking one counts",
+      "pins": "rule 5: the calendar that speaks in each, by the World's own rule",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion",
+            "x_calendar": "068e92e1-63df-7d1f-8000-4ca1e40d0001"
+          },
+          "elements": [
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            },
+            {
+              "id": "019a7f00-0000-7000-8000-000000016620",
+              "type": "construct",
+              "name": "Web Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "WS",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b82"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016601"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016601",
+              "type": "construct",
+              "name": "The Envoy's reckoning",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b81"
+            }
+          ]
+        },
+        "c": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016610",
+            "name": "The Web's world",
+            "x_calendar": "019a7f00-0000-7000-8000-000000016611"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016611",
+              "type": "construct",
+              "name": "Web Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "WS",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019b0c4d-5e6f-7a10-8b2c-3d4e5f6a7b82"
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "worlds": [
+            "a",
+            "b"
+          ],
+          "compare": true
+        },
+        {
+          "worlds": [
+            "a",
+            "c"
+          ],
+          "compare": false
+        },
+        {
+          "worlds": [
+            "b",
+            "c"
+          ],
+          "compare": false
+        }
+      ]
+    },
+    {
+      "name": "appearances-characters-and-creatures-only",
+      "kind": "appearances",
+      "why": "one key on a Character, a Creature, a Construct that carries a calendar and an Object: the being's appearances are the Character and the Creature",
+      "pins": "rule 1: on a calendar's element, the same calendar, never a being, so a reader that lists a being's appearances by key takes Characters and Creatures only",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion"
+          },
+          "elements": [
+            {
+              "id": "068e2ddb-83c6-71a7-8000-a45b8b711e25",
+              "type": "character",
+              "name": "The Consul",
+              "supertype": "",
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            },
+            {
+              "id": "068e92e1-63df-7d1f-8000-4ca1e40d0001",
+              "type": "construct",
+              "name": "Hegemony Standard",
+              "supertype": "Calendar",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016605",
+              "type": "creature",
+              "name": "Great Green Saurian",
+              "supertype": "",
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            },
+            {
+              "id": "019a7f00-0000-7000-8000-000000016604",
+              "type": "object",
+              "name": "The Envoy's clock",
+              "supertype": "",
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            }
+          ]
+        }
+      },
+      "key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71",
+      "appearances": [
+        {
+          "world": "a",
+          "id": "068e2ddb-83c6-71a7-8000-a45b8b711e25"
+        },
+        {
+          "world": "b",
+          "id": "019a7f00-0000-7000-8000-000000016605"
+        }
+      ]
+    },
+    {
+      "name": "appearances-a-character-that-carries-a-calendar",
+      "kind": "appearances",
+      "why": "the Consul carries a calendar and the being's key: a key on a Character stays a being's",
+      "pins": "On which element: a key on a Character or a Creature stays a being's, even if that element also carries a calendar",
+      "worlds": {
+        "a": {
+          "world": {
+            "id": "068e012b-52a9-79bf-8000-26bb67891425",
+            "name": "Hyperion"
+          },
+          "elements": [
+            {
+              "id": "068e2ddb-83c6-71a7-8000-a45b8b711e25",
+              "type": "character",
+              "name": "The Consul",
+              "supertype": "",
+              "atlas_calendar": {
+                "eras": [
+                  {
+                    "name": "Old Earth",
+                    "start": 0,
+                    "abbrev": "O.E.",
+                    "restart": true,
+                    "direction": "down"
+                  },
+                  {
+                    "name": "PC",
+                    "start": 0,
+                    "restart": true,
+                    "year_base": 0
+                  }
+                ],
+                "grain": "Year",
+                "format": "{year} {era}",
+                "version": 1
+              },
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            }
+          ]
+        },
+        "b": {
+          "world": {
+            "id": "019a7f00-0000-7000-8000-000000016600",
+            "name": "The table's world"
+          },
+          "elements": [
+            {
+              "id": "019a7f00-0000-7000-8000-000000016602",
+              "type": "character",
+              "name": "The Envoy",
+              "supertype": "",
+              "x_identity_key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71"
+            }
+          ]
+        }
+      },
+      "key": "019a1f3c-2b4e-7d10-8c3a-6f2e9b0d4a71",
+      "appearances": [
+        {
+          "world": "a",
+          "id": "068e2ddb-83c6-71a7-8000-a45b8b711e25"
+        },
+        {
+          "world": "b",
+          "id": "019a7f00-0000-7000-8000-000000016602"
+        }
+      ]
+    }
+  ]
+}

@@ -63,7 +63,11 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.32
+# publish_dist.py writes the dist README's version sentence from it. 0.3.33
+# (2026-12-17, serial 166) says a string field's text may hold CommonMark: a reader shows it as it
+# is or drawn, which fields it draws being its own, and a reader that draws draws at most the set
+# the README names, never raw HTML and never a fetched image, its paragraphs as CommonMark has them
+# and its code blocks fenced ones. This lint reads no text and gained no check. 0.3.32
 # (2026-12-14, serial 161) says a multi-link's order is part of its value: a list that holds the
 # same ids in another order is another value, a writer writes the entries in the order it holds
 # them, and a tool that decides whether a list has changed compares it place by place. This lint
@@ -106,7 +110,7 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.32"
+FORMAT_VERSION = "0.3.33"
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS

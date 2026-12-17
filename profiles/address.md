@@ -57,7 +57,7 @@ The reading is the form (`human` or `text`), the world (`null` in the in-world t
 
 **What it is not.**
 - **Not a foreign key.** A world's elements link to elements of the same world; an address in a text field is text, the single-world architecture stands, and no link field may hold one.
-- **Not an identity key.** `x_identity_key` (the identity profile) says two elements in different worlds are the same being. An address only points at one element; two addresses to one element say nothing about who it is.
+- **Not an identity key.** `x_identity_key` (the identity profile) says two elements in different worlds are the same being, or the same calendar. An address only points at one element; two addresses to one element say nothing about who it is.
 - **Not a promise that the target exists**, or that the reader may see it. The site's public page answers only while the world's page is on, and its element pages serve 19 of the 22 types. A pin, a marker or a zone has no page of its own: at its human address the site sends the world's owner, signed in, to their own page for it, sends any other reader to the world's page by its id when the public may read the element, and answers the page for a missing element otherwise. The address is still theirs, and a tool that opens an element by its triple opens them.
 
 **What onlyworlds.com commits to**: an id is never reused; an address outlives a rename of the element or the world; a deleted element answers like a missing one (the same 404 as a closed door).
