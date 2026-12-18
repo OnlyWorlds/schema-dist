@@ -231,9 +231,11 @@ rulings:
       this set: headings, emphasis and strong, strike, lists, quotes, code and
       code blocks, rules, tables, and links whose address is `http`, `https`
       or `ow://` (an `ow://` link as the element's name, as the address
-      profile reads it). It never draws raw HTML, and it never fetches an
-      image the text names: `![alt](address)` is shown as its alt text with
-      its link. A reader that draws follows CommonMark in what it draws, its
+      profile reads it). A link to any other address, or to an address with
+      no scheme, is not drawn as a link; its label is still shown. It never
+      draws raw HTML: it is shown as text, as it was typed. It never
+      fetches an image the text names: `![alt](address)` is shown as its alt
+      text. A reader that draws follows CommonMark in what it draws, its
       paragraphs included: a paragraph line's leading spaces and tabs are not
       drawn, in a quote too, and the set's code blocks are fenced ones, so an
       indented line is never a code block. A reader that does not draw shows
