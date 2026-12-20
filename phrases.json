@@ -1,7 +1,7 @@
 {
  "version": 1,
  "what": "A short phrase for each end of a link between two elements. A key under `phrases` names a link field as `type.field`; `out` reads from the element that holds the field, `back` from the element it names, and `side` says which of the two a tool shows when a line has room for one. A link field with no row here has no phrase. Presentation, not the standard.",
- "ruled": "2026-12-11",
+ "ruled": "2026-12-20",
  "phrases": {
   "narrative.events": {
    "out": "tells of",
@@ -171,6 +171,21 @@
   "location.industry_markets": {
    "out": "sends industry goods to",
    "back": "industry market of",
+   "side": "out"
+  },
+  "narrative.characters": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.locations": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "location.founders": {
+   "out": "founded by",
+   "back": "founder of",
    "side": "out"
   }
  }

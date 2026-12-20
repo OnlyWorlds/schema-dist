@@ -4,7 +4,8 @@
 
 Reads `world.json` and every `elements/<type>/*.json` under the folder (a name that ends in
 `.json` in exactly that case and does not begin with a dot, as the readers take one, and
-none under a dot-named folder; any other file is passed over) and reports, one line each: a file outside the 22 type folders, a missing or
+none under a dot-named folder or one named exactly `__MACOSX`, `.DS_Store` or `Thumbs.db`;
+any other file is passed over) and reports, one line each: a file outside the 22 type folders, a missing or
 duplicate UUID `id`, a key that is not a field of its type (the shape one real
 world's profile found three hundred of: `creature.characters`,
 `event.location`, `event.actor`), a value of the wrong shape for its kind, and
@@ -63,7 +64,12 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.33
+# publish_dist.py writes the dist README's version sentence from it. 0.3.34
+# (2026-12-20, serial 169) says a path with a segment that is exactly `__MACOSX`, `.DS_Store` or
+# `Thumbs.db`, compared as written, is never part of a world at any depth: a reader ignores it and a
+# writer never emits it. This lint passes over a file under such a folder as it passes over one
+# under a dot-named folder (OS_NAMES); the two names that are files never end in `.json` and were
+# already passed over in silence. 0.3.33
 # (2026-12-17, serial 166) says a string field's text may hold CommonMark: a reader shows it as it
 # is or drawn, which fields it draws being its own, and a reader that draws draws at most the set
 # the README names, never raw HTML and never a fetched image, its paragraphs as CommonMark has them
@@ -110,7 +116,11 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.33"
+FORMAT_VERSION = "0.3.34"
+# The three names an operating system writes into a folder a person opens or zips (folder spec
+# 4.7, OW-4, 0.3.34): a path with a segment that is exactly one of them, compared as written, is
+# never part of a world at any depth.
+OS_NAMES = ("__MACOSX", ".DS_Store", "Thumbs.db")
 
 # Keys an element body carries that the schema does not declare: the type
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS
@@ -308,7 +318,9 @@ def _json_files(elements: Path) -> list[Path]:
     Compared by the name as written, never by the disk's own matching, so one folder gives
     one count on every system (a glob for `*.json` ignores case on Windows, not on Linux).
     A file anywhere under a folder inside `elements/` whose name begins with a dot (a tool's
-    own, `.trash/`, `.obsidian/`) is passed over too: a tool's folder never fails a world.
+    own, `.trash/`, `.obsidian/`) is passed over too: a tool's folder never fails a world. So
+    is one under a folder named exactly `__MACOSX`, `.DS_Store` or `Thumbs.db` (OS_NAMES,
+    serial 169): an operating system wrote it, and it is never part of a world.
     Any other file is passed over in silence, as a file of another kind always was; of these,
     one that is not directly in a type folder is reported below, as before. The order is the
     path below `elements/` as written, compared by code point, never the system's comparison of
@@ -317,7 +329,8 @@ def _json_files(elements: Path) -> list[Path]:
     if not elements.is_dir():
         return []
     return sorted((p for p in elements.rglob("*") if p.is_file() and p.name.endswith(".json")
-                   and not any(part.startswith(".") for part in p.relative_to(elements).parts)),
+                   and not any(part.startswith(".") or part in OS_NAMES
+                               for part in p.relative_to(elements).parts)),
                   key=lambda p: p.relative_to(elements).as_posix())
 
 

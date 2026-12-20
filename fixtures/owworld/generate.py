@@ -341,6 +341,21 @@ def base_files():
     return {rel: data for rel, data in files.items() if rel not in DIAGNOSTIC_DROP}
 
 
+JUNK_INSIDE = ["media/.DS_Store", "media/Thumbs.db", "records/lab/.DS_Store", "records/lab/Thumbs.db"]
+
+
+def junk_files():
+    """The base world plus what an operating system writes into a folder a person opens (OW-4, ruled 2026-12-20):
+    a Thumbs.db and a .DS_Store in a producer's directory and in media/. Never part of a world: the
+    junk case's source. The base world itself never changes, so no other fixture's bytes move."""
+    files = base_files()
+    files["records/lab/Thumbs.db"] = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1Thumbs"
+    files["records/lab/.DS_Store"] = b"\x00\x00\x00\x01Bud1"
+    files["media/Thumbs.db"] = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1Thumbs"
+    files["media/.DS_Store"] = b"\x00\x00\x00\x01Bud1"
+    return files
+
+
 PRIVATE_PRODUCER = "fold"
 
 
@@ -506,6 +521,24 @@ def fixtures():
         build_zip(base() + [Entry("__MACOSX/abbey/._world.json", b"\x00\x05\x16\x07\x00\x02\x00\x00Mac OS X"),
                             Entry(".DS_Store", b"\x00\x00\x00\x01Bud1")]), test="OW-4", writer="refuse",
         rule="Archive junk a re-zip picks up (__MACOSX/, .DS_Store): never part of a world; ignored by a reader.")
+    add("pass-OW-4-junk-inside-records.owworld", build_zip(world_entries(junk_files())), test="OW-4",
+        writer="refuse", source="junk", left_out={"junk": JUNK_INSIDE},
+        rule="A Thumbs.db and a .DS_Store inside the world, in a producer's directory (records/lab/) and in media/: "
+             "a path with a segment that is exactly __MACOSX, .DS_Store or Thumbs.db is written by an operating "
+             "system, never by a producer or a person, so it is never part of a world at any depth, records/ and "
+             "media/ included. A reader accepts the file and leaves the four out of what it holds; a writer never "
+             "emits one (OW-4, ruled 2026-12-20).")
+    add("pass-OW-4-junk-inside-records-written.owworld", build_zip(world_entries(
+        {rel: data for rel, data in junk_files().items() if rel not in JUNK_INSIDE})), test="OW-4", role="writer",
+        source="junk",
+        rule="Writer, the same source (records/lab/ and media/ each holding a Thumbs.db and a .DS_Store): a writer "
+             "leaves the four out and emits everything else byte-exact, records/ included (OW-4 and section 4.5 "
+             "rule 6).")
+    add("fail-OW-4-junk-written.owworld", build_zip(world_entries(
+        {rel: data for rel, data in junk_files().items() if rel not in JUNK_INSIDE or rel == "records/lab/Thumbs.db"})),
+        test="OW-4", role="writer", writer="refuse", source="junk",
+        rule="Writer: the same source written with records/lab/Thumbs.db carried as a producer's file. It has no dot, "
+             "so no content-folder rule catches it: OW-4 alone does, at any depth, records/ included.")
 
     # -- OW-5: no second world inside the world; records/ never is one ----------------------------------------------
     add("fail-OW-5-nested.owworld", build_zip(base(extra=[("inner/world.json", jbytes(dict(WORLD, id="inner")))])),
@@ -1182,6 +1215,10 @@ def verdicts_doc(entries):
             "reason, inside the world (`too_deep`: any object or array past 200, the file's top object at 1); an "
             "empty list says the reader leaves none out for that reason. A reader runner compares the files it "
             "left out with it; the world is accepted either way.",
+            "left_out on the junk case (OW-4, `junk`): the paths inside the world with a segment that is exactly "
+            "__MACOSX, .DS_Store or Thumbs.db, which a reader leaves out of what it holds, at any depth. Source "
+            "`junk` holds them, and lists them as `junk`: a writer never emits one, and every other file of the "
+            "source travels byte-exact.",
         ],
         "reasons": READER_REASONS,
         "floor": {"entries": FLOOR_ENTRIES, "bytes": FLOOR_BYTES},
@@ -1191,6 +1228,9 @@ def verdicts_doc(entries):
         "sources": {"private": {"world_id": WORLD_ID, "top": TOP.rstrip("/"), "private": [PRIVATE_PRODUCER],
                                 "files": {rel: hashlib.sha256(data).hexdigest()
                                           for rel, data in sorted(private_files().items())}},
+                    "junk": {"world_id": WORLD_ID, "top": TOP.rstrip("/"), "junk": JUNK_INSIDE,
+                             "files": {rel: hashlib.sha256(data).hexdigest()
+                                       for rel, data in sorted(junk_files().items())}},
                     "hidden": {"world_id": WORLD_ID, "top": TOP.rstrip("/"), "hidden": [HIDDEN_FILE],
                                "unread": SHARE_UNREAD,
                                "files": {rel: hashlib.sha256(data).hexdigest()
