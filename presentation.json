@@ -75,7 +75,7 @@
       "public": []
     },
     "institution": {
-      "family": "blue",
+      "family": "pink",
       "icon": "account_balance",
       "public": []
     },
@@ -140,7 +140,7 @@
       "public": []
     },
     "trait": {
-      "family": "pink",
+      "family": "blue",
       "icon": "flaky",
       "public": []
     },

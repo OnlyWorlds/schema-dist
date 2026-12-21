@@ -8875,7 +8875,7 @@
             "id": "t08",
             "type": "institution",
             "name": "One Institution",
-            "family": "blue",
+            "family": "pink",
             "icon": "account_balance"
           },
           {
@@ -8966,7 +8966,7 @@
             "id": "t21",
             "type": "trait",
             "name": "One Trait",
-            "family": "pink",
+            "family": "blue",
             "icon": "flaky"
           },
           {
