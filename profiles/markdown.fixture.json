@@ -2,7 +2,7 @@
  "profile": "markdown",
  "profile_page": "profiles/markdown.md",
  "notes": [
-  "what this is: the cases of the Markdown profile (`profiles/markdown.md`) that a reader can be run against with no writer, no Obsidian and no network. They were measured on one writer and reader that sends field by field, the OnlyWorlds plugin for Obsidian, and, for the cases with `reader_kind: whole-folder` cut from a run and not from the page's rule 11 (below), on a specimen writer and reader that writes a whole folder. A plugin case is a row of a run of the plugin in a real Obsidian against onlyworlds.com, at the build its `measured.build` names: 3.24.4 for most, a working tree between releases for the two from obsidian-two-runs-run.json, the released 3.24.6 for those from obsidian-profile-q11-run.json, -q12-, -q13-, -q15-, -q16-, -lookup-, -pin-type- and -unset-names-run.json, the released 3.24.7 for the one from obsidian-profile-17-run.json, 3.24.8 for the one from obsidian-profile-17-a1-run.json, a working tree of 2026-12-04, before 3.26.0, for the one from obsidian-profile-17-hidden-run.json, the released 3.27.0 for those from obsidian-serial152-run.json, the reference writer's 3.27.1, released, for those from obsidian-serial152-run-3.27.1-rows5to8.json, and the released 3.32.3 for the four from obsidian-trim-harness-3.32.3-run.json and the two from obsidian-seal-harness-3.32.3-run.json, which are rows of its own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian, the real app's rows of the same claims, or of an element of the same shape, against onlyworlds.com named in `measured.real_app` where it has one. Five cases (the hidden mark and `doors`) come instead from the specimen's whole-folder runs: three from a trip printed whole in hidden-doors-whole.md (a world folder to a vault and back to a new folder, no edit between), two from a run printed in hidden-text-run.txt (a line typed into a note between); seven more (five readings of the case of a name, two of them as a pair by kind) take their vaults from the specimen reader's rows, printed in run-r5-8.txt, where the plugin's record of the same reading keeps its linked-to notes as paths (`measured.at_3_27_1` quotes the plugin's row), three (two readings, one of them as a pair) from its rows printed in run-r9-10.txt, and one (the trimmed mark and the seal) from a trip kept as files in seal-trip-2026-12-14 (a folder to a vault and back to a new folder, no edit between), moved into the plugin's layout as its `measured.layout` says; `measured` names the run or the print and its rows or files. Some cases are written from the page and not cut from a run: the field-by-field twins (below), a link to names that hold a comma, a hidden element's note read back by a whole-folder reader, and 31 cases an outside reader wrote to turn red a reader that passed the rest (names opening `p2-` and `p3-`); `measured.expected_from` says so on each. The reference writer's 3.28.0 has since been run on this whole file (obsidian-cases-run-3.28.0.json, and, for the cases its walk first judged wrongly, again on the corrected walk, obsidian-cases-run-3.28.0-only-e25f33aa.json). A case that had said it was not yet run on the reference writer records that run in `measured.at_3_28_0` where the run played it, with what it showed (it gives what the case expects, or it differs as the case's `reference_differs` says); a whole-folder case is another reader's kind, so that run did not play it, and its `measured` says so.",
+  "what this is: the cases of the Markdown profile (`profiles/markdown.md`) that a reader can be run against with no writer, no Obsidian and no network. They were measured on one writer and reader that sends field by field, the OnlyWorlds plugin for Obsidian, and, for the cases with `reader_kind: whole-folder` cut from a run and not from the page's rule 11 (below), on a specimen writer and reader that writes a whole folder. A plugin case is a row of a run of the plugin in a real Obsidian against onlyworlds.com, at the build its `measured.build` names: 3.24.4 for most, a working tree between releases for the two from obsidian-two-runs-run.json, the released 3.24.6 for those from obsidian-profile-q11-run.json, -q12-, -q13-, -q15-, -q16-, -lookup-, -pin-type- and -unset-names-run.json, the released 3.24.7 for the one from obsidian-profile-17-run.json, 3.24.8 for the one from obsidian-profile-17-a1-run.json, a working tree of 2026-12-04, before 3.26.0, for the one from obsidian-profile-17-hidden-run.json, the released 3.27.0 for those from obsidian-serial152-run.json, the reference writer's 3.27.1, released, for those from obsidian-serial152-run-3.27.1-rows5to8.json, and the released 3.32.3 for the four from obsidian-trim-harness-3.32.3-run.json and the two from obsidian-seal-harness-3.32.3-run.json, which are rows of its own Download and Save commands run in its harness over a mock vault and a mock server, not in Obsidian, the real app's rows of the same claims, or of an element of the same shape, against onlyworlds.com named in `measured.real_app` where it has one. Five cases (the hidden mark and `doors`) come instead from the specimen's whole-folder runs: three from a trip printed whole in hidden-doors-whole.md (a world folder to a vault and back to a new folder, no edit between), two from a run printed in hidden-text-run.txt (a line typed into a note between); seven more (five readings of the case of a name, two of them as a pair by kind) take their vaults from the specimen reader's rows, printed in run-r5-8.txt, where the plugin's record of the same reading keeps its linked-to notes as paths (`measured.at_3_27_1` quotes the plugin's row), three (two readings, one of them as a pair) from its rows printed in run-r9-10.txt, and one (the trimmed mark and the seal) from a trip kept as files in seal-trip-2026-12-14 (a folder to a vault and back to a new folder, no edit between), moved into the plugin's layout as its `measured.layout` says; `measured` names the run or the print and its rows or files. Some cases are written from the page and not cut from a run: the field-by-field twins (below), a link to names that hold a comma, a hidden element's note read back by a whole-folder reader, and 31 cases an outside reader wrote to turn red a reader that passed the rest (names opening `p2-` and `p3-`); `measured.expected_from` says so on each. The reference writer's 3.28.0 has since been run on this whole file (obsidian-cases-run-3.28.0.json, and, for the cases its walk first judged wrongly, again on the corrected walk, obsidian-cases-run-3.28.0-only-e25f33aa.json). A case that had said it was not yet run on the reference writer records that run in `measured.at_3_28_0` where the run played it, with what it showed (it gives what the case expects, or it differs as the case's `reference_differs` says); a whole-folder case is another reader's kind, so that run did not play it, and its `measured` says so. Of the five cases of a link's whole path (names opening `33-`), the first is written after a run of the plugin in a real Obsidian (obsidian-samename-3.36.2-58516809dd6a-20261222-0100.json) and the other four from the page: each hands a reader the world's folder alone, with nothing of the vault above it.",
   "kind: `read` gives a vault and what a reader must answer for some of its notes; `write` gives a field's value as the server held it and the section text the writer wrote for it.",
   "vault: every file of the case as {path: text}, the text byte for byte (LF line endings, tabs, no-break spaces and backslashes kept). It holds the note the row measured and the notes that note names (and, where the run's vault held one, a person's own note with the name of a note it names), not every note the run's vault held. The paths are the plugin's own layout, which \u00a73 rule 2 reads as any other: the world's folder is `world_folder`, its element notes under `Elements/<Type>/`. The runs' vault also held a `World.md` with the world's key in its body; it is never copied, and no case of the plugin's runs has a `world.json` (the cases were cut from notes alone, or left the run's out): a reader under test is handed the folder `world_folder` names, and its stop on a missing `world.json` (\u00a72 Files) is not what these cases try. A file outside the world's folder (a person's README at the vault's root) is a note no rule reads. The three specimen cases from hidden-doors-whole.md keep the specimen's layout: `world.json` at the vault's root, so their `world_folder` is the empty string (the vault's root), and the note at `<Type>/<slug>--<last 8 of the id>.md`; their files are the print's bytes, the ids replaced as below and the file names kept. The two from hidden-text-run.txt are moved into the plugin's layout, `world.json` with them, their bytes and file names kept (`measured.layout` says so).",
   "expect: per note path, either {type, fields, extension}, or {refused, why}, or {not_sent, why}: nothing is sent from the note, which stays as it is and is no refusal (\u00a72 item 6, a note with the known-of mark; a reader answers {\"not_sent\": reason}, and only the answer's kind is compared). `type` is the type a reader takes the note for. `fields` holds only the fields the row measured, as the server held them after the plugin sent them (in a specimen case, as the file the reader wrote held them): a reader's other fields are not compared, and each listed field is compared with the reader's value for it, equal or red. A listed field the note does not hold (an unset field of a new element) is the world's unset value after the save; a reader that sends field by field answers it as the world it writes to then holds it. `absent` lists keys that must not be in the reader's answer for the note. `extension` is every `x_` key of the element as the row read it, `{}` when it held none: a reader's `x_` keys are compared with it whole. A note with no entry in `expect` is in the vault so that a link can name it; nothing is expected of it.",
@@ -14,7 +14,7 @@
   "ids: every UUID is replaced by 00000000-0000-7000-8000-0000000000NN through one table per case (the same id gives the same replacement within a case, not across cases); an id typed in capitals keeps its capitals. Link values in `fields` and `extension` are ids, never names.",
   "server fields: the typed notes carry none. In a note the pull wrote, `created_at`, `updated_at`, `change_seq` and `changed_via` are replaced by fixed made-up values (2000-01-01T00:00:00+00:00, 1, api); no case is about them, and no `expect` holds one of them. `doors`, a server field too (\u00a72 item 6), is expected in one specimen case as the file the reader wrote held it.",
   "measured: the run file, its rows, the plugin build, what was done, and the plugin's last notice (`plugin_said`). `refused_by: \"the platform\"` marks a refusal onlyworlds.com made, not the plugin: the plugin sent the value and the API refused it (its error is in the row), and the element stood as it was; in a case of several notes it is an object, the note's path to \"the platform\". A refused note without it was refused by the plugin itself (it said nothing was sent), or its case carries `reference_differs`. A run is a file of the plugin keeper's walks; its world was made for the run and deleted after it, a harness run's on a mock server. In a specimen case `run` is the print, `rows` the print's files, and `build` names the specimen's writer and reader. `refused_by` on a field-by-field case whose refused field is in `absent` says the platform refused the save that carried it; `sent` is what that save carried. `at_3_27_0` names the row of a run on the plugin's 3.27.0 that shows what the case expects, and `at_3_27_1` a row of the reference writer's 3.27.1 (on a case written from the page or cut from the specimen's rows, what that release did with the same reading), and `at_3_28_0` the case's row in the run of this file on the reference writer's 3.28.0, where it shows what the case expects. `specimen_said` is the specimen reader's own words for a note it refused. In a case written from the page, `build` says so, `expected_from` says whose answer it is and who is to run it, and `catches` (the outside reader's block) names the wrong reader the case turns red. `whole_folder_reader`, where present, says that a specimen reader that writes a whole folder gives the case's answer too. `vault_note` says where a note of the vault came from when it is not the row's own.",
-  "schema: field kinds and labels are read from schema-dist's schema.json as pinned with the page; the types here are character, narrative, location, event and pin.",
+  "schema: field kinds and labels are read from schema-dist's schema.json as pinned with the page; the types here are character, narrative, location, event, relation and pin.",
   "not written: one row where the run and the page then differed (a wikilink in a foreign key read back as an id, before \u00a73 rule 7 said so) has no case; \u00a73 rule 7 has cases of its own."
  ],
  "cases": [
@@ -6751,6 +6751,164 @@
     "plugin_said": "Character saved.",
     "real_app": "obsidian-trim-3.32.3-2bbbe77fe06c.json, M1: an element of the same shape, a friends list pulled while one was hidden, its description saved after the unhide: both friends stay; the row does not show what the save sent",
     "vault_note": "the run's vault is a world `W` with the Characters `Kit`, `Vee` and `Wen`; here it is the cases' world folder and names the cases already use (Vee is Mia, Wen is Orin), the ids replaced and the server stamps made up as the notes say, every other byte the run's. The seal is the harness's own made-up string. Left out: the plugin's README.md in `OnlyWorlds/` and its W.base (no notes), world.json and World.md (in this row the save harness's own, a line with a made-up key)"
+   }
+  },
+  {
+   "name": "33-a-link-that-carries-its-whole-path-names-its-note",
+   "kind": "read",
+   "pins": "\u00a73 rule 5 (a wikilink that carries a path; the part after `|` is a label) and \u00a72 item 3 (the whole path from the vault's root, where the bare name would open another note)",
+   "world_folder": "OnlyWorlds/Worlds/Tower",
+   "vault": {
+    "OnlyWorlds/Worlds/Tower/Elements/Narrative/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a1\n---\n\n### Description\n\nFloor 2, the story.\n",
+    "OnlyWorlds/Worlds/Tower/Elements/Location/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a2\n---\n\n### Description\n\nFloor 2, the place.\n",
+    "OnlyWorlds/Worlds/Tower/Elements/Relation/The Long Night.md": "---\nname: The Long Night\nid: 00000000-0000-7000-8000-0000000000a3\nlocations:\n  - \"[[Floor 2]]\"\nnarratives:\n  - \"[[OnlyWorlds/Worlds/Tower/Elements/Narrative/Floor 2|Floor 2]]\"\n---\n\n### Description\n\nOne night on Floor 2.\n"
+   },
+   "expect": {
+    "OnlyWorlds/Worlds/Tower/Elements/Relation/The Long Night.md": {
+     "type": "relation",
+     "fields": {
+      "narratives": [
+       "00000000-0000-7000-8000-0000000000a1"
+      ],
+      "locations": [
+       "00000000-0000-7000-8000-0000000000a2"
+      ]
+     }
+    }
+   },
+   "measured": {
+    "run": "obsidian-samename-3.36.2-58516809dd6a-20261222-0100.json",
+    "rows": [
+     "LAND1",
+     "READ"
+    ],
+    "build": "a working tree of 2026-12-22, before 3.37.0",
+    "action": "Download world wrote the links; Copy world read them back",
+    "expected_from": "what Copy world read: each field gave its own element's id",
+    "vault_note": "written after the run's Relation, the note that holds both links: here the world is named Tower, the note holds these two links only, and names, texts and ids are made up; the two link lines are as the writer writes them. This vault itself was not played on the reference writer"
+   }
+  },
+  {
+   "name": "33-b-a-whole-path-read-by-a-reader-handed-only-the-worlds-folder",
+   "kind": "read",
+   "pins": "\u00a73 rule 5 (a reader handed only the world's folder drops a whole path's leading `OnlyWorlds/Worlds/<World>/` and reads the rest as a path within that folder)",
+   "world_folder": "Tower",
+   "vault": {
+    "Tower/Elements/Narrative/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a1\n---\n\n### Description\n\nFloor 2, the story.\n",
+    "Tower/Elements/Location/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a2\n---\n\n### Description\n\nFloor 2, the place.\n",
+    "Tower/Elements/Relation/The Long Night.md": "---\nname: The Long Night\nid: 00000000-0000-7000-8000-0000000000a3\nlocations:\n  - \"[[Floor 2]]\"\nnarratives:\n  - \"[[OnlyWorlds/Worlds/Tower/Elements/Narrative/Floor 2|Floor 2]]\"\n---\n\n### Description\n\nOne night on Floor 2.\n"
+   },
+   "expect": {
+    "Tower/Elements/Relation/The Long Night.md": {
+     "type": "relation",
+     "fields": {
+      "narratives": [
+       "00000000-0000-7000-8000-0000000000a1"
+      ],
+      "locations": [
+       "00000000-0000-7000-8000-0000000000a2"
+      ]
+     }
+    }
+   },
+   "measured": {
+    "run": "none",
+    "rows": [],
+    "build": "none: written from the page",
+    "action": "the vault of the case before this one, cut down to the world's folder",
+    "catches": "a reader that tests only whether the note's path ends with the link's path: the link's path is the longer of the two, so it names no note",
+    "expected_from": "the page; run by a small reader of rule 5 written for this case, not by the reference writer, which reads a whole vault"
+   }
+  },
+  {
+   "name": "33-c-a-whole-path-whose-folder-name-stands-again-deeper",
+   "kind": "read",
+   "pins": "\u00a73 rule 5 (a reader handed only the world's folder drops the fixed prefix `OnlyWorlds/Worlds/<World>/`, and never searches the path for the folder's name)",
+   "world_folder": "Worlds",
+   "vault": {
+    "Worlds/Elements/Narrative/Worlds/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a1\n---\n\n### Description\n\nFloor 2, the story meant.\n",
+    "Worlds/Elements/Narrative/Cellar/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a2\n---\n\n### Description\n\nAnother story of that name.\n",
+    "Worlds/Elements/Relation/The Long Night.md": "---\nname: The Long Night\nid: 00000000-0000-7000-8000-0000000000a3\nnarratives:\n  - \"[[OnlyWorlds/Worlds/Worlds/Elements/Narrative/Worlds/Floor 2|Floor 2]]\"\n---\n\n### Description\n\nOne night on Floor 2.\n"
+   },
+   "expect": {
+    "Worlds/Elements/Relation/The Long Night.md": {
+     "type": "relation",
+     "fields": {
+      "narratives": [
+       "00000000-0000-7000-8000-0000000000a1"
+      ]
+     }
+    }
+   },
+   "measured": {
+    "run": "none",
+    "rows": [],
+    "build": "none: written from the page",
+    "action": "a world named Worlds, with a sub-folder of that name under a type folder, handed to a reader as its folder alone",
+    "catches": "a reader that strips the path to the last occurrence of the folder's name (the longest match): `Floor 2` is left, which two notes answer to; and one that strips to the first occurrence, which leaves `Worlds/Elements/Narrative/Worlds/Floor 2`, no path in the folder",
+    "expected_from": "the page; run by a small reader of rule 5 written for these cases, not by the reference writer, which reads a whole vault",
+    "vault_note": "the sub-folders are a person's own, two notes moved into them by hand: a writer gives two elements of one type two names"
+   }
+  },
+  {
+   "name": "33-d-a-whole-path-into-another-world-names-no-note-here",
+   "kind": "read",
+   "pins": "\u00a73 rule 5 (a whole path under another world's folder names no note)",
+   "reader_kind": "whole-folder",
+   "world_folder": "Tower",
+   "vault": {
+    "Tower/Elements/Narrative/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a1\n---\n\n### Description\n\nFloor 2, the story.\n",
+    "Tower/Elements/Location/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a2\n---\n\n### Description\n\nFloor 2, the place.\n",
+    "Tower/Elements/Relation/The Long Night.md": "---\nname: The Long Night\nid: 00000000-0000-7000-8000-0000000000a3\nlocations:\n  - \"[[Floor 2]]\"\nnarratives:\n  - \"[[OnlyWorlds/Worlds/Rook/Elements/Narrative/Floor 2|Floor 2]]\"\n---\n\n### Description\n\nOne night on Floor 2.\n"
+   },
+   "expect": {
+    "Tower/Elements/Relation/The Long Night.md": {
+     "refused": "\u00a73 rule 5",
+     "why": "a path under another world's folder names no note, though `Elements/Narrative/Floor 2` stands in this one"
+    }
+   },
+   "measured": {
+    "run": "none",
+    "rows": [],
+    "build": "none: written from the page",
+    "action": "33-b with the link pointing into another world of the vault",
+    "catches": "a reader that drops `OnlyWorlds/Worlds/<any name>/` without looking at the name: it gives the Relation this world's Floor 2, and is green on 33-a, 33-b and 33-c",
+    "expected_from": "the page (\u00a73 rule 5, the last sentence on a wikilink that carries a path: it names no note; \u00a73 rule 11: the note is refused)"
+   }
+  },
+  {
+   "name": "33-d-a-whole-path-into-another-world-names-no-note-here-field-by-field",
+   "kind": "read",
+   "pins": "\u00a73 rule 5 (a whole path under another world's folder names no note); a reader that sends field by field leaves the refused field out and sends the rest of the note's edits (\u00a73 rule 11)",
+   "reader_kind": "field-by-field",
+   "world_folder": "Tower",
+   "vault": {
+    "Tower/Elements/Narrative/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a1\n---\n\n### Description\n\nFloor 2, the story.\n",
+    "Tower/Elements/Location/Floor 2.md": "---\nname: Floor 2\nid: 00000000-0000-7000-8000-0000000000a2\n---\n\n### Description\n\nFloor 2, the place.\n",
+    "Tower/Elements/Relation/The Long Night.md": "---\nname: The Long Night\nid: 00000000-0000-7000-8000-0000000000a3\nlocations:\n  - \"[[Floor 2]]\"\nnarratives:\n  - \"[[OnlyWorlds/Worlds/Rook/Elements/Narrative/Floor 2|Floor 2]]\"\n---\n\n### Description\n\nOne night on Floor 2.\n"
+   },
+   "expect": {
+    "Tower/Elements/Relation/The Long Night.md": {
+     "type": "relation",
+     "fields": {
+      "locations": [
+       "00000000-0000-7000-8000-0000000000a2"
+      ],
+      "description": "One night on Floor 2."
+     },
+     "absent": [
+      "narratives"
+     ]
+    }
+   },
+   "measured": {
+    "run": "none",
+    "rows": [],
+    "build": "none: written from the page",
+    "action": "the vault of the case it is the twin of, read by a reader that sends field by field",
+    "twin_of": "33-d-a-whole-path-into-another-world-names-no-note-here",
+    "catches": "a reader that sends field by field and drops `OnlyWorlds/Worlds/<any name>/` without looking at the name: it sends `narratives` with this world's Floor 2; and one that sends nothing from the note",
+    "expected_from": "the page (\u00a73 rule 11): the field left out and the rest sent; run by a small reader written for this case, not by the reference writer, which reads a whole vault"
    }
   }
  ]

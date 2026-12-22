@@ -201,7 +201,17 @@
         {"id": "019a8000-0000-7000-8000-0000000002a0", "type": "event", "name": "The night watch",
          "characters": ["019a8000-0000-7000-8000-00000000010a"],
          "x_record": {"tool": "subs", "played_at": "2026-11-07T00:00:00Z",
-                      "seats": {"019A8000-0000-7000-8000-00000000010A": "Lookout"}}}
+                      "seats": {"019A8000-0000-7000-8000-00000000010A": "Lookout"}}},
+        {"id": "019a8000-0000-7000-8000-00000000010b", "type": "character", "name": "Wren Abbot"},
+        {"id": "019a8000-0000-7000-8000-0000000002b0", "type": "event", "name": "A quiet day",
+         "characters": [],
+         "x_record": {"tool": "subs", "played_at": "2026-11-09T00:00:00Z"}},
+        {"id": "019a8000-0000-7000-8000-0000000002b1", "type": "event", "name": "The day after",
+         "characters": ["019a8000-0000-7000-8000-00000000010b"],
+         "x_record": {"tool": "subs", "played_at": "2026-11-08T00:00:00Z"}},
+        {"id": "019a8000-0000-7000-8000-000000000313", "type": "narrative", "name": "The chronicle of A quiet day",
+         "story": "",
+         "events": ["019a8000-0000-7000-8000-0000000002b0"]}
       ]
     }
   },
@@ -391,6 +401,13 @@
      "want": [
        {"event": {"id": "019a8000-0000-7000-8000-0000000002a0", "name": "The night watch"},
         "tool": "subs", "played_at": "2026-11-07T00:00:00Z", "version": null, "seed": null, "outcome": null, "seat": null, "stories": []}
+     ]},
+    {"name": "a-marked-event-with-no-characters-is-on-no-list",
+     "claim": "a marked Event whose characters is empty, with a chronicle that says nothing, is on no Character's list and is no error: Wren Abbot's list holds the record that names Wren and not the quiet day (a reader that takes an empty list as everyone reads both)",
+     "kind": "records", "world": "harbour", "character": "019a8000-0000-7000-8000-00000000010b",
+     "want": [
+       {"event": {"id": "019a8000-0000-7000-8000-0000000002b1", "name": "The day after"},
+        "tool": "subs", "played_at": "2026-11-08T00:00:00Z", "version": null, "seed": null, "outcome": null, "seat": null, "stories": []}
      ]}
   ]
 }

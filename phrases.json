@@ -1,7 +1,7 @@
 {
  "version": 1,
  "what": "A short phrase for each end of a link between two elements. A key under `phrases` names a link field as `type.field`; `out` reads from the element that holds the field, `back` from the element it names, and `side` says which of the two a tool shows when a line has room for one. A link field with no row here has no phrase. Presentation, not the standard.",
- "ruled": "2026-12-20",
+ "ruled": "2026-12-22",
  "phrases": {
   "narrative.events": {
    "out": "tells of",
@@ -186,6 +186,896 @@
   "location.founders": {
    "out": "founded by",
    "back": "founder of",
+   "side": "out"
+  },
+  "collective.abilities": {
+   "out": "can use",
+   "back": "ability of",
+   "side": "out"
+  },
+  "collective.creatures": {
+   "out": "includes",
+   "back": "part of",
+   "side": "back"
+  },
+  "collective.phenomena": {
+   "out": "affected by",
+   "back": "affects",
+   "side": "out"
+  },
+  "construct.characters": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.creatures": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.events": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.families": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.institutions": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.languages": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.locations": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.narratives": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.objects": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.phenomena": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.relations": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.species": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.titles": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.traits": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.zones": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "creature.zone": {
+   "out": "lives in",
+   "back": "home to",
+   "side": "out"
+  },
+  "event.abilities": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.collectives": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.creatures": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.families": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.institutions": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.languages": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.objects": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.phenomena": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.relations": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.species": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.titles": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.traits": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "event.zones": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "family.abilities": {
+   "out": "carries",
+   "back": "runs in",
+   "side": "back"
+  },
+  "family.creatures": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "family.estates": {
+   "out": "holds",
+   "back": "estate of",
+   "side": "back"
+  },
+  "family.languages": {
+   "out": "speaks",
+   "back": "spoken by",
+   "side": "out"
+  },
+  "family.traits": {
+   "out": "carries",
+   "back": "runs in",
+   "side": "back"
+  },
+  "institution.creatures": {
+   "out": "keeps",
+   "back": "kept by",
+   "side": "out"
+  },
+  "institution.objects": {
+   "out": "holds",
+   "back": "held by",
+   "side": "out"
+  },
+  "location.zone": {
+   "out": "belongs to",
+   "back": "includes",
+   "side": "out"
+  },
+  "narrative.abilities": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.collectives": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.creatures": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.families": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.institutions": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.languages": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.laws": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.objects": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.phenomena": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.relations": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.species": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.titles": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.traits": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "narrative.zones": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.abilities": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.characters": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.collectives": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.creatures": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.families": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.institutions": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.languages": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.locations": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.objects": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.phenomena": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.species": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.titles": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.traits": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.zones": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "species.adaptations": {
+   "out": "adapted with",
+   "back": "adaptation of",
+   "side": "out"
+  },
+  "species.locations": {
+   "out": "found at",
+   "back": "home to",
+   "side": "out"
+  },
+  "species.traits": {
+   "out": "has",
+   "back": "trait of",
+   "side": "out"
+  },
+  "species.zones": {
+   "out": "found in",
+   "back": "home to",
+   "side": "out"
+  },
+  "title.collectives": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.creatures": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.families": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.institutions": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.languages": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.locations": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.phenomena": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.species": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.zones": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "zone.phenomena": {
+   "out": "affected by",
+   "back": "affects",
+   "side": "out"
+  },
+  "ability.effects": {
+   "out": "causes",
+   "back": "caused by",
+   "side": "out"
+  },
+  "ability.talents": {
+   "out": "helped by",
+   "back": "helps",
+   "side": "out"
+  },
+  "ability.requisites": {
+   "out": "requires",
+   "back": "required by",
+   "side": "out"
+  },
+  "ability.tradition": {
+   "out": "rooted in",
+   "back": "tradition of",
+   "side": "out"
+  },
+  "ability.source": {
+   "out": "powered by",
+   "back": "powers",
+   "side": "out"
+  },
+  "ability.locus": {
+   "out": "rooted at",
+   "back": "seat of",
+   "side": "out"
+  },
+  "ability.instruments": {
+   "out": "uses",
+   "back": "used in",
+   "side": "out"
+  },
+  "ability.systems": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "character.friends": {
+   "out": "close to",
+   "back": "named a friend by",
+   "side": "out"
+  },
+  "character.rivals": {
+   "out": "rival of",
+   "back": "named a rival by",
+   "side": "out"
+  },
+  "collective.operator": {
+   "out": "directed by",
+   "back": "directs",
+   "side": "out"
+  },
+  "collective.symbolism": {
+   "out": "marked by",
+   "back": "symbol of",
+   "side": "out"
+  },
+  "construct.founder": {
+   "out": "founded by",
+   "back": "founder of",
+   "side": "out"
+  },
+  "construct.custodian": {
+   "out": "maintained by",
+   "back": "maintains",
+   "side": "out"
+  },
+  "construct.collectives": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.abilities": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "construct.constructs": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "creature.actions": {
+   "out": "can use",
+   "back": "ability of",
+   "side": "out"
+  },
+  "event.triggers": {
+   "out": "triggered by",
+   "back": "led to",
+   "side": "out"
+  },
+  "event.constructs": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "family.traditions": {
+   "out": "keeps",
+   "back": "kept by",
+   "side": "out"
+  },
+  "family.ancestors": {
+   "out": "descends from",
+   "back": "ancestor of",
+   "side": "out"
+  },
+  "family.governs": {
+   "out": "governs",
+   "back": "governed by",
+   "side": "out"
+  },
+  "institution.parent_institution": {
+   "out": "part of",
+   "back": "includes",
+   "side": "out"
+  },
+  "institution.zones": {
+   "out": "claims",
+   "back": "claimed by",
+   "side": "out"
+  },
+  "institution.allies": {
+   "out": "allied with",
+   "back": "allied with",
+   "side": "out"
+  },
+  "institution.adversaries": {
+   "out": "opposed to",
+   "back": "opposed to",
+   "side": "out"
+  },
+  "institution.constructs": {
+   "out": "maintains",
+   "back": "maintained by",
+   "side": "out"
+  },
+  "language.classification": {
+   "out": "belongs to",
+   "back": "includes",
+   "side": "out"
+  },
+  "language.dialects": {
+   "out": "has dialect",
+   "back": "dialect of",
+   "side": "back"
+  },
+  "law.parent_law": {
+   "out": "derives from",
+   "back": "basis of",
+   "side": "out"
+  },
+  "law.penalties": {
+   "out": "punishes with",
+   "back": "penalty under",
+   "side": "out"
+  },
+  "law.author": {
+   "out": "issued by",
+   "back": "issued",
+   "side": "out"
+  },
+  "law.prohibitions": {
+   "out": "forbids",
+   "back": "forbidden by",
+   "side": "out"
+  },
+  "law.adjudicators": {
+   "out": "interpreted by",
+   "back": "interprets",
+   "side": "out"
+  },
+  "law.enforcers": {
+   "out": "enforced by",
+   "back": "enforces",
+   "side": "out"
+  },
+  "location.vehicle": {
+   "out": "inside of",
+   "back": "contains",
+   "side": "out"
+  },
+  "location.primary_power": {
+   "out": "ruled by",
+   "back": "rules",
+   "side": "out"
+  },
+  "location.governing_title": {
+   "out": "governed by",
+   "back": "governs",
+   "side": "out"
+  },
+  "location.secondary_powers": {
+   "out": "partly ruled by",
+   "back": "partly rules",
+   "side": "out"
+  },
+  "location.rival": {
+   "out": "rival of",
+   "back": "rival of",
+   "side": "out"
+  },
+  "location.partner": {
+   "out": "partner of",
+   "back": "partner of",
+   "side": "out"
+  },
+  "location.cults": {
+   "out": "practices",
+   "back": "practiced at",
+   "side": "out"
+  },
+  "location.delicacies": {
+   "out": "savors",
+   "back": "delicacy at",
+   "side": "out"
+  },
+  "location.extraction_methods": {
+   "out": "extracts by",
+   "back": "used at",
+   "side": "out"
+  },
+  "location.extraction_goods": {
+   "out": "extracts",
+   "back": "extracted at",
+   "side": "out"
+  },
+  "location.industry_methods": {
+   "out": "works by",
+   "back": "used at",
+   "side": "out"
+  },
+  "location.industry_goods": {
+   "out": "makes",
+   "back": "made at",
+   "side": "out"
+  },
+  "location.currencies": {
+   "out": "trades in",
+   "back": "currency at",
+   "side": "out"
+  },
+  "location.buildings": {
+   "out": "has",
+   "back": "stands at",
+   "side": "out"
+  },
+  "location.building_methods": {
+   "out": "builds by",
+   "back": "used at",
+   "side": "out"
+  },
+  "location.fighters": {
+   "out": "defended by",
+   "back": "defends",
+   "side": "out"
+  },
+  "location.defensive_objects": {
+   "out": "defended by",
+   "back": "defends",
+   "side": "out"
+  },
+  "map.parent_map": {
+   "out": "part of",
+   "back": "contains",
+   "side": "out"
+  },
+  "map.location": {
+   "out": "shows",
+   "back": "shown on",
+   "side": "out"
+  },
+  "marker.map": {
+   "out": "placed on",
+   "back": "holds",
+   "side": "out"
+  },
+  "marker.zone": {
+   "out": "marks",
+   "back": "marked by",
+   "side": "out"
+  },
+  "narrative.parent_narrative": {
+   "out": "part of",
+   "back": "contains",
+   "side": "out"
+  },
+  "narrative.antagonist": {
+   "out": "set against",
+   "back": "antagonist of",
+   "side": "back"
+  },
+  "narrative.narrator": {
+   "out": "told by",
+   "back": "narrator of",
+   "side": "back"
+  },
+  "narrative.conservator": {
+   "out": "preserved by",
+   "back": "preserves",
+   "side": "out"
+  },
+  "narrative.constructs": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "object.parent_object": {
+   "out": "part of",
+   "back": "contains",
+   "side": "out"
+  },
+  "object.materials": {
+   "out": "made of",
+   "back": "material of",
+   "side": "out"
+  },
+  "object.technology": {
+   "out": "uses",
+   "back": "used in",
+   "side": "out"
+  },
+  "object.effects": {
+   "out": "causes",
+   "back": "caused by",
+   "side": "out"
+  },
+  "object.abilities": {
+   "out": "grants",
+   "back": "granted by",
+   "side": "out"
+  },
+  "object.consumes": {
+   "out": "consumes",
+   "back": "consumed by",
+   "side": "out"
+  },
+  "object.language": {
+   "out": "needs",
+   "back": "needed for",
+   "side": "out"
+  },
+  "object.affinities": {
+   "out": "resonates with",
+   "back": "resonates with",
+   "side": "out"
+  },
+  "phenomenon.catalysts": {
+   "out": "sparked by",
+   "back": "sparks",
+   "side": "out"
+  },
+  "phenomenon.empowerments": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "phenomenon.system": {
+   "out": "part of",
+   "back": "includes",
+   "side": "out"
+  },
+  "phenomenon.triggers": {
+   "out": "triggered by",
+   "back": "triggers",
+   "side": "out"
+  },
+  "phenomenon.wielders": {
+   "out": "wielded by",
+   "back": "wields",
+   "side": "back"
+  },
+  "pin.map": {
+   "out": "placed on",
+   "back": "holds",
+   "side": "out"
+  },
+  "relation.actor": {
+   "out": "centers on",
+   "back": "center of",
+   "side": "out"
+  },
+  "relation.events": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.constructs": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "relation.narratives": {
+   "out": "involves",
+   "back": "involved in",
+   "side": "out"
+  },
+  "species.nourishment": {
+   "out": "feeds on",
+   "back": "food for",
+   "side": "out"
+  },
+  "species.reproduction": {
+   "out": "reproduces by",
+   "back": "reproduction of",
+   "side": "out"
+  },
+  "species.parent_species": {
+   "out": "subspecies of",
+   "back": "parent species of",
+   "side": "out"
+  },
+  "species.affinities": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.issuer": {
+   "out": "issued by",
+   "back": "issued",
+   "side": "out"
+  },
+  "title.body": {
+   "out": "part of",
+   "back": "includes",
+   "side": "out"
+  },
+  "title.superior_title": {
+   "out": "answers to",
+   "back": "has authority over",
+   "side": "out"
+  },
+  "title.characters": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.objects": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.constructs": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "title.laws": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "trait.anti_trait": {
+   "out": "opposite of",
+   "back": "opposite of",
+   "side": "out"
+  },
+  "trait.empowered_abilities": {
+   "out": "strengthens",
+   "back": "strengthened by",
+   "side": "out"
+  },
+  "zone.linked_zones": {
+   "out": "tied to",
+   "back": "tied to",
+   "side": "out"
+  },
+  "zone.titles": {
+   "out": "overseen by",
+   "back": "oversees",
+   "side": "out"
+  },
+  "zone.principles": {
+   "out": "shaped by",
+   "back": "shapes",
    "side": "out"
   }
  }
