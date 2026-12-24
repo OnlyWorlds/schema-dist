@@ -1,0 +1,7809 @@
+{
+  "profile": "reveal",
+  "profile_page": "profiles/reveal.md",
+  "notes": [
+    "cases: elements is all a reader holds, as bodies carry them, in a sequence that means nothing; want has one row for every Narrative in it, read standing there, and in two cases rows for ids that are no Narrative held. Every list is compared as a set.",
+    "at: the id the reader is asked to stand at. met: the ids of everything the reader standing there has met, the Narratives among them, and ids no element here has. taken_back: every id that the `events` and `relations` of a `Taken back` name, when that Narrative is the one stood at or is before it: whatever it is the id of, held here or not. no_reading: true, alone on its row, where there is no reading.",
+    "left_out: the links from something met to something that is not, each {from, field, to}; a row without the key has none. A link by parent_narrative is never among them. A reader that keeps no such list is checked by the elements it shows: they hold no link listed there.",
+    "from: the sentences of the page that yield the answers, word for word. beyond, on the cases that have it: whose rule the answer rests on when it is another page's. Both are prose for the reader of the fixture, never an input.",
+    "What a reader says beside the sets (how many links it left out, why there is no reading) is its own, and no case asks for it."
+  ],
+  "cases": [
+    {
+      "name": "one row of chapters, read at each",
+      "from": [
+        "One child is before another when both have an `order` and the other's is greater.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "that Narrative and every Narrative before it;",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "Nothing else is met."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ],
+          "objects": [
+            "kettle"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "cy",
+            "ada"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The mill"
+        },
+        {
+          "type": "object",
+          "id": "kettle",
+          "name": "The kettle"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "mill"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "mill",
+            "bo",
+            "kettle"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "ada",
+            "mill",
+            "bo",
+            "kettle",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "book",
+            "ada",
+            "mill",
+            "bo",
+            "kettle",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "the orders are numbers with gaps, and the elements come in another sequence",
+      "from": [
+        "One child is before another when both have an `order` and the other's is greater.",
+        "that Narrative and every Narrative before it;"
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "narrative",
+          "id": "late",
+          "name": "Narrative late",
+          "parent_narrative": "book",
+          "order": 10,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "early",
+          "name": "Narrative early",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "middle",
+          "name": "Narrative middle",
+          "parent_narrative": "book",
+          "order": 9,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        }
+      ],
+      "want": [
+        {
+          "at": "early",
+          "met": [
+            "early",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "middle",
+          "met": [
+            "early",
+            "middle",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "late",
+          "met": [
+            "early",
+            "middle",
+            "late",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "early",
+            "middle",
+            "late",
+            "book",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "two parts whose chapters are each numbered from 1",
+      "from": [
+        "So a count that starts again in each part is lawful, and so is a first chapter at 0.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "A Narrative is never before what is inside it.",
+        "that Narrative and every Narrative before it;",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "Nothing else is met."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "p1",
+          "name": "Narrative p1",
+          "parent_narrative": "book",
+          "order": 1,
+          "locations": [
+            "harbour"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p2",
+          "name": "Narrative p2",
+          "parent_narrative": "book",
+          "order": 2,
+          "objects": [
+            "bell"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p1c1",
+          "name": "Narrative p1c1",
+          "parent_narrative": "p1",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p1c2",
+          "name": "Narrative p1c2",
+          "parent_narrative": "p1",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p2c1",
+          "name": "Narrative p2c1",
+          "parent_narrative": "p2",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p2c2",
+          "name": "Narrative p2c2",
+          "parent_narrative": "p2",
+          "order": 2,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "location",
+          "id": "harbour",
+          "name": "The harbour"
+        },
+        {
+          "type": "object",
+          "id": "bell",
+          "name": "The bell"
+        }
+      ],
+      "want": [
+        {
+          "at": "p1c1",
+          "met": [
+            "p1c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p1c2",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p1",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "ada",
+            "bo",
+            "harbour"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2c1",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "ada",
+            "bo",
+            "harbour",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2c2",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "p2c2",
+            "ada",
+            "bo",
+            "harbour",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "p2c2",
+            "p2",
+            "ada",
+            "bo",
+            "harbour",
+            "cy",
+            "di",
+            "bell"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "p2c2",
+            "p2",
+            "book",
+            "ada",
+            "bo",
+            "harbour",
+            "cy",
+            "di",
+            "bell"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a first chapter at order 0",
+      "from": [
+        "So a count that starts again in each part is lawful, and so is a first chapter at 0.",
+        "One child is before another when both have an `order` and the other's is greater.",
+        "that Narrative and every Narrative before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c0",
+          "name": "Narrative c0",
+          "parent_narrative": "book",
+          "order": 0,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "c0",
+          "met": [
+            "c0",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c1",
+          "met": [
+            "c0",
+            "c1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c0",
+            "c1",
+            "book",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "scenes with no order inside their chapters",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;"
+      ],
+      "beyond": "An `order` of null is an `order` left out: the standard's own reading of an integer field (schema.json, kinds, scalar_int).",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c1a",
+          "name": "Narrative c1a",
+          "parent_narrative": "c1",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c1b",
+          "name": "Narrative c1b",
+          "parent_narrative": "c1",
+          "order": null,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2a",
+          "name": "Narrative c2a",
+          "parent_narrative": "c2",
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2b",
+          "name": "Narrative c2b",
+          "parent_narrative": "c2",
+          "characters": [
+            "ed"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1a",
+          "met": [
+            "c1a",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c1b",
+          "met": [
+            "c1b",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "c1a",
+            "c1b",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2a",
+          "met": [
+            "c1",
+            "c1a",
+            "c1b",
+            "c2a",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2b",
+          "met": [
+            "c1",
+            "c1a",
+            "c1b",
+            "c2b",
+            "ada",
+            "bo",
+            "cy",
+            "ed"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c1a",
+            "c1b",
+            "c2",
+            "c2a",
+            "c2b",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "ed"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c1a",
+            "c1b",
+            "c2",
+            "c2a",
+            "c2b",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "ed"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a scene with no order inside a scene with no order",
+      "from": [
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c1a",
+          "name": "Narrative c1a",
+          "parent_narrative": "c1",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c1aa",
+          "name": "Narrative c1aa",
+          "parent_narrative": "c1a",
+          "objects": [
+            "kettle"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2a",
+          "name": "Narrative c2a",
+          "parent_narrative": "c2"
+        },
+        {
+          "type": "narrative",
+          "id": "c2aa",
+          "name": "Narrative c2aa",
+          "parent_narrative": "c2a",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "object",
+          "id": "kettle",
+          "name": "The kettle"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1aa",
+          "met": [
+            "c1aa",
+            "kettle"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c1a",
+          "met": [
+            "c1aa",
+            "c1a",
+            "bo",
+            "kettle"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "c1a",
+            "c1aa",
+            "ada",
+            "bo",
+            "kettle"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2aa",
+          "met": [
+            "c1",
+            "c1a",
+            "c1aa",
+            "c2aa",
+            "ada",
+            "bo",
+            "kettle",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2a",
+          "met": [
+            "c1",
+            "c1a",
+            "c1aa",
+            "c2aa",
+            "c2a",
+            "ada",
+            "bo",
+            "kettle",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c1a",
+            "c1aa",
+            "c2",
+            "c2a",
+            "c2aa",
+            "ada",
+            "bo",
+            "kettle",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c1a",
+            "c1aa",
+            "c2",
+            "c2a",
+            "c2aa",
+            "book",
+            "ada",
+            "bo",
+            "kettle",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "ordered scenes inside a chapter, read at each scene and at the chapter",
+      "from": [
+        "One child is before another when both have an `order` and the other's is greater.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "A Narrative is never before what is inside it.",
+        "Nothing else is met."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1",
+          "name": "Narrative c2s1",
+          "parent_narrative": "c2",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s2",
+          "name": "Narrative c2s2",
+          "parent_narrative": "c2",
+          "order": 2,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "ed"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1",
+          "met": [
+            "c1",
+            "c2s1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2",
+            "c3",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "ed"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "ed"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a cast list on the book itself, met at the top only",
+      "from": [
+        "A Narrative is never before what is inside it.",
+        "Nothing else is met.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book",
+          "characters": [
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "narrator": "fay"
+        },
+        {
+          "type": "narrative",
+          "id": "p1",
+          "name": "Narrative p1",
+          "parent_narrative": "book",
+          "order": 1
+        },
+        {
+          "type": "narrative",
+          "id": "p1c1",
+          "name": "Narrative p1c1",
+          "parent_narrative": "p1",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p1c2",
+          "name": "Narrative p1c2",
+          "parent_narrative": "p1",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p2",
+          "name": "Narrative p2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "p2c1",
+          "name": "Narrative p2c1",
+          "parent_narrative": "p2",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "fay",
+          "name": "Fay"
+        }
+      ],
+      "want": [
+        {
+          "at": "p1c1",
+          "met": [
+            "p1c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p1c2",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p1",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2c1",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "p2",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "p2",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "fay"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "the same book with no cast list: the same answers below the top",
+      "from": [
+        "A Narrative is never before what is inside it.",
+        "Nothing else is met.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "p1",
+          "name": "Narrative p1",
+          "parent_narrative": "book",
+          "order": 1
+        },
+        {
+          "type": "narrative",
+          "id": "p1c1",
+          "name": "Narrative p1c1",
+          "parent_narrative": "p1",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p1c2",
+          "name": "Narrative p1c2",
+          "parent_narrative": "p1",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p2",
+          "name": "Narrative p2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "p2c1",
+          "name": "Narrative p2c1",
+          "parent_narrative": "p2",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "fay",
+          "name": "Fay"
+        }
+      ],
+      "want": [
+        {
+          "at": "p1c1",
+          "met": [
+            "p1c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p1c2",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p1",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2c1",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "p2",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "p1c1",
+            "p1c2",
+            "p1",
+            "p2c1",
+            "p2",
+            "book",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a Relation brings its actor and its characters, and nothing else it links",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "Nothing else is met.",
+        "A link in those fields from something met to something that is not is left out; a Narrative's `parent_narrative` is kept as it is."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Bo owes Cy",
+          "actor": "bo",
+          "characters": [
+            "cy"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "events": [
+            "quarrel"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The mill"
+        },
+        {
+          "type": "event",
+          "id": "quarrel",
+          "name": "The quarrel"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "tie",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "tie",
+              "field": "locations",
+              "to": "mill"
+            },
+            {
+              "from": "tie",
+              "field": "events",
+              "to": "quarrel"
+            }
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "tie",
+            "bo",
+            "cy",
+            "mill"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "tie",
+              "field": "events",
+              "to": "quarrel"
+            }
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "tie",
+            "bo",
+            "cy",
+            "mill"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "tie",
+              "field": "events",
+              "to": "quarrel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a met Character's own links bring nobody",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "Nothing else is met.",
+        "A link in those fields from something met to something that is not is left out; a Narrative's `parent_narrative` is kept as it is."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "friends": [
+            "bo"
+          ],
+          "location": "mill",
+          "birthplace": "harbour"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo",
+          "friends": [
+            "ada"
+          ]
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The mill"
+        },
+        {
+          "type": "location",
+          "id": "harbour",
+          "name": "The harbour"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ada",
+              "field": "friends",
+              "to": "bo"
+            },
+            {
+              "from": "ada",
+              "field": "location",
+              "to": "mill"
+            },
+            {
+              "from": "ada",
+              "field": "birthplace",
+              "to": "harbour"
+            }
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo",
+            "mill"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ada",
+              "field": "birthplace",
+              "to": "harbour"
+            }
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "bo",
+            "mill"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ada",
+              "field": "birthplace",
+              "to": "harbour"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a met Event's own links bring nothing, a Relation and its people included",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "Nothing else is met.",
+        "A link in those fields from something met to something that is not is left out; a Narrative's `parent_narrative` is kept as it is."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill",
+          "characters": [
+            "ada"
+          ],
+          "relations": [
+            "tie"
+          ],
+          "triggers": [
+            "quarrel"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Ada and Bo",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "quarrel",
+          "name": "The quarrel"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "fire",
+              "field": "characters",
+              "to": "ada"
+            },
+            {
+              "from": "fire",
+              "field": "relations",
+              "to": "tie"
+            },
+            {
+              "from": "fire",
+              "field": "triggers",
+              "to": "quarrel"
+            }
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "fire",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "fire",
+              "field": "triggers",
+              "to": "quarrel"
+            }
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "fire",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "fire",
+              "field": "triggers",
+              "to": "quarrel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "every link field of the standard brings, and no other key does",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "Nothing else is met."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "story": "Di is only spoken of: di.",
+          "protagonist": "ada",
+          "antagonist": "bo",
+          "narrator": "cy",
+          "conservator": "archive",
+          "x_draft_about": [
+            "di"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "institution",
+          "id": "archive",
+          "name": "The archive"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "bo",
+            "cy",
+            "archive"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo",
+            "cy",
+            "archive",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "archive",
+            "di"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "elements no chapter links are never met, a Map and its Pins among them",
+      "from": [
+        "that Narrative and every Narrative before it;",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "Nothing else is met.",
+        "Where no Narrative holds them both they are in two books, and neither is before the other.",
+        "A Map: no Narrative links a Map, a Pin or a Marker, so none is met."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "legend",
+          "name": "Narrative legend",
+          "characters": [
+            "ada",
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Ada and Bo",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ],
+          "narratives": [
+            "c1"
+          ]
+        },
+        {
+          "type": "map",
+          "id": "chart",
+          "name": "The chart",
+          "location": "mill"
+        },
+        {
+          "type": "pin",
+          "id": "pin",
+          "name": "Pin on the mill",
+          "map": "chart",
+          "element_type": "location",
+          "element_id": "mill"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The mill"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "mill"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "mill",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "mill",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "legend",
+          "met": [
+            "legend",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "two books in one world",
+      "from": [
+        "Where no Narrative holds them both they are in two books, and neither is before the other.",
+        "that Narrative and every Narrative before it;",
+        "Nothing else is met.",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "a",
+          "name": "Narrative a"
+        },
+        {
+          "type": "narrative",
+          "id": "b",
+          "name": "Narrative b"
+        },
+        {
+          "type": "narrative",
+          "id": "a1",
+          "name": "Narrative a1",
+          "parent_narrative": "a",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "a2",
+          "name": "Narrative a2",
+          "parent_narrative": "a",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b1",
+          "name": "Narrative b1",
+          "parent_narrative": "b",
+          "order": 1,
+          "characters": [
+            "ada",
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b2",
+          "name": "Narrative b2",
+          "parent_narrative": "b",
+          "order": 2,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b2x",
+          "name": "Narrative b2x",
+          "supertype": "Taken back",
+          "parent_narrative": "b2",
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        }
+      ],
+      "want": [
+        {
+          "at": "a1",
+          "met": [
+            "a1",
+            "ada",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "a2",
+          "met": [
+            "a1",
+            "a2",
+            "ada",
+            "fire",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "a",
+          "met": [
+            "a1",
+            "a2",
+            "a",
+            "ada",
+            "fire",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b1",
+          "met": [
+            "b1",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b2x",
+          "met": [
+            "b1",
+            "b2x",
+            "ada",
+            "cy",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "b2",
+          "met": [
+            "b1",
+            "b2",
+            "b2x",
+            "ada",
+            "cy",
+            "di",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "b",
+          "met": [
+            "b1",
+            "b2",
+            "b2x",
+            "b",
+            "ada",
+            "cy",
+            "di",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two books with orders of their own are no children of one Narrative",
+      "from": [
+        "One child is before another when both have an `order` and the other's is greater.",
+        "Where no Narrative holds them both they are in two books, and neither is before the other.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "a",
+          "name": "Narrative a",
+          "order": 1,
+          "characters": [
+            "fay"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b",
+          "name": "Narrative b",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "a1",
+          "name": "Narrative a1",
+          "parent_narrative": "a",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b1",
+          "name": "Narrative b1",
+          "parent_narrative": "b",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "fay",
+          "name": "Fay"
+        }
+      ],
+      "want": [
+        {
+          "at": "a1",
+          "met": [
+            "a1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "a",
+          "met": [
+            "a1",
+            "a",
+            "ada",
+            "fay"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b1",
+          "met": [
+            "b1",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b",
+          "met": [
+            "b1",
+            "b",
+            "bo"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "an Event taken back in a scene with no order, read before, at and after",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3
+        },
+        {
+          "type": "narrative",
+          "id": "c3x",
+          "name": "Narrative c3x",
+          "supertype": "Taken back",
+          "parent_narrative": "c3",
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c4",
+          "name": "Narrative c4",
+          "parent_narrative": "book",
+          "order": 4,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "fire",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3x",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "ada",
+            "fire",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c3x",
+            "ada",
+            "fire",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c4",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c3x",
+            "c4",
+            "ada",
+            "fire",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c3x",
+            "c4",
+            "book",
+            "ada",
+            "fire",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an Event taken back in an ordered scene, read inside that chapter",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "One child is before another when both have an `order` and the other's is greater."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1",
+          "name": "Narrative c2s1",
+          "parent_narrative": "c2",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s2",
+          "name": "Narrative c2s2",
+          "supertype": "Taken back",
+          "parent_narrative": "c2",
+          "order": 2,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s3",
+          "name": "Narrative c2s3",
+          "parent_narrative": "c2",
+          "order": 3,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1",
+          "met": [
+            "c1",
+            "c2s1",
+            "fire",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "fire",
+            "ada"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c2s3",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2s3",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2s3",
+            "c2",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2s3",
+            "c2",
+            "book",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a taking back that is met only through a deeper scene",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1",
+          "name": "Narrative c2s1",
+          "parent_narrative": "c2",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s2",
+          "name": "Narrative c2s2",
+          "parent_narrative": "c2",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s2x",
+          "name": "Narrative c2s2x",
+          "supertype": "Taken back",
+          "parent_narrative": "c2s2",
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1",
+          "met": [
+            "c1",
+            "c2s1",
+            "fire",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s2x",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2x",
+            "fire",
+            "ada"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c2s2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2s2x",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2s2x",
+            "c2",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2s2x",
+            "c2",
+            "book",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a taking back with no order beside ordered scenes",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "that Narrative and every Narrative before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1",
+          "name": "Narrative c2s1",
+          "parent_narrative": "c2",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s2",
+          "name": "Narrative c2s2",
+          "parent_narrative": "c2",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2x",
+          "name": "Narrative c2x",
+          "supertype": "Taken back",
+          "parent_narrative": "c2",
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1",
+          "met": [
+            "c1",
+            "c2s1",
+            "fire",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2x",
+          "met": [
+            "c1",
+            "c2x",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2x",
+            "c2",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2x",
+            "c2",
+            "c3",
+            "fire",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2x",
+            "c2",
+            "c3",
+            "book",
+            "fire",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a taking back takes back wherever it stands: a whole chapter, or straight under the book",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "Of two with the same `order`, or of which either has none, neither is before the other."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "order": 2,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "loose",
+          "name": "Narrative loose",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "events": [
+            "flood"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "event",
+          "id": "flood",
+          "name": "The flood"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "fire",
+            "flood",
+            "ada"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "loose",
+          "met": [
+            "loose",
+            "flood"
+          ],
+          "taken_back": [
+            "flood"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "loose",
+            "book",
+            "fire",
+            "flood",
+            "ada"
+          ],
+          "taken_back": [
+            "fire",
+            "flood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a taking back with no order straight under the book: the Event as told until the book is finished",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "that Narrative and every Narrative before it;",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "loose",
+          "name": "Narrative loose",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "fire",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "loose",
+          "met": [
+            "loose",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "loose",
+            "book",
+            "fire",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a taking back that names an Event and a Relation the reader does not hold",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "Which are taken back is every id that Narrative's `events` and `relations` name, held or not.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2x",
+          "name": "Narrative c2x",
+          "supertype": "Taken back",
+          "parent_narrative": "c2",
+          "events": [
+            "gone"
+          ],
+          "relations": [
+            "old-tie"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2x",
+          "met": [
+            "c1",
+            "c2x",
+            "ada",
+            "gone",
+            "old-tie"
+          ],
+          "taken_back": [
+            "gone",
+            "old-tie"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2x",
+            "c2",
+            "ada",
+            "gone",
+            "old-tie"
+          ],
+          "taken_back": [
+            "gone",
+            "old-tie"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2x",
+            "c2",
+            "book",
+            "ada",
+            "gone",
+            "old-tie"
+          ],
+          "taken_back": [
+            "gone",
+            "old-tie"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the supertype is trimmed and folded",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "beyond": "Trimmed and folded is defined by the room profile: White_Space at either end goes, simple case folding by its table, the whole word.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2a",
+          "name": "Narrative c2a",
+          "supertype": " taken BACK ",
+          "parent_narrative": "c2",
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2b",
+          "name": "Narrative c2b",
+          "supertype": "\u3000Taken bac\u212a\u0085",
+          "parent_narrative": "c2",
+          "events": [
+            "flood"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "event",
+          "id": "flood",
+          "name": "The flood"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2a",
+          "met": [
+            "c1",
+            "c2a",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c2b",
+          "met": [
+            "c1",
+            "c2b",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "flood"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "c2a",
+            "c2b",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c2a",
+            "c2b",
+            "book",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire",
+            "flood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "what only resembles a taking back takes nothing back",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "beyond": "Trimmed and folded is defined by the room profile: White_Space at either end goes, simple case folding by its table, the whole word.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding"
+          ],
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2a",
+          "name": "Narrative c2a",
+          "supertype": "Taken backs",
+          "parent_narrative": "c2",
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2b",
+          "name": "Narrative c2b",
+          "supertype": "Not taken back",
+          "parent_narrative": "c2",
+          "events": [
+            "flood"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2c",
+          "name": "Narrative c2c",
+          "supertype": "Taken  back",
+          "parent_narrative": "c2",
+          "events": [
+            "quarrel"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2d",
+          "name": "Narrative c2d",
+          "supertype": "Scene",
+          "subtype": "Taken back",
+          "parent_narrative": "c2",
+          "events": [
+            "theft"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Ada and Bo",
+          "supertype": "Taken back",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ],
+          "events": [
+            "wedding"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "event",
+          "id": "flood",
+          "name": "The flood"
+        },
+        {
+          "type": "event",
+          "id": "quarrel",
+          "name": "The quarrel"
+        },
+        {
+          "type": "event",
+          "id": "theft",
+          "name": "The theft of the bell"
+        },
+        {
+          "type": "event",
+          "id": "wedding",
+          "name": "The wedding"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2a",
+          "met": [
+            "c1",
+            "c2a",
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2b",
+          "met": [
+            "c1",
+            "c2b",
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2c",
+          "met": [
+            "c1",
+            "c2c",
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2d",
+          "met": [
+            "c1",
+            "c2d",
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "c2a",
+            "c2b",
+            "c2c",
+            "c2d",
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c2a",
+            "c2b",
+            "c2c",
+            "c2d",
+            "book",
+            "fire",
+            "flood",
+            "quarrel",
+            "theft",
+            "wedding",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a taking back brings what it links, and what came of the Event stays",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "What people did because of it stays as it is: it happened."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire",
+            "quarrel"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2x",
+          "name": "Narrative c2x",
+          "supertype": "Taken back",
+          "parent_narrative": "c2",
+          "events": [
+            "fire",
+            "theft"
+          ],
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "quarrel",
+          "name": "The quarrel",
+          "triggers": [
+            "fire"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "event",
+          "id": "theft",
+          "name": "The theft of the bell"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire",
+            "quarrel"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2x",
+          "met": [
+            "c1",
+            "c2x",
+            "fire",
+            "quarrel",
+            "theft",
+            "ada"
+          ],
+          "taken_back": [
+            "fire",
+            "theft"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "c2x",
+            "fire",
+            "quarrel",
+            "theft",
+            "ada"
+          ],
+          "taken_back": [
+            "fire",
+            "theft"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c2x",
+            "book",
+            "fire",
+            "quarrel",
+            "theft",
+            "ada"
+          ],
+          "taken_back": [
+            "fire",
+            "theft"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Relation taken back is shown so, and is still met with its people",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "every other reader has it as it was told.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "tie"
+          ],
+          "events": [
+            "wedding"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2x",
+          "name": "Narrative c2x",
+          "supertype": "Taken back",
+          "parent_narrative": "c2",
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Ada is married to Bo",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "event",
+          "id": "wedding",
+          "name": "The wedding"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "tie",
+            "ada",
+            "bo",
+            "wedding"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2x",
+          "met": [
+            "c1",
+            "c2x",
+            "tie",
+            "ada",
+            "bo",
+            "wedding"
+          ],
+          "taken_back": [
+            "tie"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "c2x",
+            "tie",
+            "ada",
+            "bo",
+            "wedding"
+          ],
+          "taken_back": [
+            "tie"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c2x",
+            "c3",
+            "tie",
+            "ada",
+            "bo",
+            "wedding",
+            "cy"
+          ],
+          "taken_back": [
+            "tie"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c2x",
+            "c3",
+            "book",
+            "tie",
+            "ada",
+            "bo",
+            "wedding",
+            "cy"
+          ],
+          "taken_back": [
+            "tie"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a chapter that has lost its order among numbered ones",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "One child is before another when both have an `order` and the other's is greater.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "lost",
+          "name": "Narrative lost",
+          "parent_narrative": "book",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "lostx",
+          "name": "Narrative lostx",
+          "parent_narrative": "lost",
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "ed"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "lostx",
+          "met": [
+            "lostx",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "lost",
+          "met": [
+            "lost",
+            "lostx",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "ada",
+            "bo",
+            "ed"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "lost",
+            "lostx",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "ed"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "two chapters with the same order",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "One child is before another when both have an `order` and the other's is greater."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2too",
+          "name": "Narrative c2too",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2too",
+          "met": [
+            "c1",
+            "c2too",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c2too",
+            "c3",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c2too",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "two scenes with the same order, inside one chapter",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1",
+          "name": "Narrative c2s1",
+          "parent_narrative": "c2",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1too",
+          "name": "Narrative c2s1too",
+          "parent_narrative": "c2",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1",
+          "met": [
+            "c1",
+            "c2s1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1too",
+          "met": [
+            "c1",
+            "c2s1too",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s1too",
+            "c2",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s1too",
+            "c2",
+            "c3",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s1too",
+            "c2",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a scene with no order beside numbered scenes",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "One child is before another when both have an `order` and the other's is greater.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1",
+          "name": "Narrative c2s1",
+          "parent_narrative": "c2",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s2",
+          "name": "Narrative c2s2",
+          "parent_narrative": "c2",
+          "order": 2,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2x",
+          "name": "Narrative c2x",
+          "parent_narrative": "c2",
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "ed"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1",
+          "met": [
+            "c1",
+            "c2s1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2x",
+          "met": [
+            "c1",
+            "c2x",
+            "ada",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2x",
+            "c2",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2x",
+            "c2",
+            "c3",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "ed"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2s2",
+            "c2x",
+            "c2",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "ed"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "two parts with no order, whose chapters have one",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "p",
+          "name": "Narrative p",
+          "parent_narrative": "book"
+        },
+        {
+          "type": "narrative",
+          "id": "q",
+          "name": "Narrative q",
+          "parent_narrative": "book"
+        },
+        {
+          "type": "narrative",
+          "id": "p1",
+          "name": "Narrative p1",
+          "parent_narrative": "p",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "p2",
+          "name": "Narrative p2",
+          "parent_narrative": "p",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "q1",
+          "name": "Narrative q1",
+          "parent_narrative": "q",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "q2",
+          "name": "Narrative q2",
+          "parent_narrative": "q",
+          "order": 2,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        }
+      ],
+      "want": [
+        {
+          "at": "p1",
+          "met": [
+            "p1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p2",
+          "met": [
+            "p1",
+            "p2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "p",
+          "met": [
+            "p1",
+            "p2",
+            "p",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "q1",
+          "met": [
+            "q1",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "q2",
+          "met": [
+            "q1",
+            "q2",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "q",
+          "met": [
+            "q1",
+            "q2",
+            "q",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "p1",
+            "p2",
+            "p",
+            "q1",
+            "q2",
+            "q",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "scenes with no order, whose beats have one",
+      "from": [
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2a",
+          "name": "Narrative c2a",
+          "parent_narrative": "c2"
+        },
+        {
+          "type": "narrative",
+          "id": "c2b",
+          "name": "Narrative c2b",
+          "parent_narrative": "c2"
+        },
+        {
+          "type": "narrative",
+          "id": "a1",
+          "name": "Narrative a1",
+          "parent_narrative": "c2a",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "a2",
+          "name": "Narrative a2",
+          "parent_narrative": "c2a",
+          "order": 2,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b1",
+          "name": "Narrative b1",
+          "parent_narrative": "c2b",
+          "order": 1,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "a1",
+          "met": [
+            "c1",
+            "a1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "a2",
+          "met": [
+            "c1",
+            "a1",
+            "a2",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2a",
+          "met": [
+            "c1",
+            "a1",
+            "a2",
+            "c2a",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b1",
+          "met": [
+            "c1",
+            "b1",
+            "ada",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2b",
+          "met": [
+            "c1",
+            "b1",
+            "c2b",
+            "ada",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "a1",
+            "a2",
+            "c2a",
+            "b1",
+            "c2b",
+            "c2",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "a1",
+            "a2",
+            "c2a",
+            "b1",
+            "c2b",
+            "c2",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a series whose volumes are numbered: the second volume follows the first",
+      "from": [
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "One child is before another when both have an `order` and the other's is greater.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "series",
+          "name": "Narrative series"
+        },
+        {
+          "type": "narrative",
+          "id": "a",
+          "name": "Narrative a",
+          "parent_narrative": "series",
+          "order": 1
+        },
+        {
+          "type": "narrative",
+          "id": "b",
+          "name": "Narrative b",
+          "parent_narrative": "series",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "a1",
+          "name": "Narrative a1",
+          "parent_narrative": "a",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b1",
+          "name": "Narrative b1",
+          "parent_narrative": "b",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "a1",
+          "met": [
+            "a1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "a",
+          "met": [
+            "a1",
+            "a",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b1",
+          "met": [
+            "a1",
+            "a",
+            "b1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b",
+          "met": [
+            "a1",
+            "a",
+            "b1",
+            "b",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "series",
+          "met": [
+            "a1",
+            "a",
+            "b1",
+            "b",
+            "series",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a series whose volumes are not numbered: neither follows the other",
+      "from": [
+        "Of two Narratives A and B of which neither is inside the other, A is before B when, under the nearest Narrative that holds them both, the child that is A or holds A is before the child that is B or holds B.",
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "series",
+          "name": "Narrative series"
+        },
+        {
+          "type": "narrative",
+          "id": "a",
+          "name": "Narrative a",
+          "parent_narrative": "series"
+        },
+        {
+          "type": "narrative",
+          "id": "b",
+          "name": "Narrative b",
+          "parent_narrative": "series"
+        },
+        {
+          "type": "narrative",
+          "id": "a1",
+          "name": "Narrative a1",
+          "parent_narrative": "a",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "b1",
+          "name": "Narrative b1",
+          "parent_narrative": "b",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "a1",
+          "met": [
+            "a1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "a",
+          "met": [
+            "a1",
+            "a",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b1",
+          "met": [
+            "b1",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "b",
+          "met": [
+            "b1",
+            "b",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "series",
+          "met": [
+            "a1",
+            "a",
+            "b1",
+            "b",
+            "series",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "ids the reader does not hold are met by a chapter's link, and an unheld Relation brings nobody",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "A link in those fields from something met to something that is not is left out; a Narrative's `parent_narrative` is kept as it is."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada",
+            "stranger"
+          ],
+          "relations": [
+            "old-tie"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "friends": [
+            "nobody"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Ada and somebody",
+          "actor": "ada",
+          "characters": [
+            "somebody"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "stranger",
+            "old-tie"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ada",
+              "field": "friends",
+              "to": "nobody"
+            }
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "stranger",
+            "old-tie",
+            "tie",
+            "somebody"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ada",
+              "field": "friends",
+              "to": "nobody"
+            }
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "stranger",
+            "old-tie",
+            "tie",
+            "somebody"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ada",
+              "field": "friends",
+              "to": "nobody"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a parent the reader does not hold is none: the book reads, the stray is a book of its own",
+      "from": [
+        "A `parent_narrative` that is no text, or that names no Narrative the reader holds, is none: that Narrative is the top of a book of its own.",
+        "Where no Narrative holds them both they are in two books, and neither is before the other."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book",
+          "parent_narrative": "gone"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "stray",
+          "name": "Narrative stray",
+          "parent_narrative": "gone",
+          "order": 3,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "stray",
+          "met": [
+            "stray",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a parent that is no Narrative is none: two chapters under it are two books",
+      "from": [
+        "A `parent_narrative` that is no text, or that names no Narrative the reader holds, is none: that Narrative is the top of a book of its own.",
+        "Where no Narrative holds them both they are in two books, and neither is before the other."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "fire",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "fire",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2a",
+          "name": "Narrative c2a",
+          "parent_narrative": "c2",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2a",
+          "met": [
+            "c2a",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c2",
+            "c2a",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "Narratives that are their own ancestors, beside a whole book",
+      "from": [
+        "A Narrative that is its own ancestor has no reading, and nothing inside it has: a reader says so and shows nothing of it.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "x",
+          "name": "Narrative x",
+          "parent_narrative": "y",
+          "order": 1,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "y",
+          "name": "Narrative y",
+          "parent_narrative": "x",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "xc",
+          "name": "Narrative xc",
+          "parent_narrative": "x",
+          "order": 2,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "own",
+          "name": "Narrative own",
+          "parent_narrative": "own",
+          "order": 1,
+          "characters": [
+            "ed"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "book",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "x",
+          "no_reading": true
+        },
+        {
+          "at": "y",
+          "no_reading": true
+        },
+        {
+          "at": "xc",
+          "no_reading": true
+        },
+        {
+          "at": "own",
+          "no_reading": true
+        }
+      ]
+    },
+    {
+      "name": "every list field of a Narrative brings",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ],
+          "characters": [
+            "ada"
+          ],
+          "objects": [
+            "kettle"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "species": [
+            "heron"
+          ],
+          "creatures": [
+            "hen"
+          ],
+          "institutions": [
+            "archive"
+          ],
+          "traits": [
+            "patience"
+          ],
+          "collectives": [
+            "millers"
+          ],
+          "zones": [
+            "meadow"
+          ],
+          "abilities": [
+            "whistling"
+          ],
+          "phenomena": [
+            "fog"
+          ],
+          "languages": [
+            "hill-speech"
+          ],
+          "families": [
+            "ferrymen"
+          ],
+          "relations": [
+            "tie"
+          ],
+          "titles": [
+            "mayor"
+          ],
+          "constructs": [
+            "tally"
+          ],
+          "laws": [
+            "toll"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "object",
+          "id": "kettle",
+          "name": "The kettle"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The mill"
+        },
+        {
+          "type": "institution",
+          "id": "archive",
+          "name": "The archive"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "species",
+          "id": "heron",
+          "name": "Heron"
+        },
+        {
+          "type": "creature",
+          "id": "hen",
+          "name": "The hen"
+        },
+        {
+          "type": "trait",
+          "id": "patience",
+          "name": "Patience"
+        },
+        {
+          "type": "collective",
+          "id": "millers",
+          "name": "The millers"
+        },
+        {
+          "type": "zone",
+          "id": "meadow",
+          "name": "The meadow"
+        },
+        {
+          "type": "ability",
+          "id": "whistling",
+          "name": "Whistling"
+        },
+        {
+          "type": "phenomenon",
+          "id": "fog",
+          "name": "The fog"
+        },
+        {
+          "type": "language",
+          "id": "hill-speech",
+          "name": "Hill speech"
+        },
+        {
+          "type": "family",
+          "id": "ferrymen",
+          "name": "The ferrymen"
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Bo keeps the hen",
+          "actor": "bo"
+        },
+        {
+          "type": "title",
+          "id": "mayor",
+          "name": "Mayor"
+        },
+        {
+          "type": "construct",
+          "id": "tally",
+          "name": "The tally"
+        },
+        {
+          "type": "law",
+          "id": "toll",
+          "name": "The toll"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire",
+            "ada",
+            "kettle",
+            "mill",
+            "heron",
+            "hen",
+            "archive",
+            "patience",
+            "millers",
+            "meadow",
+            "whistling",
+            "fog",
+            "hill-speech",
+            "ferrymen",
+            "tie",
+            "bo",
+            "mayor",
+            "tally",
+            "toll"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "book",
+            "fire",
+            "ada",
+            "kettle",
+            "mill",
+            "heron",
+            "hen",
+            "archive",
+            "patience",
+            "millers",
+            "meadow",
+            "whistling",
+            "fog",
+            "hill-speech",
+            "ferrymen",
+            "tie",
+            "bo",
+            "mayor",
+            "tally",
+            "toll"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a prologue at order -1",
+      "from": [
+        "One child is before another when both have an `order` and the other's is greater.",
+        "that Narrative and every Narrative before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c0",
+          "name": "Narrative c0",
+          "parent_narrative": "book",
+          "order": 0,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "prologue",
+          "name": "Narrative prologue",
+          "parent_narrative": "book",
+          "order": -1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "prologue",
+          "met": [
+            "prologue",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c0",
+          "met": [
+            "prologue",
+            "c0",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c1",
+          "met": [
+            "prologue",
+            "c0",
+            "c1",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "prologue",
+            "c0",
+            "c1",
+            "book",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "an Event taken back and then told again is still shown as taken back",
+      "from": [
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "Which are taken back is every id that Narrative's `events` and `relations` name, held or not.",
+        "One child is before another when both have an `order` and the other's is greater."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "order": 2,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "book",
+            "fire"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a scene inside a taking back takes nothing back itself",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "Which are taken back is every id that Narrative's `events` and `relations` name, held or not.",
+        "A Narrative is never before what is inside it.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "order": 2,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2s1",
+          "name": "Narrative c2s1",
+          "parent_narrative": "c2",
+          "order": 1,
+          "events": [
+            "flood"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "event",
+          "id": "flood",
+          "name": "The flood"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2s1",
+          "met": [
+            "c1",
+            "c2s1",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2s1",
+            "c2",
+            "book",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two strays that name the same Narrative the reader does not hold are two books",
+      "from": [
+        "A `parent_narrative` that is no text, or that names no Narrative the reader holds, is none: that Narrative is the top of a book of its own.",
+        "Where no Narrative holds them both they are in two books, and neither is before the other."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "gone",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "gone",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c2",
+            "bo"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a Relation that only its taking back names is met there, with its people",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "Which are taken back is every id that Narrative's `events` and `relations` name, held or not."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Ada is married to Bo",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "cy",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "tie"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "cy",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "tie"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "what is no white space is not trimmed: a unit separator, a byte order mark",
+      "from": [
+        "When a later chapter tells that it was never so, a Narrative with supertype `Taken back` (trimmed and folded like the room profile's pairs), wherever it stands in the book, names it in `events`; a Relation that was never so, in `relations`.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "beyond": "Trimmed and folded is defined by the room profile: White_Space at either end goes, simple case folding by its table, the whole word.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "supertype": "Taken back\u001f",
+          "parent_narrative": "book",
+          "order": 2,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "supertype": "\ufeffTaken back",
+          "parent_narrative": "book",
+          "order": 3,
+          "events": [
+            "flood"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "event",
+          "id": "flood",
+          "name": "The flood"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "book",
+            "fire",
+            "flood"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a met Relation names a chapter still to come, and does not bring it",
+      "from": [
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "Nothing else is met.",
+        "A link in those fields from something met to something that is not is left out; a Narrative's `parent_narrative` is kept as it is."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tie",
+          "name": "Ada and the mill",
+          "actor": "ada",
+          "narratives": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "tie",
+            "ada"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "tie",
+              "field": "narratives",
+              "to": "c2"
+            }
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "tie",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "what is taken back goes by the field, whatever the id is of",
+      "from": [
+        "Which are taken back is every id that Narrative's `events` and `relations` name, held or not.",
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2x",
+          "name": "Narrative c2x",
+          "supertype": "Taken back",
+          "parent_narrative": "c2",
+          "events": [
+            "fire",
+            "ada"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2x",
+          "met": [
+            "c1",
+            "c2x",
+            "ada",
+            "fire"
+          ],
+          "taken_back": [
+            "fire",
+            "ada"
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2x",
+            "c2",
+            "ada",
+            "fire"
+          ],
+          "taken_back": [
+            "fire",
+            "ada"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2x",
+            "c2",
+            "book",
+            "ada",
+            "fire"
+          ],
+          "taken_back": [
+            "fire",
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an id that is no Narrative, and one the reader does not hold",
+      "from": [
+        "Nor has an id that is no Narrative, or one the reader does not hold."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "objects": [
+            "gone"
+          ]
+        },
+        {
+          "type": "marker",
+          "id": "post",
+          "name": "The post",
+          "order": 1
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "gone"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "book",
+            "ada",
+            "gone"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "ada",
+          "no_reading": true
+        },
+        {
+          "at": "post",
+          "no_reading": true
+        },
+        {
+          "at": "gone",
+          "no_reading": true
+        }
+      ]
+    },
+    {
+      "name": "a type is trimmed and folded, for a Narrative and for a Relation",
+      "from": [
+        "An element's `type` is read trimmed and folded, like the room profile's pairs.",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "Nor has an id that is no Narrative, or one the reader does not hold."
+      ],
+      "beyond": "Trimmed and folded is defined by the room profile: White_Space at either end goes, simple case folding by its table, the whole word.",
+      "elements": [
+        {
+          "type": "Narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "Narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "relations": [
+            "tie"
+          ]
+        },
+        {
+          "type": " NARRATIVE ",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narratives",
+          "id": "draft",
+          "name": "Narrative draft",
+          "parent_narrative": "book",
+          "order": 0,
+          "characters": [
+            "ed"
+          ]
+        },
+        {
+          "type": "Relation",
+          "id": "tie",
+          "name": "Cy and Di",
+          "actor": "cy",
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "tie",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "tie",
+            "cy",
+            "di",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "tie",
+            "cy",
+            "di",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "draft",
+          "no_reading": true
+        }
+      ]
+    },
+    {
+      "name": "an order written as text, beside numbers",
+      "from": [
+        "An `order` that is not a whole number reads as missing, as on the map-space page.",
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "One child is before another when both have an `order` and the other's is greater."
+      ],
+      "beyond": "A whole number is the map-space page's: a JSON number with no fractional part, whatever its spelling, so 2.0 is 2, and 1.5, \"2\" and true are none.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": "2",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c2",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c3",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "every order written as text: no chapter is before another",
+      "from": [
+        "An `order` that is not a whole number reads as missing, as on the map-space page.",
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "Everything inside a Narrative, at any depth, is before it: standing at a Narrative is having finished it."
+      ],
+      "beyond": "A whole number is the map-space page's: a JSON number with no fractional part, whatever its spelling, so 2.0 is 2, and 1.5, \"2\" and true are none.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "second",
+          "name": "Narrative second",
+          "parent_narrative": "book",
+          "order": "2",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "third",
+          "name": "Narrative third",
+          "parent_narrative": "book",
+          "order": "3",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "tenth",
+          "name": "Narrative tenth",
+          "parent_narrative": "book",
+          "order": "10",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "second",
+          "met": [
+            "second",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "third",
+          "met": [
+            "third",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "tenth",
+          "met": [
+            "tenth",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "second",
+            "third",
+            "tenth",
+            "book",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "an order of 1.5 is missing, not between 1 and 2",
+      "from": [
+        "An `order` that is not a whole number reads as missing, as on the map-space page.",
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "One child is before another when both have an `order` and the other's is greater."
+      ],
+      "beyond": "A whole number is the map-space page's: a JSON number with no fractional part, whatever its spelling, so 2.0 is 2, and 1.5, \"2\" and true are none.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "between",
+          "name": "Narrative between",
+          "parent_narrative": "book",
+          "order": 1.5,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "between",
+          "met": [
+            "between",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "between",
+            "c2",
+            "book",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "an order of true is missing, not 1",
+      "from": [
+        "An `order` that is not a whole number reads as missing, as on the map-space page.",
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "One child is before another when both have an `order` and the other's is greater."
+      ],
+      "beyond": "A whole number is the map-space page's: a JSON number with no fractional part, whatever its spelling, so 2.0 is 2, and 1.5, \"2\" and true are none.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c0",
+          "name": "Narrative c0",
+          "parent_narrative": "book",
+          "order": 0,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "yes",
+          "name": "Narrative yes",
+          "parent_narrative": "book",
+          "order": true,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c0",
+          "met": [
+            "c0",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "yes",
+          "met": [
+            "yes",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c0",
+            "c2",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c0",
+            "yes",
+            "c2",
+            "book",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "an order of 2.0 is 2",
+      "from": [
+        "An `order` that is not a whole number reads as missing, as on the map-space page.",
+        "Of two with the same `order`, or of which either has none, neither is before the other.",
+        "One child is before another when both have an `order` and the other's is greater."
+      ],
+      "beyond": "A whole number is the map-space page's: a JSON number with no fractional part, whatever its spelling, so 2.0 is 2, and 1.5, \"2\" and true are none.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2.0,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2too",
+          "name": "Narrative c2too",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2too",
+          "met": [
+            "c1",
+            "c2too",
+            "ada",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c2too",
+            "c3",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c2too",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a parent that is no text is none: a list, a number, an object",
+      "from": [
+        "A `parent_narrative` that is no text, or that names no Narrative the reader holds, is none: that Narrative is the top of a book of its own.",
+        "Where no Narrative holds them both they are in two books, and neither is before the other."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "listed",
+          "name": "Narrative listed",
+          "parent_narrative": [
+            "book"
+          ],
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "numbered",
+          "name": "Narrative numbered",
+          "parent_narrative": 7,
+          "order": 3,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "boxed",
+          "name": "Narrative boxed",
+          "parent_narrative": {
+            "id": "book"
+          },
+          "order": 4,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "listed",
+          "met": [
+            "listed",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "numbered",
+          "met": [
+            "numbered",
+            "cy"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "boxed",
+          "met": [
+            "boxed",
+            "di"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "book",
+            "ada"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a taking back that is only named by a chapter's link is met by id, and takes nothing back yet",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;",
+        "every other reader has it as it was told.",
+        "A link in those fields from something met to something that is not is left out; a Narrative's `parent_narrative` is kept as it is."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "events": [
+            "c3x"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3
+        },
+        {
+          "type": "narrative",
+          "id": "c3x",
+          "name": "Narrative c3x",
+          "supertype": "Taken back",
+          "parent_narrative": "c3",
+          "events": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "fire",
+          "name": "The fire at the mill"
+        },
+        {
+          "type": "event",
+          "id": "flood",
+          "name": "The flood"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "fire"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "fire"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "c3x",
+              "field": "events",
+              "to": "flood"
+            }
+          ]
+        },
+        {
+          "at": "c3x",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "c3",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire",
+            "flood"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "c3",
+            "book",
+            "fire",
+            "flood"
+          ],
+          "taken_back": [
+            "fire",
+            "flood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the type of any element is trimmed and folded: a Character's and an Event's links are left out all the same",
+      "from": [
+        "An element's `type` is read trimmed and folded, like the room profile's pairs.",
+        "Nothing else is met.",
+        "A link in those fields from something met to something that is not is left out; a Narrative's `parent_narrative` is kept as it is."
+      ],
+      "beyond": "Trimmed and folded is defined by the room profile: White_Space at either end goes, simple case folding by its table, the whole word.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "events": [
+            "fire"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "Character",
+          "id": "ada",
+          "name": "Ada",
+          "friends": [
+            "bo"
+          ]
+        },
+        {
+          "type": " EVENT ",
+          "id": "fire",
+          "name": "The fire at the mill",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "fire"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ada",
+              "field": "friends",
+              "to": "bo"
+            },
+            {
+              "from": "fire",
+              "field": "characters",
+              "to": "cy"
+            }
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "fire",
+            "bo"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "fire",
+              "field": "characters",
+              "to": "cy"
+            }
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "fire",
+            "bo"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "fire",
+              "field": "characters",
+              "to": "cy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,11 +3,11 @@
   "profile_page": "profiles/room.md",
   "notes": [
     "pairs: the ten type-and-supertype pairs a reader matches, each trimmed and compared without regard to case. The order is the table's and carries no meaning: a reader matches a pair and may keep them as a set. A serial never reorders the pairs that exist; a new pair goes where the page's table puts it, and the release notes name its place; so a suite that pins the order turns red only when a pair is added.",
-    "mark: x_room_of, the id of the world or the sitting the room belongs to; the word letter there instead of an id marks a message between members that was sent outside any room: exactly that word, in small letters, and only on a Message; a room element carries it, a lore element never does.",
+    "mark: x_room_of, the id of the world or the sitting the room belongs to; the word letter there instead of an id marks a message between members that was sent outside any room: exactly that word as written, in small letters, and only on a Message; a room element carries it, a lore element never does.",
     "item: x_room_item, written only on a Take, the id of the work item the take is on; it makes nothing a room element, the pair and the mark do.",
     "cases: element gives type, supertype and x_room_of as a body might carry them, or is a value that is not an object (null, a list, a string), which is no room element; in_room is what isRoomElement must answer: the pair AND the mark. A case's note, where one is given, is prose for the reader of the fixture, never an input.",
-    "talk_cases: each element is a Narrative as a body carries it, with its links; only a line in the room (the pair narrative + Message and the mark) is in a talk on an element, so any other element (a Message without the mark, a board entry) is in none; talks is every talk on an element the line is in, each {type, id}: an id in objects as object, an id in constructs as construct, compared as a set; an entry that is not a string, or is empty once trimmed of White_Space (the room profile's set), names no element, a field that is not a list names none, and every other entry is an id read as written, a space left on it included, never folded to lowercase. No other field names an element for such a talk: characters are its recipients, and a work item it hangs on is no talk on an element. Each case's world is its element alone, but for the one case that also gives elements, the other elements the reader holds (the work item its relations names), and work_items, the work items the line hangs on, read as hang_cases reads them.",
-    "hang_cases: each case is a small world, elements, the elements a reader holds in the order given; want lists every line in it (a room element with the pair narrative + Message), each {line, talks, sitting}, and an element not listed is no line. talks is every talk the line is in, each {type, id} compared as a set: board for a board entry its parent_narrative names, work_item for a work item its relations names, object and construct as in talk_cases, and the same for everything its chain of parent_narrative reaches (the climb). An id in relations names a work item only when the reader holds an element with that id that is a Relation with the pair relation + Work item and the mark; parent_narrative names a board entry only when the reader holds an element with that id that is a board entry (the pair narrative + Board and the mark). The climb is the message profile's thread walk: it goes up through every parent the reader holds, a line or not, and ends at a parent_narrative that is not a string, at an id already visited, and at a parent the reader does not hold; an element on it that is no line is walked through and is in no talk. sitting is the id of the sitting the line's x_room_of names when the reader holds that sitting (the pair event + Sitting and the mark), and null otherwise, its parent's sitting never carried to it; created_at never places a line."
+    "talk_cases: each element is a Narrative as a body carries it, with its links; only a line in the room (the pair narrative + Message and the mark, the mark not the word letter) is in a talk on an element, so any other element (a Message without the mark, a board entry) is in none; talks is every talk on an element the line is in, each {type, id}: an id in objects as object, an id in constructs as construct, compared as a set; an entry that is not a string, or is empty once trimmed of White_Space (the room profile's set), names no element, a field that is not a list names none, and every other entry is an id read as written, a space left on it included, never folded to lowercase. No other field names an element for such a talk: characters are its recipients, and a work item it hangs on is no talk on an element. Each case's world is its element alone, but for the one case that also gives elements, the other elements the reader holds (the work item its relations names), and work_items, the work items the line hangs on, read as hang_cases reads them.",
+    "hang_cases: each case is a small world, elements, the elements a reader holds in the order given; want lists every line in it (a room element with the pair narrative + Message, the mark not the word letter), each {line, talks, sitting}, and an element not listed is no line. talks is every talk the line is in, each {type, id} compared as a set: board for a board entry its parent_narrative names, work_item for a work item its relations names, object and construct as in talk_cases, and the same for everything its chain of parent_narrative reaches (the climb). An id in relations names a work item only when the reader holds an element with that id that is a Relation with the pair relation + Work item and the mark; parent_narrative names a board entry only when the reader holds an element with that id that is a board entry (the pair narrative + Board and the mark). The climb is the message profile's thread walk: it goes up through every parent the reader holds, a line or not, and ends at a parent_narrative that is not a string, at an id already visited, and at a parent the reader does not hold; an element on it that is no line is walked through and is in no talk. sitting is the id of the sitting the line's x_room_of names when the reader holds that sitting (the pair event + Sitting and the mark), and null otherwise, its parent's sitting never carried to it; created_at never places a line."
   ],
   "pairs": [
     {
@@ -460,6 +460,36 @@
       "in_room": true
     },
     {
+      "name": "mark-letter-with-a-capital",
+      "element": {
+        "type": "narrative",
+        "supertype": "Message",
+        "x_room_of": "Letter"
+      },
+      "in_room": true,
+      "note": "The word is compared as written, so Letter is not the word letter; it is a mark like any other value, and the Message is a room element."
+    },
+    {
+      "name": "mark-letter-with-a-space-each-side",
+      "element": {
+        "type": "narrative",
+        "supertype": "Message",
+        "x_room_of": " letter "
+      },
+      "in_room": true,
+      "note": "Something is left after trimming, so it is a mark, and the Message is a room element; it is not the word letter, which is compared as written."
+    },
+    {
+      "name": "report-marked-letter",
+      "element": {
+        "type": "narrative",
+        "supertype": "Report",
+        "x_room_of": "letter"
+      },
+      "in_room": true,
+      "note": "The word marks a message only on a Message; on a Report it is a value that is there, and so a mark."
+    },
+    {
       "name": "a-body-that-is-null-is-no-room-element",
       "element": null,
       "in_room": false,
@@ -486,7 +516,7 @@
   ],
   "mark": {
     "field": "x_room_of",
-    "value": "the world id (a world's parlor) or the sitting's id (a workshop); a sitting's own mark holds the world's id; the word letter there instead of an id marks a message between members that was sent outside any room: exactly that word, in small letters, and only on a Message"
+    "value": "the world id (a world's parlor) or the sitting's id (a workshop); a sitting's own mark holds the world's id; the word letter there instead of an id marks a message between members that was sent outside any room: exactly that word as written, in small letters, and only on a Message"
   },
   "talk_cases": [
     {
@@ -738,6 +768,77 @@
         ]
       },
       "talks": []
+    },
+    {
+      "name": "a-message-marked-letter-naming-an-object-is-no-line-and-in-no-talk",
+      "note": "The word letter in the mark: a message sent outside any room, a room element but no line.",
+      "element": {
+        "id": "019a8b00-0000-7000-8000-00000000010e",
+        "type": "narrative",
+        "supertype": "Message",
+        "x_room_of": "letter",
+        "objects": [
+          "019a8b00-0000-7000-8000-000000000201"
+        ]
+      },
+      "talks": []
+    },
+    {
+      "name": "the-same-message-marked-with-the-world-is-in-the-objects-talk",
+      "note": "The case before it with the world's id in the mark: a line, in the talk on the Object it names.",
+      "element": {
+        "id": "019a8b00-0000-7000-8000-00000000010f",
+        "type": "narrative",
+        "supertype": "Message",
+        "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+        "objects": [
+          "019a8b00-0000-7000-8000-000000000201"
+        ]
+      },
+      "talks": [
+        {
+          "type": "object",
+          "id": "019a8b00-0000-7000-8000-000000000201"
+        }
+      ]
+    },
+    {
+      "name": "a-message-marked-letter-with-a-capital-naming-an-object-is-in-its-talk",
+      "note": "The word is compared as written: Letter is not the word letter, so the Message is a line.",
+      "element": {
+        "id": "019a8b00-0000-7000-8000-000000000110",
+        "type": "narrative",
+        "supertype": "Message",
+        "x_room_of": "Letter",
+        "objects": [
+          "019a8b00-0000-7000-8000-000000000201"
+        ]
+      },
+      "talks": [
+        {
+          "type": "object",
+          "id": "019a8b00-0000-7000-8000-000000000201"
+        }
+      ]
+    },
+    {
+      "name": "a-message-marked-letter-with-a-space-each-side-naming-an-object-is-in-its-talk",
+      "note": "The word is compared as written, never trimmed: with a space on each side it is not the word letter, so the Message is a line.",
+      "element": {
+        "id": "019a8b00-0000-7000-8000-000000000111",
+        "type": "narrative",
+        "supertype": "Message",
+        "x_room_of": " letter ",
+        "objects": [
+          "019a8b00-0000-7000-8000-000000000201"
+        ]
+      },
+      "talks": [
+        {
+          "type": "object",
+          "id": "019a8b00-0000-7000-8000-000000000201"
+        }
+      ]
     }
   ],
   "hang_cases": [
@@ -1843,6 +1944,211 @@
             }
           ],
           "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-whose-parent-is-a-letter-is-in-an-objects-talk-only-when-it-names-the-object-itself",
+      "note": "The letter names the Object and is no line, so it is in no talk and is walked through: the first line under it names nothing and is in no talk, the second names the Object itself and is in its talk.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001731b02",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "letter",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001731b01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731b03",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001731b02"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731b04",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001731b02",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001731b01"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001731b03",
+          "talks": [],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001731b04",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001731b01"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-letter-that-names-a-work-item-hangs-on-nothing",
+      "note": "The letter and the line name the same work item: the letter is no line, so want has no row for it, and the line hangs on the work item.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001731c01",
+          "type": "relation",
+          "supertype": "Work item",
+          "subtype": "open",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731c02",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "letter",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001731c01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731c03",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "relations": [
+            "019a8b00-0000-7000-8000-000001731c01"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001731c03",
+          "talks": [
+            {
+              "type": "work_item",
+              "id": "019a8b00-0000-7000-8000-000001731c01"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-under-a-letter-under-a-line-is-in-its-talk-and-the-letter-is-not",
+      "note": "The walk goes on past the letter: the last line is in the talk of the Object the first names, and the line under the letter under the board entry is in the entry's. The letters are in no talk, so want has no row for them.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001731d02",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "objects": [
+            "019a8b00-0000-7000-8000-000001731d01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731d03",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "letter",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001731d02"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731d04",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001731d03"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731d05",
+          "type": "narrative",
+          "supertype": "Board",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731d06",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "letter",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001731d05"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731d07",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001731d06"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001731d02",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001731d01"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001731d04",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001731d01"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001731d07",
+          "talks": [
+            {
+              "type": "board",
+              "id": "019a8b00-0000-7000-8000-000001731d05"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-said-in-a-sitting-that-answers-a-letter-is-in-the-sitting",
+      "note": "The line's own mark names the sitting, so it was said there; the letter it answers is no line and takes nothing from it.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001731e08",
+          "type": "event",
+          "supertype": "Sitting",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731e03",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "letter"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001731e04",
+          "type": "narrative",
+          "supertype": "Message",
+          "x_room_of": "019a8b00-0000-7000-8000-000001731e08",
+          "parent_narrative": "019a8b00-0000-7000-8000-000001731e03"
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001731e04",
+          "talks": [],
+          "sitting": "019a8b00-0000-7000-8000-000001731e08"
         }
       ]
     }
