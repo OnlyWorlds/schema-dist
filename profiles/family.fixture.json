@@ -1,0 +1,3006 @@
+{
+  "profile": "family",
+  "profile_page": "profiles/family.md",
+  "notes": [
+    "cases: elements is all a reader holds, as bodies carry them; want lists every Character in it, and its ties one step each way. Every list is compared as a set of ids: the order carries nothing.",
+    "parents: the ids named as parent. unnamed_parents: how many more are recorded with no name, one for each Parent Relation with children and no actor. spouses, children: ids. siblings: whole, half, and untold, those who share one parent where the world names too few to say which.",
+    "from: the sentences of the page that yield the answer, word for word. beyond, on the one case that has it: whose rule the answer rests on when it is another page’s. Both are prose for the reader of the fixture, never an input.",
+    "What a reader says beside the ties (which Relation says one, the dates of a marriage, an order, a loop, what it could not read) is its own, and no case asks for it."
+  ],
+  "cases": [
+    {
+      "name": "two marriages, the children of each, and the siblings between them",
+      "from": [
+        "`actor` is the parent, `characters` the child or children",
+        "two parents are two Relations",
+        "When they are exactly two people, each is the other's spouse; any other number makes nobody a spouse.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        },
+        {
+          "type": "character",
+          "id": "fay",
+          "name": "Fay"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "fay"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Parent r4",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ed",
+          "characters": [
+            "fay"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "m1",
+          "name": "Marriage m1",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "bo"
+          ],
+          "start_date": 10
+        },
+        {
+          "type": "relation",
+          "id": "m2",
+          "name": "Marriage m2",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ed",
+            "ada"
+          ],
+          "start_date": 40
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "bo",
+            "ed"
+          ],
+          "children": [
+            "cy",
+            "di",
+            "fay"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "ada"
+          ],
+          "children": [
+            "cy",
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada",
+            "bo"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "di"
+            ],
+            "half": [
+              "fay"
+            ],
+            "untold": []
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada",
+            "bo"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "cy"
+            ],
+            "half": [
+              "fay"
+            ],
+            "untold": []
+          }
+        },
+        {
+          "character": "ed",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "ada"
+          ],
+          "children": [
+            "fay"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "fay",
+          "parents": [
+            "ada",
+            "ed"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [
+              "cy",
+              "di"
+            ],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "a parent recorded with no name",
+      "from": [
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "cy",
+            "di"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "di"
+            ]
+          }
+        },
+        {
+          "character": "di",
+          "parents": [],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "two Relations with no actor are two parents nobody named, never one",
+      "from": [
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "Two such Relations are two parents, never one."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "ada",
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "characters": [
+            "bo",
+            "cy"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 2,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "ada",
+              "bo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a parent the reader does not hold is a parent all the same, by id",
+      "from": [
+        "Whoever a tie joins is given by id, whether or not the reader holds their element.",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "gil",
+          "name": "Gil"
+        },
+        {
+          "type": "character",
+          "id": "hal",
+          "name": "Hal"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "elsewhere",
+          "characters": [
+            "gil",
+            "hal"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "gil",
+          "parents": [
+            "elsewhere"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "hal"
+            ]
+          }
+        },
+        {
+          "character": "hal",
+          "parents": [
+            "elsewhere"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "gil"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "one parent shared, and one of the two has no other parent known",
+      "from": [
+        "`actor` is the parent, `characters` the child or children",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "cy"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy",
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada",
+            "bo"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "di"
+            ]
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "three parents, by blood and by adoption; parents of one child are not married by it",
+      "from": [
+        "A Character has as many parents as Relations name: one, two, three.",
+        "By blood or by adoption alike, as a Character's `family` already reads; which of the two is told in `background`.",
+        "When they are exactly two people, each is the other's spouse; any other number makes nobody a spouse."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "kit",
+          "name": "Kit"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "kit"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "kit"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "cy",
+          "characters": [
+            "kit"
+          ],
+          "background": "Cy adopted Kit."
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "kit"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "kit"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "kit"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "kit",
+          "parents": [
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "three parents known, two of them shared, and one of them shared",
+      "from": [
+        "A Character has as many parents as Relations name: one, two, three.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        },
+        {
+          "type": "character",
+          "id": "fay",
+          "name": "Fay"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "di",
+            "ed",
+            "fay"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "di",
+            "ed"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "cy",
+          "characters": [
+            "di",
+            "fay"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di",
+            "ed",
+            "fay"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di",
+            "ed"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di",
+            "fay"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "ed",
+              "fay"
+            ],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "ed",
+          "parents": [
+            "ada",
+            "bo"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "di"
+            ],
+            "half": [
+              "fay"
+            ],
+            "untold": []
+          }
+        },
+        {
+          "character": "fay",
+          "parents": [
+            "ada",
+            "cy"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "di"
+            ],
+            "half": [
+              "ed"
+            ],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "the parent shared is the one nobody named, and each has another",
+      "from": [
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "di"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [
+              "di"
+            ],
+            "untold": []
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "bo"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [
+              "cy"
+            ],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "two parents shared, and one of them nobody named",
+      "from": [
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "Two such Relations are two parents, never one.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        },
+        {
+          "type": "character",
+          "id": "fay",
+          "name": "Fay"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "ed",
+            "fay"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Parent r4",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "ed",
+            "fay"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy",
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "di"
+            ],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "cy"
+            ],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "ed",
+          "parents": [],
+          "unnamed_parents": 2,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "fay"
+            ],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "fay",
+          "parents": [],
+          "unnamed_parents": 2,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "ed"
+            ],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "one known parent shared, and the other of one of them is nobody named",
+      "from": [
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named.",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "di"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy",
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "di"
+            ]
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada",
+            "bo"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "one named parent shared, each has another, and one of the two has one more that nobody named",
+      "from": [
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named.",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "eve",
+          "name": "Eve"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "eve",
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Parent r4",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "di"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy",
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada",
+            "bo"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "di"
+            ]
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada",
+            "eve"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        },
+        {
+          "character": "eve",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "one named parent shared, and another of each that nobody named",
+      "from": [
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "Two such Relations are two parents, never one.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named.",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": null,
+          "characters": [
+            "di"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "cy",
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "di"
+            ]
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 1,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "three parents shared, and one shared of three; one of the named is not held",
+      "from": [
+        "A Character has as many parents as Relations name: one, two, three.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named.",
+        "Whoever a tie joins is given by id, whether or not the reader holds their element."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        },
+        {
+          "type": "character",
+          "id": "fay",
+          "name": "Fay"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "di",
+            "ed",
+            "fay"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "di",
+            "ed"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "cy",
+          "characters": [
+            "di",
+            "ed"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Parent r4",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "gil",
+          "characters": [
+            "fay"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di",
+            "ed",
+            "fay"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di",
+            "ed"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "di",
+            "ed"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "ed"
+            ],
+            "half": [
+              "fay"
+            ],
+            "untold": []
+          }
+        },
+        {
+          "character": "ed",
+          "parents": [
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [
+              "di"
+            ],
+            "half": [
+              "fay"
+            ],
+            "untold": []
+          }
+        },
+        {
+          "character": "fay",
+          "parents": [
+            "ada",
+            "gil"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [
+              "di",
+              "ed"
+            ],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "a child, a spouse and a sibling the reader does not hold",
+      "from": [
+        "Whoever a tie joins is given by id, whether or not the reader holds their element.",
+        "Two Characters who share a parent are siblings: whole when they share two or more parents, half when they share exactly one, each has another, and every parent that only one of the two has is named.",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "bo",
+            "elsewhere"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "m1",
+          "name": "Marriage m1",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "faraway"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "faraway"
+          ],
+          "children": [
+            "bo",
+            "elsewhere"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "elsewhere"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a parent named among their own children",
+      "from": [
+        "Nobody is their own parent or child: where `characters` names the actor too, that entry says nothing."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "ada",
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "ada"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "bo"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "a marriage written with an actor",
+      "from": [
+        "The people of a marriage are those its `actor` and its `characters` name, together.",
+        "When they are exactly two people, each is the other's spouse; any other number makes nobody a spouse."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "relation",
+          "id": "m1",
+          "name": "Marriage m1",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "m2",
+          "name": "Marriage m2",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": "cy",
+          "characters": [
+            "cy",
+            "ada"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "bo",
+            "cy"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "ada"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "ada"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "a marriage that ended, and one with no dates",
+      "from": [
+        "`Kinship` / `Marriage`, the two people in `characters`, no `actor`",
+        "An `end_date` does not undo a marriage: the dates stay on the Relation."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "relation",
+          "id": "m1",
+          "name": "Marriage m1",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "bo"
+          ],
+          "start_date": 10,
+          "end_date": 30
+        },
+        {
+          "type": "relation",
+          "id": "m2",
+          "name": "Marriage m2",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "cy"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "bo",
+            "cy"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "ada"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "ada"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "a marriage that names three people, or one",
+      "from": [
+        "When they are exactly two people, each is the other's spouse; any other number makes nobody a spouse."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "relation",
+          "id": "m1",
+          "name": "Marriage m1",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "bo",
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "m2",
+          "name": "Marriage m2",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "ada"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "one tie written twice is one tie",
+      "from": [
+        "the same tie written in two Relations, or an id twice in one list, is there once"
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "kit",
+          "name": "Kit"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "kit",
+            "kit"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "kit"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "m1",
+          "name": "Marriage m1",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "bo"
+          ],
+          "start_date": 30
+        },
+        {
+          "type": "relation",
+          "id": "m2",
+          "name": "Marriage m2",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "bo",
+            "ada"
+          ],
+          "start_date": 10
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "bo"
+          ],
+          "children": [
+            "kit"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "ada"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "kit",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "people who are said to be their own ancestors",
+      "from": [
+        "People who are said to be their own ancestors are each other's parent and child, one step each way; nothing is mended.",
+        "Of any other two it is not told which."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "cy",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Parent r4",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Parent r5",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "di"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [
+            "bo",
+            "cy"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "bo",
+            "di"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "cy"
+            ]
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "ada",
+            "cy"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "di"
+            ]
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [
+            "bo"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "ada"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "ada"
+            ]
+          }
+        },
+        {
+          "character": "di",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": [
+              "bo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "other words make no such tie",
+      "from": [
+        "The two words of a pair are read trimmed and folded like the room profile's pairs, the whole word",
+        "a reader draws no parent, child, spouse or sibling from it, nor from a `Kinship` / `Child` or a `Kinship` / `Sibling`, whatever its fields hold."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": " kinship ",
+          "subtype": "PARENT",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Blood r2",
+          "supertype": "Kinship",
+          "subtype": "Blood",
+          "actor": "cy",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parents r3",
+          "supertype": "Kinship",
+          "subtype": "Parents",
+          "actor": "cy",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Parent r4",
+          "supertype": "Familial",
+          "subtype": "Parent",
+          "actor": "cy",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Betrothal r5",
+          "supertype": "Kinship",
+          "subtype": "Betrothal",
+          "actor": null,
+          "characters": [
+            "ada",
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r7",
+          "name": "Child r7",
+          "supertype": "Kinship",
+          "subtype": "Child",
+          "actor": "cy",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r8",
+          "name": "Sibling r8",
+          "supertype": "Kinship",
+          "subtype": "Sibling",
+          "actor": null,
+          "characters": [
+            "ada",
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r9",
+          "name": "Sibling r9",
+          "supertype": "Kinship",
+          "subtype": "Sibling",
+          "actor": "cy",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r6",
+          "name": "null r6",
+          "supertype": "Kinship",
+          "subtype": null,
+          "actor": "cy",
+          "characters": [
+            "bo"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "bo"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "two Characters of one Family, and no Relation",
+      "from": [
+        "A Character's `family` field, which names the Family they belong to: a Family is a group, and this page is the tie between two people."
+      ],
+      "elements": [
+        {
+          "type": "family",
+          "id": "house",
+          "name": "House"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "family": [
+            "house"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo",
+          "family": [
+            "house"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "an actor, an entry or a list that names nobody",
+      "from": [
+        "An `actor`, or an entry of `characters`, that is no string, or an empty one, names nobody; a key left out names nobody.",
+        "A `characters` that is no list names nobody.",
+        "A parent Relation that names no child says nothing.",
+        "A parent nobody named is one more parent of each child its Relation names.",
+        "When they are exactly two people, each is the other's spouse; any other number makes nobody a spouse."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "",
+            null,
+            7,
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": []
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "",
+          "characters": [
+            "cy"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Parent r4",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": 7,
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "m1",
+          "name": "Marriage m1",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": null,
+          "characters": [
+            "ada",
+            "cy",
+            null
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "m2",
+          "name": "Marriage m2",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": "",
+          "characters": [
+            "bo",
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Parent r5",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": "di"
+        },
+        {
+          "type": "relation",
+          "id": "m3",
+          "name": "Marriage m3",
+          "supertype": "Kinship",
+          "subtype": "Marriage",
+          "actor": "cy",
+          "characters": "di"
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [
+            "cy"
+          ],
+          "children": [
+            "bo"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [
+            "di"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 1,
+          "spouses": [
+            "ada"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "di",
+          "parents": [],
+          "unnamed_parents": 1,
+          "spouses": [
+            "bo"
+          ],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "witness: a hidden Relation, and one that is still a proposal, are left out",
+      "from": [
+        "are no tie here unless the reader was asked for them: each by its own page's rule, which this page does not rule again."
+      ],
+      "beyond": [
+        "The hidden mark is the folder format’s rule and `x_review_proposed` the review profile’s: they say what a reader leaves out unless it is asked for them."
+      ],
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "kit",
+          "name": "Kit"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Parent r1",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "ada",
+          "characters": [
+            "kit"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Parent r2",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "bo",
+          "characters": [
+            "kit"
+          ],
+          "hidden": true
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Parent r3",
+          "supertype": "Kinship",
+          "subtype": "Parent",
+          "actor": "cy",
+          "characters": [
+            "kit"
+          ],
+          "x_review_proposed": {
+            "by": "someone"
+          }
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [
+            "kit"
+          ],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "bo",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "cy",
+          "parents": [],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        },
+        {
+          "character": "kit",
+          "parents": [
+            "ada"
+          ],
+          "unnamed_parents": 0,
+          "spouses": [],
+          "children": [],
+          "siblings": {
+            "whole": [],
+            "half": [],
+            "untold": []
+          }
+        }
+      ]
+    }
+  ]
+}
