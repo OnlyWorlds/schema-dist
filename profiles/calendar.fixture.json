@@ -14,7 +14,8 @@
     "date_fields and world_points (one case, date-fields-by-their-name): the element fields that hold a date, each as type.field in sorted order, by the name alone (date, or ending in _date) in the schema of this serial; and the World's three fields on the same line, sorted. value is the smallest calendar, and its steps read as in any case.",
     "world and speaks (twelve cases, the world-names ones): the World's own keys, x_calendar among them when the World names a calendar, absent or null when it names none; and the id of the element whose calendar speaks, or null when none does. Every calendar in such a case is value, and its steps read as in any case; an element that carries a value that is not a calendar carries refuse-version's value.",
     "the bounds (serial 149): a case named <bound>-at-the-bound-<n> is a calendar at a bound's line and refuse-<bound>-past-the-bound-<n+1> the value one past it; where the bound is on a list's entry, the refusal comes twice, -in-the-first-entry and -in-the-last-entry, the entry that carries it first in one list of three and last in the other; a string's length is in Unicode code points, as decoded from the JSON.",
-    "a step shown as a plain number (serial 149: a date past the exact range, by its step, its year index plus a leap rule's offset, or its year in its era): words is the step written in decimal digits, a string as every words is, with a minus sign before a negative step (\"-9007199254740992\"), and every field of its breakdown is null."
+    "a step shown as a plain number (serial 149: a date past the exact range, by its step, its year index plus a leap rule's offset, or its year in its era): words is the step written in decimal digits, a string as every words is, with a minus sign before a negative step (\"-9007199254740992\"), and every field of its breakdown is null.",
+    "world_now_cases (serial 174): a list of its own beside cases, for the page's \"The world's now\". world is the World's own time keys, as its body carries them (a key left out is not there); now is the world's now, a whole number, or null when the world does not say when it is. 0.0 and 12.0 are written with a point and are meant so: a tool that writes this file again may drop it, and the case then tests nothing."
   ],
   "cases": [
     {
@@ -19137,6 +19138,122 @@
           }
         }
       ]
+    }
+  ],
+  "world_now_cases": [
+    {
+      "name": "time-current-left-out",
+      "world": {},
+      "now": null
+    },
+    {
+      "name": "time-current-null",
+      "world": {
+        "time_current": null
+      },
+      "now": null
+    },
+    {
+      "name": "time-current-zero",
+      "world": {
+        "time_current": 0
+      },
+      "now": null
+    },
+    {
+      "name": "time-current-zero-written-as-a-float",
+      "world": {
+        "time_current": 0.0
+      },
+      "now": null
+    },
+    {
+      "name": "time-current-a-whole-number",
+      "world": {
+        "time_current": 12
+      },
+      "now": 12
+    },
+    {
+      "name": "time-current-a-whole-number-written-as-a-float",
+      "world": {
+        "time_current": 12.0
+      },
+      "now": 12
+    },
+    {
+      "name": "time-current-below-zero",
+      "world": {
+        "time_current": -492
+      },
+      "now": -492
+    },
+    {
+      "name": "time-current-a-fraction",
+      "world": {
+        "time_current": 10.5
+      },
+      "now": null
+    },
+    {
+      "name": "time-current-a-string",
+      "world": {
+        "time_current": "1205"
+      },
+      "now": null
+    },
+    {
+      "name": "time-current-true",
+      "world": {
+        "time_current": true
+      },
+      "now": null
+    },
+    {
+      "name": "time-range-current-alone",
+      "world": {
+        "time_range_current": 12
+      },
+      "now": 12
+    },
+    {
+      "name": "time-range-current-alone-at-zero",
+      "world": {
+        "time_range_current": 0
+      },
+      "now": null
+    },
+    {
+      "name": "both-keys-time-current-first",
+      "world": {
+        "time_current": 7,
+        "time_range_current": 12
+      },
+      "now": 7
+    },
+    {
+      "name": "both-keys-time-current-zero",
+      "world": {
+        "time_current": 0,
+        "time_range_current": 453
+      },
+      "now": 453
+    },
+    {
+      "name": "both-keys-time-current-null",
+      "world": {
+        "time_current": null,
+        "time_range_current": 12
+      },
+      "now": 12
+    },
+    {
+      "name": "both-keys-time-current-a-string",
+      "world": {
+        "time_current": "12",
+        "time_range_current": 7
+      },
+      "now": 7
     }
   ]
 }

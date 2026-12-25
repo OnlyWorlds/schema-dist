@@ -4,7 +4,7 @@
   "notes": [
     "pair: construct + supertype Lens, each trimmed and folded like the room profile's pairs; a template is a lens whose subtype, trimmed and folded, is Template.",
     "keys: the legal values of x_lens; a case's legal is what a reader's check answers, and bad names the first key refused (x_lens itself when the value is not an object).",
-    "worlds: each world's elements as its owner is served them, the ids its hidden mark keeps from every reader but a keeper (the owner or a co-builder) and the one who made each, and its readers. A reader's rung is owner (the whole world), co-builder (the whole world, as the owner reads it, hidden elements included, and none of the owner's two counts: a keeper, as the charter profile names the role), contributor (the world less the hidden, plus each hidden element its whole lists, which is one it made, as a guest's whole lists its own creation), guest (exactly the whole and known_of ids it lists; known_of is a stub, and a known_of id the hidden mark keeps is not in its view at all: hidden beats known_of, and only a guest's own creation, listed in whole, stays) or public (the world less the hidden and the room elements). An element whose x_review_proposed counts as present by the review profile's rule 1 (a mark or a doubt; null and an empty value, an empty or White_Space-only string, [] or {}, are none) is in no reader's view (the review profile's rule for a reader that hands a world on). A reader with as is the owner reading as that reader: the reader's view, and the owner's two counts (anchor_not_visible, not_visible).",
+    "worlds: each world's elements as its owner is served them, the ids its hidden mark keeps from every reader but a keeper (the owner or a co-builder) and the one who made each, and its readers. A reader's rung is owner (the whole world), co-builder (the whole world, as the owner reads it, hidden elements included, and none of the owner's two counts: a keeper, as the charter profile names the role), contributor (the world less the hidden, plus each hidden element its whole lists, which is one it made, as a guest's whole lists its own creation), guest (exactly the whole and known_of ids it lists; known_of is a stub, and a known_of id the hidden mark keeps is not in its view at all: hidden beats known_of, and only a guest's own creation, listed in whole, stays) or public (the world less the hidden and the room elements). An element whose x_review_proposed counts as present by the review profile's rule 1 (a mark or a doubt; null and an empty value, an empty or White_Space-only string, [] or {}, are none) is in no reader's view (the review profile's rule for a reader that hands a world on). A reader with as is the owner reading as that reader: the reader's view, and the owner's two counts (anchor_not_visible, not_visible). now is the World's time_current as stored; the calendar page says what now it gives.",
     "resolve: lens is the lens read, a body or the id of a lens in the world; as_of is the reading's date (absent: the world's now; with neither, no fence and the window cuts nothing); clock is the reading's wall clock, for the mail rule and changed_within. kept is the resolved set in order, cut the count by reason (a reason with no count is absent). rows, where given, are the kept rows as show makes them; mail, where given, is the mail rule's part; notes_ignored counts notes on ids that are not anchors.",
     "invariant: subset (each reader's kept is a subset of the owner's, and no secret's id or name appears anywhere in a non-keeper result), same_without (each reader's result is identical with the without ids removed from the world), unchanged (the world is identical before and after every reader's reading).",
     "uses: which lenses a seat reads, from its membership's choice and its Character's x_lens_uses. membership null means there is no membership (a folder world), and then the Character's x_lens_uses is read; a membership that exists and never chose is not this reading's case (keel gives that seat its Titles' lenses and never reads x_lens_uses).",
@@ -2311,6 +2311,35 @@
           "updated_at": "2026-10-06T12:00:00Z"
         }
       ]
+    },
+    "zero": {
+      "id": "019a7f00-0000-7000-8000-00000000f011",
+      "name": "Zero",
+      "time_basic_unit": "year",
+      "now": 0,
+      "elements": [
+        {
+          "id": "019a7f00-0000-7000-8000-000000000460",
+          "type": "event",
+          "name": "The Old Feast",
+          "start_date": -5,
+          "updated_at": "2026-10-01T12:00:00Z"
+        },
+        {
+          "id": "019a7f00-0000-7000-8000-000000000461",
+          "type": "event",
+          "name": "The Last Feast",
+          "start_date": 1205,
+          "updated_at": "2026-10-02T12:00:00Z"
+        }
+      ],
+      "hidden": [],
+      "readers": {
+        "owner": {
+          "rung": "owner",
+          "character": null
+        }
+      }
     }
   },
   "cases": [
@@ -3327,6 +3356,83 @@
       ],
       "cut": {},
       "note": "The reading sends no as_of and the world has no now: there is no fence, and a window has nothing to measure from, so it cuts nothing."
+    },
+    {
+      "name": "no-now-and-undated-exclude-still-cuts-what-carries-no-date",
+      "kind": "resolve",
+      "world": "dawn",
+      "reader": "owner",
+      "lens": {
+        "id": "019a7f00-0000-7000-8000-000000000464",
+        "type": "construct",
+        "name": "A lens",
+        "supertype": "Lens",
+        "subtype": "",
+        "x_lens": {
+          "types": [
+            "event"
+          ],
+          "undated": "exclude"
+        }
+      },
+      "kept": [
+        "019a7f00-0000-7000-8000-000000000074",
+        "019a7f00-0000-7000-8000-000000000073"
+      ],
+      "cut": {
+        "undated": 1
+      },
+      "note": "The world has no now, so there is no fence; `exclude` asks for the element's own date and cuts the Feast that carries none."
+    },
+    {
+      "name": "a-now-of-zero-is-no-now-so-nothing-is-cut",
+      "kind": "resolve",
+      "world": "zero",
+      "reader": "owner",
+      "lens": {
+        "id": "019a7f00-0000-7000-8000-000000000462",
+        "type": "construct",
+        "name": "A lens",
+        "supertype": "Lens",
+        "subtype": "",
+        "x_lens": {
+          "types": [
+            "event"
+          ]
+        }
+      },
+      "kept": [
+        "019a7f00-0000-7000-8000-000000000461",
+        "019a7f00-0000-7000-8000-000000000460"
+      ],
+      "cut": {},
+      "note": "The reading sends no as_of and the world's time_current is 0, the standard's default: the world does not say when it is, so there is no fence and the Event dated 1205 is kept."
+    },
+    {
+      "name": "an-as-of-of-zero-is-asked-for-and-cuts-what-is-after",
+      "kind": "resolve",
+      "world": "zero",
+      "reader": "owner",
+      "lens": {
+        "id": "019a7f00-0000-7000-8000-000000000463",
+        "type": "construct",
+        "name": "A lens",
+        "supertype": "Lens",
+        "subtype": "",
+        "x_lens": {
+          "types": [
+            "event"
+          ]
+        }
+      },
+      "as_of": 0,
+      "kept": [
+        "019a7f00-0000-7000-8000-000000000460"
+      ],
+      "cut": {
+        "after_as_of": 1
+      },
+      "note": "The reading asks for 0, and a date somebody asks for is that date: the Event dated 1205 is after it."
     },
     {
       "name": "from-to-is-closed-open",

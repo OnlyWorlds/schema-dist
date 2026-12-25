@@ -1,0 +1,6568 @@
+{
+  "profile": "location-ties",
+  "profile_page": "profiles/location-ties.md",
+  "notes": [
+    "cases: world is the World as its body carries it, with its time_current or without one (then the key is left out); elements is all else a reader holds, as bodies carry them.",
+    "want: a row for every Character, Institution and Location in elements. home: a Location\u2019s id, or null for not said. homes: ids. held_by, staff: pairs, who and the tie\u2019s word, the word null when there is none. at_home: the Characters whose home the Location is and the Institutions based there, by id. Every list is compared as a set: order and repeats carry nothing.",
+    "An id in a want that no element has is one the reader does not hold.",
+    "from: the sentences of the page that yield the answer, word for word. beyond, on the cases that have it: whose rule the answer rests on when it is another page\u2019s. Both are prose for the reader of the fixture, never an input.",
+    "Some numbers are written with a point (0.0, 8.0, 10.0, 12.0) and are meant so: a tool that writes this file again may drop it, and the case then tests nothing.",
+    "What a reader says beside these (which Relation says a tie, its dates, why no home is said, what it could not read) is its own, and no case asks for it."
+  ],
+  "cases": [
+    {
+      "name": "the page's own example",
+      "from": [
+        "A `Home` whose `actor` names somebody says that Character lives at its Location.",
+        "A `Home` whose `actor` names nobody says each Institution it names is based at its Location.",
+        "A `Holding` says its first side owns or holds the Location; a `Staff` says its first side runs it or works there.",
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "For a Location a reader gives each as a set of pairs, who and the tie's word: the same holder under two words is two pairs.",
+        "A Character with no `Home` that counts has no home said, whatever their `location` holds: `location` is where they are now.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {},
+      "elements": [
+        {
+          "type": "character",
+          "id": "mara",
+          "name": "Mara",
+          "location": "ferry"
+        },
+        {
+          "type": "character",
+          "id": "tam",
+          "name": "Tam"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "cottage",
+          "name": "Mill Cottage"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "location",
+          "id": "hall",
+          "name": "The Guildhall"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Mara lives at Mill Cottage",
+          "supertype": "Home",
+          "actor": "mara",
+          "locations": [
+            "cottage"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "The guild owns the Mill",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tam is caretaker of the Mill",
+          "supertype": "Staff",
+          "subtype": "Caretaker",
+          "actor": "tam",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "The guild is based at the Guildhall",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "hall"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "mara",
+          "home": "cottage"
+        },
+        {
+          "character": "tam",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": [
+            "hall"
+          ]
+        },
+        {
+          "location": "cottage",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "mara"
+          ]
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ]
+          ],
+          "staff": [
+            [
+              "tam",
+              "Caretaker"
+            ]
+          ],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "hall",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "guild"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a running Home, and another Location in location",
+      "from": [
+        "A `Home` whose `actor` names somebody says that Character lives at its Location.",
+        "A Character with no `Home` that counts has no home said, whatever their `location` holds: `location` is where they are now."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "location": "ferry"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "no Home, and a location all the same",
+      "from": [
+        "A Character with no `Home` that counts has no home said, whatever their `location` holds: `location` is where they are now."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "location": "mill"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "one Home ended and one running, the ended one first",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below.",
+        "A `Home` whose `actor` names somebody says that Character lives at its Location."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2,
+          "end_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "one Home ended and one running, the ended one last",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below.",
+        "A `Home` whose `actor` names somebody says that Character lives at its Location."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2,
+          "end_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the ended Home is the one that began latest",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below.",
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 7,
+          "end_date": 9
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "two running Homes the dates settle, the later written last",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two running Homes the dates settle, the later written first",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two running Homes that began at 0 and before it",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": -4
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 0
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two running Homes, one with no start_date",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5.",
+        "A Character whose home the world does not say is at home nowhere."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "two running Homes, neither with a start_date",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Where none of them has a `start_date`: the one Location they all name, or, where they name more than one, not said.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5.",
+        "A Character whose home the world does not say is at home nowhere."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "two running Homes that share the latest start_date",
+      "from": [
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5.",
+        "A Character whose home the world does not say is at home nowhere."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "two running Homes at one Location, one with no start_date",
+      "from": [
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "A `Home` whose `actor` names somebody says that Character lives at its Location."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two running Homes at one Location that share the start_date",
+      "from": [
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "A `Home` whose `actor` names somebody says that Character lives at its Location."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three running Homes: two share a start_date, and a later one settles it",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "location",
+          "id": "barn",
+          "name": "The Barn"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 3
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "barn"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "barn"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "barn",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three running Homes: two the dates would settle, and one with no start_date",
+      "from": [
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5.",
+        "A Character whose home the world does not say is at home nowhere."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "location",
+          "id": "barn",
+          "name": "The Barn"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "barn"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "barn",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "three running Homes: the latest start_date twice at one Location",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Home with no start_date that is over leaves the dated one alone",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below.",
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "end_date": 8
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three running Homes: one Location dated latest and undated too, another dated earlier",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 3
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "three running Homes: one Location dated early and undated too, another dated latest",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5.",
+        "A Character whose home the world does not say is at home nowhere."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "three running Homes: one Location at the earliest and the latest start_date, another between",
+      "from": [
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 5
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 7
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "every Home ended, and a location",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below.",
+        "A Character with no `Home` that counts has no home said, whatever their `location` holds: `location` is where they are now."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "location": "barn"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "location",
+          "id": "barn",
+          "name": "The Barn"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 1,
+          "end_date": 4
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 4,
+          "end_date": 8
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "barn",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a Home that starts after now, and the one still running",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 14
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 11
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a Home that starts on now",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 10
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3,
+          "end_date": 10
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 10
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "character": "bo",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada",
+            "bo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Home, a Holding and a Staff that end on now",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3,
+          "end_date": 10
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3,
+          "end_date": 10
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3,
+          "end_date": 10
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "end_date": 10
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a Home that starts and ends on now",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 10,
+          "end_date": 10
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "ties that start after now, and ones that end after it",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below.",
+        "An Institution may have several: every one that counts.",
+        "For a Location a reader gives each as a set of pairs, who and the tie's word: the same holder under two words is two pairs."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "institution",
+          "id": "watch",
+          "name": "The Watch"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3,
+          "end_date": 11
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "watch"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "start_date": 11
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "end_date": 11
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Staff",
+          "actor": "cy",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 11
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "end_date": 11
+        },
+        {
+          "type": "relation",
+          "id": "r6",
+          "name": "Tie r6",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 11
+        }
+      ],
+      "want": [
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "character": "cy",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": [
+            "mill"
+          ]
+        },
+        {
+          "institution": "watch",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ]
+          ],
+          "staff": [
+            [
+              "bo",
+              null
+            ]
+          ],
+          "at_home": [
+            "guild"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a time_current of 0 is no now: a Home that starts after 0, one that ends on it, one that began before it",
+      "from": [
+        "A 0 in either, the standard's default, says nothing, as does a key left out, `null` or no whole number; where neither says one, the world does not say when it is.",
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": 0
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 4
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "start_date": -4,
+          "end_date": 0
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "cy",
+          "locations": [
+            "mill"
+          ],
+          "start_date": -4
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "character": "cy",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada",
+            "cy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "no time_current: every start_date has begun, and the latest is the home",
+      "from": [
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "A Character has one home at a time.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {},
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 5000
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "ferry"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "no time_current: every end_date has ended, however late",
+      "from": [
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "Only ties that count are read below."
+      ],
+      "world": {},
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3,
+          "end_date": 5000
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 3,
+          "end_date": 5
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 5
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Holding",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "end_date": 5000
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": "ferry"
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "bo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a time_current that is null",
+      "from": [
+        "A 0 in either, the standard's default, says nothing, as does a key left out, `null` or no whole number; where neither says one, the world does not say when it is.",
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": null
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 12
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "end_date": 12
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a time_current that is no whole number",
+      "from": [
+        "A world's now is its `time_current` when that is a whole number other than 0, else its `time_range_current`, the name the platform's API serves it under, when that is one.",
+        "A 0 in either, the standard's default, says nothing, as does a key left out, `null` or no whole number; where neither says one, the world does not say when it is.",
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": 10.5
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 12
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "end_date": 12
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Home with an actor and an Institution",
+      "from": [
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "When `actor` names somebody, the tie's `institutions` say nothing on this page.",
+        "A `Home` whose `actor` names somebody says that Character lives at its Location."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Holding and a Staff with an actor and an Institution",
+      "from": [
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "When `actor` names somebody, the tie's `institutions` say nothing on this page.",
+        "A `Holding` says its first side owns or holds the Location; a `Staff` says its first side runs it or works there."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Tenant",
+          "actor": "ada",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "subtype": "Jailer",
+          "actor": "bo",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "ada",
+              "Tenant"
+            ]
+          ],
+          "staff": [
+            [
+              "bo",
+              "Jailer"
+            ]
+          ],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "an Institution with two homes that count, and one that is over",
+      "from": [
+        "A `Home` whose `actor` names nobody says each Institution it names is based at its Location.",
+        "An Institution may have several: every one that counts.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "hall",
+          "name": "The Guildhall"
+        },
+        {
+          "type": "location",
+          "id": "barn",
+          "name": "The Barn"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "hall"
+          ],
+          "start_date": 2
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "barn"
+          ],
+          "start_date": 1,
+          "end_date": 4
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": [
+            "hall",
+            "mill"
+          ]
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "guild"
+          ]
+        },
+        {
+          "location": "hall",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "guild"
+          ]
+        },
+        {
+          "location": "barn",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "two Institutions in one tie",
+      "from": [
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "A `Home` whose `actor` names nobody says each Institution it names is based at its Location.",
+        "A `Holding` says its first side owns or holds the Location; a `Staff` says its first side runs it or works there.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "institution",
+          "id": "watch",
+          "name": "The Watch"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "institutions": [
+            "guild",
+            "watch"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "guild",
+            "watch"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "institutions": [
+            "watch",
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": [
+            "mill"
+          ]
+        },
+        {
+          "institution": "watch",
+          "homes": [
+            "mill"
+          ]
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ],
+            [
+              "watch",
+              "Owner"
+            ]
+          ],
+          "staff": [
+            [
+              "guild",
+              null
+            ],
+            [
+              "watch",
+              null
+            ]
+          ],
+          "at_home": [
+            "guild",
+            "watch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two Locations in one tie, and an older Home that names one",
+      "from": [
+        "The other side is the Location: `locations` names exactly one.",
+        "A tie that names no Location, or more than one, or nobody on the first side, says nothing."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "location",
+          "id": "barn",
+          "name": "The Barn"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry",
+            "barn"
+          ],
+          "start_date": 6
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Holding",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill",
+            "barn"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill",
+            "barn"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "barn",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "no Location named, and an older Home that names one",
+      "from": [
+        "A tie that names no Location, or more than one, or nobody on the first side, says nothing.",
+        "An `actor`, or an entry of `institutions` or `locations`, that is no string, or the empty string, names nobody; a key left out names nobody.",
+        "A list that is no list names nobody."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [],
+          "start_date": 8
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": 8
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            ""
+          ],
+          "start_date": 8
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            7,
+            null
+          ],
+          "start_date": 8
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nobody on the first side",
+      "from": [
+        "A tie that names no Location, or more than one, or nobody on the first side, says nothing.",
+        "An `actor`, or an entry of `institutions` or `locations`, that is no string, or the empty string, names nobody; a key left out names nobody."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "institutions": [],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Holding",
+          "subtype": "Tenant",
+          "actor": null,
+          "institutions": [],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "the word in another case, and with spaces round it",
+      "from": [
+        "A tie is a Relation whose `supertype` is one of three words: `Home`, `Holding`, `Staff`.",
+        "The word is read trimmed and folded like the room profile's pairs, the whole word: `Homes`, `Household` and `Staffing` are not this page's."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": " HOME ",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "\tholding",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "STAFF\n",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": "mill"
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              null
+            ]
+          ],
+          "staff": [
+            [
+              "ada",
+              null
+            ]
+          ],
+          "at_home": [
+            "ada",
+            "bo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the word as the room page folds and trims it",
+      "from": [
+        "The word is read trimmed and folded like the room profile's pairs, the whole word: `Homes`, `Household` and `Staffing` are not this page's."
+      ],
+      "beyond": [
+        "What trimmed and folded take off and match is the room page\u2019s: the White_Space code points alone go, so U+3000 does and U+FEFF does not; simple case folding alone, so the long s is an s and the ligature U+FB06 is not st."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "\u017ftaff",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "\u3000Staff\u3000",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "\ufb06aff",
+          "actor": "cy",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "\ufeffStaff",
+          "actor": "di",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "character": "cy",
+          "home": null
+        },
+        {
+          "character": "di",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [
+            [
+              "ada",
+              null
+            ],
+            [
+              "bo",
+              null
+            ]
+          ],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "near words are not the page's",
+      "from": [
+        "A tie is a Relation whose `supertype` is one of three words: `Home`, `Holding`, `Staff`.",
+        "The word is read trimmed and folded like the room profile's pairs, the whole word: `Homes`, `Household` and `Staffing` are not this page's."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Homes",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Household",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staffing",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Ho me",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "House",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r6",
+          "name": "Tie r6",
+          "supertype": "Holdings",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r7",
+          "name": "Tie r7",
+          "supertype": "",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r8",
+          "name": "Tie r8",
+          "supertype": null,
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r9",
+          "name": "Tie r9",
+          "supertype": 7,
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r10",
+          "name": "Tie r10",
+          "supertype": [
+            "Home"
+          ],
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r11",
+          "name": "Tie r11",
+          "subtype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r12",
+          "name": "Tie r12",
+          "supertype": "Kinship",
+          "subtype": "Staff",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "the word on an element that is no Relation",
+      "from": [
+        "A tie is a Relation whose `supertype` is one of three words: `Home`, `Holding`, `Staff`."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill",
+          "supertype": "Home"
+        },
+        {
+          "type": "construct",
+          "id": "k1",
+          "name": "A plan",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "event",
+          "id": "e1",
+          "name": "A sale",
+          "supertype": "Holding",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a subtype on a Home says nothing",
+      "from": [
+        "a `Home` has no `subtype`, and one written there says nothing.",
+        "A `Home` whose `actor` names somebody says that Character lives at its Location."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "subtype": "Summer",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "subtype": "Seat",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "institution": "guild",
+          "homes": [
+            "mill"
+          ]
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada",
+            "guild"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a subtype with spaces round it, left out, empty, and no string",
+      "from": [
+        "A `Holding` or a `Staff` carries the tie's own word in `subtype` (Owner, Tenant; Caretaker, Jailer), which a reader gives back trimmed as the room profile trims and otherwise as written, or as nothing when it is left out, no string, or empty once trimmed",
+        "For a Location a reader gives each as a set of pairs, who and the tie's word: the same holder under two words is two pairs."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "character",
+          "id": "ed",
+          "name": "Ed"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Staff",
+          "subtype": "  Night Watch ",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "subtype": "",
+          "actor": "cy",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Staff",
+          "subtype": 7,
+          "actor": "di",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "Staff",
+          "subtype": [
+            "Cook"
+          ],
+          "actor": "ed",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "character": "cy",
+          "home": null
+        },
+        {
+          "character": "di",
+          "home": null
+        },
+        {
+          "character": "ed",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [
+            [
+              "ada",
+              "Night Watch"
+            ],
+            [
+              "bo",
+              null
+            ],
+            [
+              "cy",
+              null
+            ],
+            [
+              "di",
+              null
+            ],
+            [
+              "ed",
+              null
+            ]
+          ],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a subtype of spaces alone",
+      "from": [
+        "A `Holding` or a `Staff` carries the tie's own word in `subtype` (Owner, Tenant; Caretaker, Jailer), which a reader gives back trimmed as the room profile trims and otherwise as written, or as nothing when it is left out, no string, or empty once trimmed"
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Staff",
+          "subtype": "   ",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [
+            [
+              "ada",
+              null
+            ]
+          ],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a subtype after a byte order mark",
+      "from": [
+        "A `Holding` or a `Staff` carries the tie's own word in `subtype` (Owner, Tenant; Caretaker, Jailer), which a reader gives back trimmed as the room profile trims and otherwise as written, or as nothing when it is left out, no string, or empty once trimmed"
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Staff",
+          "subtype": "\ufeffCook ",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [
+            [
+              "ada",
+              "\ufeffCook"
+            ]
+          ],
+          "at_home": []
+        }
+      ],
+      "beyond": [
+        "What trimmed takes off is the room page\u2019s: the White_Space code points alone, so U+FEFF stays."
+      ]
+    },
+    {
+      "name": "the same holder under two words",
+      "from": [
+        "For a Location a reader gives each as a set of pairs, who and the tie's word: the same holder under two words is two pairs."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "subtype": "Tenant",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ],
+            [
+              "guild",
+              "Tenant"
+            ]
+          ],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "the same holder under a word, the word in another case, and no word",
+      "from": [
+        "A `Holding` or a `Staff` carries the tie's own word in `subtype` (Owner, Tenant; Caretaker, Jailer), which a reader gives back trimmed as the room profile trims and otherwise as written, or as nothing when it is left out, no string, or empty once trimmed",
+        "For a Location a reader gives each as a set of pairs, who and the tie's word: the same holder under two words is two pairs."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "subtype": "owner",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Holding",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ],
+            [
+              "guild",
+              "owner"
+            ],
+            [
+              "guild",
+              null
+            ]
+          ],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "the same tie written twice",
+      "from": [
+        "the same tie written in two Relations is there once.",
+        "A `Holding` or a `Staff` carries the tie's own word in `subtype` (Owner, Tenant; Caretaker, Jailer), which a reader gives back trimmed as the room profile trims and otherwise as written, or as nothing when it is left out, no string, or empty once trimmed"
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "start_date": 1
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "subtype": " Owner",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "start_date": 4
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Staff",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r6",
+          "name": "Tie r6",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": [
+            "mill"
+          ]
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ]
+          ],
+          "staff": [
+            [
+              "ada",
+              null
+            ]
+          ],
+          "at_home": [
+            "guild"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an id twice in a list",
+      "from": [
+        "An id twice in one list is there once.",
+        "The other side is the Location: `locations` names exactly one."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill",
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "institutions": [
+            "guild",
+            "guild"
+          ],
+          "locations": [
+            "mill",
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              null
+            ]
+          ],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entries that name nobody beside one that names somebody",
+      "from": [
+        "An `actor`, or an entry of `institutions` or `locations`, that is no string, or the empty string, names nobody; a key left out names nobody.",
+        "The other side is the Location: `locations` names exactly one."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "",
+            7,
+            "mill",
+            null
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "institutions": [
+            null,
+            "",
+            "guild",
+            7
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              null
+            ]
+          ],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a list that is no list",
+      "from": [
+        "A list that is no list names nobody.",
+        "A tie that names no Location, or more than one, or nobody on the first side, says nothing."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": "mill"
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "locations": [
+            "mill"
+          ],
+          "institutions": "guild"
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "actor": "ada",
+          "locations": {
+            "id": "mill"
+          }
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "an actor that names nobody, on a Holding and a Staff with an Institution",
+      "from": [
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "An `actor`, or an entry of `institutions` or `locations`, that is no string, or the empty string, names nobody; a key left out names nobody.",
+        "A `Holding` says its first side owns or holds the Location; a `Staff` says its first side runs it or works there."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "institution",
+          "id": "watch",
+          "name": "The Watch"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "actor": "",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "actor": 7,
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "actor": [
+            "ada"
+          ],
+          "institutions": [
+            "watch"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "institution": "watch",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ]
+          ],
+          "staff": [
+            [
+              "guild",
+              null
+            ],
+            [
+              "watch",
+              null
+            ]
+          ],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "an actor that names nobody, on a Home with an Institution",
+      "from": [
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "An `actor`, or an entry of `institutions` or `locations`, that is no string, or the empty string, names nobody; a key left out names nobody.",
+        "A `Home` whose `actor` names nobody says each Institution it names is based at its Location.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "institution",
+          "id": "watch",
+          "name": "The Watch"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": 7,
+          "institutions": [
+            "watch"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": [
+            "mill"
+          ]
+        },
+        {
+          "institution": "watch",
+          "homes": [
+            "mill"
+          ]
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "guild",
+            "watch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an actor of spaces alone, and an Institution",
+      "from": [
+        "An `actor`, or an entry of `institutions` or `locations`, that is no string, or the empty string, names nobody; a key left out names nobody.",
+        "An id is never trimmed.",
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "A field is read by its position, and whoever it names is given by id as written: a reader looks nothing up, and answers the same whether or not it holds that element."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "actor": " ",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              " ",
+              null
+            ]
+          ],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "an actor that is the id of an Institution",
+      "from": [
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "When `actor` names somebody, the tie's `institutions` say nothing on this page.",
+        "A field is read by its position, and whoever it names is given by id as written: a reader looks nothing up, and answers the same whether or not it holds that element."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "institution",
+          "id": "watch",
+          "name": "The Watch"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "actor": "guild",
+          "institutions": [
+            "watch"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "institution": "watch",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild",
+              "Owner"
+            ]
+          ],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a start_date that is no whole number is none",
+      "from": [
+        "A whole number is a number with no fraction, however it is written (12 and 12.0 are one); a date that is no whole number is no date.",
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5.",
+        "A Character whose home the world does not say is at home nowhere."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": "6"
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": -3
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 6.5
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": -3
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "Home",
+          "actor": "cy",
+          "locations": [
+            "mill"
+          ],
+          "start_date": true
+        },
+        {
+          "type": "relation",
+          "id": "r6",
+          "name": "Tie r6",
+          "supertype": "Home",
+          "actor": "cy",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": -3
+        },
+        {
+          "type": "relation",
+          "id": "r7",
+          "name": "Tie r7",
+          "supertype": "Home",
+          "actor": "di",
+          "locations": [
+            "mill"
+          ],
+          "start_date": null
+        },
+        {
+          "type": "relation",
+          "id": "r8",
+          "name": "Tie r8",
+          "supertype": "Home",
+          "actor": "di",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": -3
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "character": "cy",
+          "home": null
+        },
+        {
+          "character": "di",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "dates that are no whole number, alone, neither hold a tie back nor end it",
+      "from": [
+        "A whole number is a number with no fraction, however it is written (12 and 12.0 are one); a date that is no whole number is no date.",
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": "20",
+          "end_date": "5"
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 20.5,
+          "end_date": 5.5
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "cy",
+          "locations": [
+            "mill"
+          ],
+          "start_date": false,
+          "end_date": true
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Home",
+          "actor": "di",
+          "locations": [
+            "mill"
+          ],
+          "start_date": null,
+          "end_date": null
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": "mill"
+        },
+        {
+          "character": "cy",
+          "home": "mill"
+        },
+        {
+          "character": "di",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dates written 12.0 and 8.0",
+      "from": [
+        "A whole number is a number with no fraction, however it is written (12 and 12.0 are one); a date that is no whole number is no date.",
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 12.0
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2,
+          "end_date": 8.0
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a holder, a hand, a dweller and a Location the reader does not hold",
+      "from": [
+        "A field is read by its position, and whoever it names is given by id as written: a reader looks nothing up, and answers the same whether or not it holds that element."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "institutions": [
+            "far-guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "actor": "far-bo",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "far-cy",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Home",
+          "institutions": [
+            "far-guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "far-inn"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "far-inn"
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "far-guild",
+              "Owner"
+            ]
+          ],
+          "staff": [
+            [
+              "far-bo",
+              null
+            ]
+          ],
+          "at_home": [
+            "far-cy",
+            "far-guild"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an Event's locations, a birthplace, an Institution's own location, and no Home",
+      "from": [
+        "Not from an Event's `locations` or their order, not from `birthplace`, not from a Family's or an Institution's own fields.",
+        "A Character with no `Home` that counts has no home said, whatever their `location` holds: `location` is where they are now."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "birthplace": "mill"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild",
+          "location": "mill"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "event",
+          "id": "e1",
+          "name": "The move",
+          "characters": [
+            "ada"
+          ],
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill",
+            "ferry"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "who holds a Location or works there does not live there",
+      "from": [
+        "A `Holding` says its first side owns or holds the Location; a `Staff` says its first side runs it or works there.",
+        "A Character with no `Home` that counts has no home said, whatever their `location` holds: `location` is where they are now."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "subtype": "Owner",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "subtype": "Caretaker",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Holding",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "ada",
+              "Owner"
+            ],
+            [
+              "guild",
+              null
+            ]
+          ],
+          "staff": [
+            [
+              "bo",
+              "Caretaker"
+            ]
+          ],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "witness: a hidden Relation, and one that is still a proposal, are left out",
+      "from": [
+        "are no tie here unless the reader was asked for them: each by its own page's rule, which this page does not rule again."
+      ],
+      "beyond": [
+        "The hidden mark is the folder format\u2019s rule and `x_review_proposed` the review profile\u2019s: they say what a reader leaves out unless it is asked for them."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ],
+          "start_date": 2
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "ferry"
+          ],
+          "start_date": 6,
+          "hidden": true
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Staff",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ],
+          "x_review_proposed": {
+            "by": "someone"
+          }
+        },
+        {
+          "type": "relation",
+          "id": "r4",
+          "name": "Tie r4",
+          "supertype": "Staff",
+          "actor": "cy",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r5",
+          "name": "Tie r5",
+          "supertype": "Holding",
+          "institutions": [
+            "guild"
+          ],
+          "locations": [
+            "mill"
+          ],
+          "hidden": true
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "character": "cy",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [
+            [
+              "cy",
+              null
+            ]
+          ],
+          "at_home": [
+            "ada"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a time_current below 0: a Home that runs across it, one that starts after it, one that ended before it",
+      "from": [
+        "A world's now is its `time_current` when that is a whole number other than 0, else its `time_range_current`, the name the platform's API serves it under, when that is one.",
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": -5
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": -8,
+          "end_date": -2,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "start_date": -2,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "cy",
+          "end_date": -8,
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "character": "cy",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a time_current of 0.0 is 0, and no now",
+      "from": [
+        "A whole number is a number with no fraction, however it is written (12 and 12.0 are one); a date that is no whole number is no date.",
+        "A 0 in either, the standard's default, says nothing, as does a key left out, `null` or no whole number; where neither says one, the world does not say when it is.",
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": 0.0
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": 12,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "end_date": 12,
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a time_current that is the string \"10\"",
+      "from": [
+        "A world's now is its `time_current` when that is a whole number other than 0, else its `time_range_current`, the name the platform's API serves it under, when that is one.",
+        "A 0 in either, the standard's default, says nothing, as does a key left out, `null` or no whole number; where neither says one, the world does not say when it is.",
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": "10"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": 12,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "end_date": 12,
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a time_current that is true",
+      "from": [
+        "A world's now is its `time_current` when that is a whole number other than 0, else its `time_range_current`, the name the platform's API serves it under, when that is one.",
+        "A 0 in either, the standard's default, says nothing, as does a key left out, `null` or no whole number; where neither says one, the world does not say when it is.",
+        "In a world that says none, every `start_date` has begun and every `end_date` has ended.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": true
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": 12,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "end_date": 12,
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a time_current of 10.0 is 10",
+      "from": [
+        "A whole number is a number with no fraction, however it is written (12 and 12.0 are one); a date that is no whole number is no date.",
+        "A world's now is its `time_current` when that is a whole number other than 0, else its `time_range_current`, the name the platform's API serves it under, when that is one.",
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below."
+      ],
+      "world": {
+        "time_current": 10.0
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": 12,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "bo",
+          "end_date": 12,
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "bo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an Institution whose only Home is not begun yet",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Only ties that count are read below.",
+        "A `Home` whose `actor` names nobody says each Institution it names is based at its Location.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "hall",
+          "name": "The Guildhall"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "institutions": [
+            "guild"
+          ],
+          "start_date": 11,
+          "locations": [
+            "hall"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "hall",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "who is at home where one Character has two homes that tie and another has one",
+      "from": [
+        "Of their `Home`s that count, the one with the latest `start_date` gives it: its Location is their home, unless another that counts, at a different Location, has the same `start_date` or has no `start_date`; then the world does not say where they live.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5.",
+        "A Character whose home the world does not say is at home nowhere."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": 6,
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "start_date": 6,
+          "locations": [
+            "ferry"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Tie r3",
+          "supertype": "Home",
+          "actor": "bo",
+          "start_date": 6,
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "bo"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "two running Homes at one Location, neither with a start_date",
+      "from": [
+        "In a world that says its now, a tie counts from its `start_date` on and is over from its `end_date` on, the day itself included; a tie with no `start_date` has begun, and one with no `end_date` is not over.",
+        "Where none of them has a `start_date`: the one Location they all name, or, where they name more than one, not said.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an id with a space after it, in a list",
+      "from": [
+        "An id is never trimmed.",
+        "A field is read by its position, and whoever it names is given by id as written: a reader looks nothing up, and answers the same whether or not it holds that element."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "locations": [
+            "mill "
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Holding",
+          "institutions": [
+            "guild "
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill "
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "guild ",
+              null
+            ]
+          ],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "an id of another type, in institutions and in locations",
+      "from": [
+        "A field is read by its position, and whoever it names is given by id as written: a reader looks nothing up, and answers the same whether or not it holds that element.",
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "The other side is the Location: `locations` names exactly one.",
+        "A tie that names no Location, or more than one, or nobody on the first side, says nothing."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Holding",
+          "institutions": [
+            "ada"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "actor": "bo",
+          "locations": [
+            "mill",
+            "guild"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [
+            [
+              "ada",
+              null
+            ]
+          ],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a Home with an Institution's id in actor, and one with a Character's id in institutions",
+      "from": [
+        "A field is read by its position, and whoever it names is given by id as written: a reader looks nothing up, and answers the same whether or not it holds that element.",
+        "A `Home` whose `actor` names somebody says that Character lives at its Location.",
+        "A `Home` whose `actor` names nobody says each Institution it names is based at its Location.",
+        "A Character with no `Home` that counts has no home said, whatever their `location` holds: `location` is where they are now.",
+        "The Characters whose home it is by rule 3, and the Institutions based there by rule 5."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "location",
+          "id": "ferry",
+          "name": "Low Ferry"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "guild",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Home",
+          "institutions": [
+            "ada"
+          ],
+          "locations": [
+            "ferry"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "guild"
+          ]
+        },
+        {
+          "location": "ferry",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Relation's characters are on neither side",
+      "from": [
+        "One side is whoever has the tie: the one `actor` names; or, when `actor` names nobody, each one `institutions` names.",
+        "A tie that names no Location, or more than one, or nobody on the first side, says nothing."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Home",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ],
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "characters": [
+            "bo"
+          ],
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": "mill"
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": [
+            "ada"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Family's estates, a Character's institutions, a Location's primary_power, and no tie",
+      "from": [
+        "A reader takes ties only from the Relations of the three words",
+        "Not from an Event's `locations` or their order, not from `birthplace`, not from a Family's or an Institution's own fields."
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada",
+          "family": [
+            "fam"
+          ],
+          "institutions": [
+            "guild"
+          ]
+        },
+        {
+          "type": "family",
+          "id": "fam",
+          "name": "The Millers",
+          "estates": [
+            "mill"
+          ]
+        },
+        {
+          "type": "institution",
+          "id": "guild",
+          "name": "The Guild"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill",
+          "primary_power": "guild"
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "institution": "guild",
+          "homes": []
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [],
+          "at_home": []
+        }
+      ]
+    },
+    {
+      "name": "a subtype with a tab and an ideographic space round it",
+      "from": [
+        "A `Holding` or a `Staff` carries the tie's own word in `subtype` (Owner, Tenant; Caretaker, Jailer), which a reader gives back trimmed as the room profile trims and otherwise as written, or as nothing when it is left out, no string, or empty once trimmed"
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "Staff",
+          "subtype": "\u3000Cook\t",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [
+            [
+              "ada",
+              "Cook"
+            ]
+          ],
+          "at_home": []
+        }
+      ],
+      "beyond": [
+        "What trimmed takes off is the room page\u2019s: every White_Space code point."
+      ]
+    },
+    {
+      "name": "U+001F before the word, and before a subtype, is not trimmed",
+      "from": [
+        "The word is read trimmed and folded like the room profile's pairs, the whole word",
+        "A `Holding` or a `Staff` carries the tie's own word in `subtype` (Owner, Tenant; Caretaker, Jailer), which a reader gives back trimmed as the room profile trims and otherwise as written, or as nothing when it is left out, no string, or empty once trimmed"
+      ],
+      "world": {
+        "time_current": 10
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "location",
+          "id": "mill",
+          "name": "The Mill"
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Tie r1",
+          "supertype": "\u001fStaff",
+          "actor": "ada",
+          "locations": [
+            "mill"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Tie r2",
+          "supertype": "Staff",
+          "subtype": "\u001fCook",
+          "actor": "bo",
+          "locations": [
+            "mill"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "character": "ada",
+          "home": null
+        },
+        {
+          "character": "bo",
+          "home": null
+        },
+        {
+          "location": "mill",
+          "held_by": [],
+          "staff": [
+            [
+              "bo",
+              "\u001fCook"
+            ]
+          ],
+          "at_home": []
+        }
+      ],
+      "beyond": [
+        "What trimmed takes off is the room page\u2019s: the White_Space code points alone, and U+001F is not one, though some languages\u2019 own trim takes it off."
+      ]
+    }
+  ]
+}
