@@ -19,7 +19,7 @@
 
 **What another page leaves out.** A Relation the reader may not see (the folder format's hidden mark, the key `hidden`) and one that is still a proposal (the review profile's `x_review_proposed`) are no tie here unless the reader was asked for them: each by its own page's rule, which this page does not rule again. One case stands as the witness.
 
-**What a writer must do.** Give the Relation a name that says the tie whole ("The guild owns the Mill"): a reader that lists a Relation shows its name and nothing else. Write `start_date` and `end_date` when known; an ending sets the `end_date` and removes nothing. A move home in a world that writes dates: the old `Home` gets its `end_date` and a new one starts, which may name the move's Event in `events`. In a world that writes no dates at all nothing can be ended, so the move changes the one `Home`'s Location, and the move's Event, named in that `Home`'s `events`, keeps where they lived before. A `Home` is written when someone has said the Character lives there, whether they were seen to arrive or it was only told. A world that writes a tie to start or end in its future sets its `time_current`, to any number but 0: in a world that says no now every start reads as begun and every end as ended.
+**What a writer must do.** Give the Relation a name that says the tie whole ("The guild owns the Mill"): a reader that lists a Relation shows its name and nothing else. Write `start_date` and `end_date` when known; an ending sets the `end_date` and removes nothing. A move home in a world that writes dates: the old `Home` gets its `end_date` and a new one starts, which may name the move's Event in `events`. A house a Character owns or holds beside their home, a summer house say, is a `Holding` and not a second `Home`: of two `Home`s that count, at different Locations, rule 3 takes the later as the home, or says none where their dates do not settle it. In a world that writes no dates at all nothing can be ended, so the move changes the one `Home`'s Location, and the move's Event, named in that `Home`'s `events`, keeps where they lived before. A `Home` is written when someone has said the Character lives there, whether they were seen to arrive or it was only told. A world that writes a tie to start or end in its future sets its `time_current`, to any number but 0: in a world that says no now every start reads as begun and every end as ended.
 
 **What it is not.** A Character's `location`, which is where they are now. An Object made to sit in an owner's `objects`: that says only "owns", through a field for what somebody has. A Title: a post the world keeps as a thing of its own, with its authority and its issuer, is a Title and its holder's span a tenure; a tie is not a post. Somewhere a person sleeps on some nights is a habit and stays in text.
 
@@ -33,8 +33,8 @@
 { "type": "relation", "name": "The guild is based at the Guildhall", "supertype": "Home", "institutions": ["<the guild's id>"], "locations": ["<the Guildhall's id>"] }
 ```
 
-Readers today: none yet.
+Readers today: Atlas.
 
 **Conformance.** `location-ties.fixture.json`, beside this page: small worlds, each with its `time_current` or none, and for each the home of every Character (a Location, or not said), the homes of every Institution, and for every Location who holds it, who works there and who is at home there, each compared as a set. A reader conforms when it gives the same; the shape it gives them in, and what it says beside them, is its own.
 
-**Ruled**: 2026-12-25, serial 174, from the questions of a tool that exports towns and of a game that asks who is at home.
+**Ruled**: 2026-12-25, serial 174, from the questions of a tool that exports towns and of a game that asks who is at home. 2026-12-26, serial 176: a house owned or held beside the home is a `Holding`, said to a writer; the rules and their cases stand as they were.

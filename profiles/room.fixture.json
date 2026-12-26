@@ -2151,6 +2151,193 @@
           "sitting": "019a8b00-0000-7000-8000-000001731e08"
         }
       ]
+    },
+    {
+      "name": "a-line-whose-mark-is-no-string-is-in-the-talk-and-in-no-sitting",
+      "note": "A number, false, and a list or an object with something in it each count as present, and none is the word letter, a list that holds the word among them: each is a line, in the talk on the Object it names, and names no sitting, not even one whose id it holds inside.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f01",
+          "type": "object"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f02",
+          "type": "event",
+          "supertype": "Sitting",
+          "created_at": "2026-10-28T10:00:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f03",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": 7,
+          "objects": [
+            "019a8b00-0000-7000-8000-000001751f01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f04",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": false,
+          "objects": [
+            "019a8b00-0000-7000-8000-000001751f01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f05",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": [
+            "letter"
+          ],
+          "objects": [
+            "019a8b00-0000-7000-8000-000001751f01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f06",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": [
+            "019a8b00-0000-7000-8000-000001751f02"
+          ],
+          "objects": [
+            "019a8b00-0000-7000-8000-000001751f01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f07",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": [
+            "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f",
+            "019a8b00-0000-7000-8000-000001751f02"
+          ],
+          "objects": [
+            "019a8b00-0000-7000-8000-000001751f01"
+          ]
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001751f08",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": {
+            "id": "019a8b00-0000-7000-8000-000001751f02"
+          },
+          "objects": [
+            "019a8b00-0000-7000-8000-000001751f01"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001751f03",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001751f01"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001751f04",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001751f01"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001751f05",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001751f01"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001751f06",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001751f01"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001751f07",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001751f01"
+            }
+          ],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001751f08",
+          "talks": [
+            {
+              "type": "object",
+              "id": "019a8b00-0000-7000-8000-000001751f01"
+            }
+          ],
+          "sitting": null
+        }
+      ]
+    },
+    {
+      "name": "a-line-whose-mark-is-a-sittings-id-in-capitals-or-with-a-space-is-in-no-sitting",
+      "note": "The mark is read as written: the sitting's id in capitals, or with a space after it, is another value, and no sitting the reader holds.",
+      "elements": [
+        {
+          "id": "019a8b00-0000-7000-8000-000001752f02",
+          "type": "event",
+          "supertype": "Sitting",
+          "created_at": "2026-10-28T10:00:00Z",
+          "x_room_of": "0199c3a1-7b2e-7c3d-8e4f-5a6b7c8d9e0f"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001752f03",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": "019A8B00-0000-7000-8000-000001752F02"
+        },
+        {
+          "id": "019a8b00-0000-7000-8000-000001752f04",
+          "type": "narrative",
+          "supertype": "Message",
+          "created_at": "2026-10-28T11:00:00Z",
+          "x_room_of": "019a8b00-0000-7000-8000-000001752f02 "
+        }
+      ],
+      "want": [
+        {
+          "line": "019a8b00-0000-7000-8000-000001752f03",
+          "talks": [],
+          "sitting": null
+        },
+        {
+          "line": "019a8b00-0000-7000-8000-000001752f04",
+          "talks": [],
+          "sitting": null
+        }
+      ]
     }
   ]
 }
