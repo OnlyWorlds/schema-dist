@@ -5,6 +5,7 @@
     "cases: elements is all a reader holds, as bodies carry them, in a sequence that means nothing; want has one row for every Narrative in it, read standing there, and in two cases rows for ids that are no Narrative held. Every list is compared as a set.",
     "at: the id the reader is asked to stand at. met: the ids of everything the reader standing there has met, the Narratives among them, and ids no element here has. taken_back: every id that the `events` and `relations` of a `Taken back` name, when that Narrative is the one stood at or is before it: whatever it is the id of, held here or not. no_reading: true, alone on its row, where there is no reading.",
     "left_out: the links from something met to something that is not, each {from, field, to}; a row without the key has none. A link by parent_narrative is never among them. A reader that keeps no such list is checked by the elements it shows: they hold no link listed there.",
+    "one: the groups of two or more ids that are one person to the reader standing there, each a list; a row without the key has none. Compared as a set of sets.",
     "from: the sentences of the page that yield the answers, word for word. beyond, on the cases that have it: whose rule the answer rests on when it is another page's. Both are prose for the reader of the fixture, never an input.",
     "What a reader says beside the sets (how many links it left out, why there is no reading) is its own, and no case asks for it."
   ],
@@ -7801,6 +7802,2059 @@
               "field": "characters",
               "to": "cy"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two people are one from the chapter that tells it",
+      "from": [
+        "Whom a book shows or speaks of before it says who they are, or keeps apart until it joins them, is a Character of their own.",
+        "The chapter that tells it links a Relation with supertype `Same person` (trimmed and folded like the room profile's pairs).",
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "priest"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "characters": [
+            "count"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c4",
+          "name": "Narrative c4",
+          "parent_narrative": "book",
+          "order": 4
+        },
+        {
+          "type": "character",
+          "id": "priest",
+          "name": "The priest at the inn"
+        },
+        {
+          "type": "character",
+          "id": "count",
+          "name": "The count"
+        },
+        {
+          "type": "relation",
+          "id": "tells",
+          "name": "The priest was the count",
+          "supertype": "Same person",
+          "actor": "count",
+          "characters": [
+            "priest"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "priest"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "priest",
+            "count"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "priest",
+            "count",
+            "tells"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "count",
+              "priest"
+            ]
+          ]
+        },
+        {
+          "at": "c4",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "priest",
+            "count",
+            "tells"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "count",
+              "priest"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "book",
+            "priest",
+            "count",
+            "tells"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "count",
+              "priest"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three names told in two chapters: two are one, then all three",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "and so are all whom several such Relations join, one with the other."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "priest",
+            "count"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "first"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "relations": [
+            "second"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "priest",
+          "name": "The priest at the inn"
+        },
+        {
+          "type": "character",
+          "id": "busoni",
+          "name": "Busoni"
+        },
+        {
+          "type": "character",
+          "id": "count",
+          "name": "The count"
+        },
+        {
+          "type": "relation",
+          "id": "first",
+          "name": "The priest was Busoni",
+          "supertype": "Same person",
+          "actor": "busoni",
+          "characters": [
+            "priest"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "second",
+          "name": "Busoni was the count",
+          "supertype": "Same person",
+          "actor": "count",
+          "characters": [
+            "busoni"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "priest",
+            "count"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "priest",
+            "count",
+            "first",
+            "busoni"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "busoni",
+              "priest"
+            ]
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "priest",
+            "count",
+            "first",
+            "busoni",
+            "second"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "busoni",
+              "count",
+              "priest"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "book",
+            "priest",
+            "count",
+            "first",
+            "busoni",
+            "second"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "busoni",
+              "count",
+              "priest"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a joining taken back: one person, then two again",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada",
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3
+        },
+        {
+          "type": "narrative",
+          "id": "c3x",
+          "name": "Narrative c3x",
+          "supertype": "Taken back",
+          "parent_narrative": "c3",
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c4",
+          "name": "Narrative c4",
+          "parent_narrative": "book",
+          "order": 4
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "relation",
+          "id": "tells",
+          "name": "Bo was Ada",
+          "supertype": "Same person",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo",
+            "tells"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        },
+        {
+          "at": "c3x",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "ada",
+            "bo",
+            "tells"
+          ],
+          "taken_back": [
+            "tells"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c3x",
+            "ada",
+            "bo",
+            "tells"
+          ],
+          "taken_back": [
+            "tells"
+          ]
+        },
+        {
+          "at": "c4",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c3x",
+            "c4",
+            "ada",
+            "bo",
+            "tells"
+          ],
+          "taken_back": [
+            "tells"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "c3x",
+            "c4",
+            "book",
+            "ada",
+            "bo",
+            "tells"
+          ],
+          "taken_back": [
+            "tells"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a joining taken back out of the middle of a chain: one group becomes two",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "and so are all whom several such Relations join, one with the other.",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "ab",
+            "bc",
+            "cd"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "bc"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "ab",
+          "name": "Ada was Bo",
+          "supertype": "Same person",
+          "actor": "bo",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "bc",
+          "name": "Bo was Cy",
+          "supertype": "Same person",
+          "actor": "cy",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "cd",
+          "name": "Cy was Di",
+          "supertype": "Same person",
+          "actor": "di",
+          "characters": [
+            "cy"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ab",
+            "bc",
+            "cd",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo",
+              "cy",
+              "di"
+            ]
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ab",
+            "bc",
+            "cd",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": [
+            "bc"
+          ],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ],
+            [
+              "cy",
+              "di"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ab",
+            "bc",
+            "cd",
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "taken_back": [
+            "bc"
+          ],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ],
+            [
+              "cy",
+              "di"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a joining taken back while others still join the same people",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "and so are all whom several such Relations join, one with the other.",
+        "Which are taken back is every id that Narrative's `events` and `relations` name, held or not."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "ab",
+            "bc",
+            "ac"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "supertype": "Taken back",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "ab"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "relation",
+          "id": "ab",
+          "name": "Ada was Bo",
+          "supertype": "Same person",
+          "actor": "bo",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "bc",
+          "name": "Bo was Cy",
+          "supertype": "Same person",
+          "actor": "cy",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "ac",
+          "name": "Ada was Cy",
+          "supertype": "Same person",
+          "actor": "cy",
+          "characters": [
+            "ada"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ab",
+            "bc",
+            "ac",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo",
+              "cy"
+            ]
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ab",
+            "bc",
+            "ac",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [
+            "ab"
+          ],
+          "one": [
+            [
+              "ada",
+              "bo",
+              "cy"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ab",
+            "bc",
+            "ac",
+            "ada",
+            "bo",
+            "cy"
+          ],
+          "taken_back": [
+            "ab"
+          ],
+          "one": [
+            [
+              "ada",
+              "bo",
+              "cy"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a taking back met by id before it stands parts nobody yet",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "A reader shows the Event, or the Relation, as taken back when that Narrative is where they stand or is before it;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "events": [
+            "c3x"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3
+        },
+        {
+          "type": "narrative",
+          "id": "c3x",
+          "name": "Narrative c3x",
+          "supertype": "Taken back",
+          "parent_narrative": "c3",
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "relation",
+          "id": "tells",
+          "name": "Bo was Ada",
+          "supertype": "Same person",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "tells",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "tells",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        },
+        {
+          "at": "c3x",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "tells",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "tells"
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "c3",
+            "tells",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "tells"
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3x",
+            "c3",
+            "book",
+            "tells",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [
+            "tells"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "one with somebody the reader does not hold",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "relation",
+          "id": "tells",
+          "name": "Ada was somebody else",
+          "supertype": "Same person",
+          "actor": "stranger",
+          "characters": [
+            "ada"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "tells",
+            "stranger"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "stranger"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "tells",
+            "stranger"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "stranger"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two people joined only through one the reader does not hold",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "and so are all whom several such Relations join, one with the other."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada",
+            "bo"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "first"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c3",
+          "name": "Narrative c3",
+          "parent_narrative": "book",
+          "order": 3,
+          "relations": [
+            "second"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "relation",
+          "id": "first",
+          "name": "Ada was somebody else",
+          "supertype": "Same person",
+          "actor": "stranger",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "second",
+          "name": "Bo was the same",
+          "supertype": "Same person",
+          "actor": "stranger",
+          "characters": [
+            "bo"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "bo"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo",
+            "first",
+            "stranger"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "stranger"
+            ]
+          ]
+        },
+        {
+          "at": "c3",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "ada",
+            "bo",
+            "first",
+            "stranger",
+            "second"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo",
+              "stranger"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c3",
+            "book",
+            "ada",
+            "bo",
+            "first",
+            "stranger",
+            "second"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo",
+              "stranger"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the actor among the characters, and one with no actor beside it: two groups",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "first",
+            "second"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "priest",
+          "name": "Priest"
+        },
+        {
+          "type": "character",
+          "id": "count",
+          "name": "Count"
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "relation",
+          "id": "first",
+          "name": "The priest was the count",
+          "supertype": "Same person",
+          "actor": "count",
+          "characters": [
+            "priest",
+            "count"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "second",
+          "name": "Ada and Bo were one",
+          "supertype": "Same person",
+          "characters": [
+            "ada",
+            "bo"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "first",
+            "second",
+            "priest",
+            "count",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ],
+            [
+              "count",
+              "priest"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "book",
+            "first",
+            "second",
+            "priest",
+            "count",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ],
+            [
+              "count",
+              "priest"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three in one Relation, and a Creature among them: a joining goes by the field, whatever the id is of",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada"
+          ],
+          "creatures": [
+            "wolf"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "squire",
+          "name": "Squire"
+        },
+        {
+          "type": "creature",
+          "id": "wolf",
+          "name": "The wolf"
+        },
+        {
+          "type": "relation",
+          "id": "tells",
+          "name": "Ada, the squire and the wolf were one",
+          "supertype": "Same person",
+          "actor": "squire",
+          "characters": [
+            "ada",
+            "wolf"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "wolf"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "wolf",
+            "tells",
+            "squire"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "squire",
+              "wolf"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "wolf",
+            "tells",
+            "squire"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "squire",
+              "wolf"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the supertype Same person is trimmed and folded, and what only resembles it joins nobody",
+      "from": [
+        "The chapter that tells it links a Relation with supertype `Same person` (trimmed and folded like the room profile's pairs).",
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;"
+      ],
+      "beyond": "Trimmed and folded is defined by the room profile: White_Space at either end goes, simple case folding by its table, the whole word.",
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "real"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "events": [
+            "e1"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "real",
+          "name": "Bo was Ada",
+          "supertype": "\u3000\u017fame PERSON ",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r1",
+          "name": "Cy and Di",
+          "supertype": "Same persons",
+          "actor": "cy",
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r2",
+          "name": "Cy and Di again",
+          "supertype": "Same  person",
+          "actor": "cy",
+          "characters": [
+            "di"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "r3",
+          "name": "Cy and Di a third time",
+          "supertype": "Kinship",
+          "actor": "cy",
+          "characters": [
+            "di"
+          ],
+          "subtype": "Same person"
+        },
+        {
+          "type": "event",
+          "id": "e1",
+          "name": "Cy meets Di",
+          "supertype": "Same person",
+          "characters": [
+            "cy",
+            "di"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "real",
+            "ada",
+            "bo"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "real",
+            "ada",
+            "bo",
+            "r1",
+            "r2",
+            "r3",
+            "e1",
+            "cy",
+            "di"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "real",
+            "ada",
+            "bo",
+            "r1",
+            "r2",
+            "r3",
+            "e1",
+            "cy",
+            "di"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a Relation the reader does not hold joins nobody",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada",
+            "bo"
+          ],
+          "relations": [
+            "gone"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "bo",
+            "gone"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "book",
+            "ada",
+            "bo",
+            "gone"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a Relation that names one person only, twice, joins nobody",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "relation",
+          "id": "tells",
+          "name": "Ada was Ada",
+          "supertype": "Same person",
+          "actor": "ada",
+          "characters": [
+            "ada"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "tells",
+            "ada"
+          ],
+          "taken_back": []
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "book",
+            "tells",
+            "ada"
+          ],
+          "taken_back": []
+        }
+      ]
+    },
+    {
+      "name": "a taking back that also links the true joining takes it back; one linked beside it stands",
+      "from": [
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;",
+        "Which are taken back is every id that Narrative's `events` and `relations` name, held or not."
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada",
+            "bo",
+            "cy",
+            "di"
+          ],
+          "relations": [
+            "false"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2
+        },
+        {
+          "type": "narrative",
+          "id": "c2x",
+          "name": "Narrative c2x",
+          "supertype": "Taken back",
+          "parent_narrative": "c2",
+          "order": 1,
+          "relations": [
+            "false",
+            "lost"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2y",
+          "name": "Narrative c2y",
+          "parent_narrative": "c2",
+          "order": 2,
+          "relations": [
+            "true"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "character",
+          "id": "cy",
+          "name": "Cy"
+        },
+        {
+          "type": "character",
+          "id": "di",
+          "name": "Di"
+        },
+        {
+          "type": "relation",
+          "id": "false",
+          "name": "Ada was Bo",
+          "supertype": "Same person",
+          "actor": "bo",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "lost",
+          "name": "Ada was Cy",
+          "supertype": "Same person",
+          "actor": "cy",
+          "characters": [
+            "ada"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "true",
+          "name": "Ada was Di",
+          "supertype": "Same person",
+          "actor": "di",
+          "characters": [
+            "ada"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "false"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        },
+        {
+          "at": "c2x",
+          "met": [
+            "c1",
+            "c2x",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "false",
+            "lost"
+          ],
+          "taken_back": [
+            "false",
+            "lost"
+          ]
+        },
+        {
+          "at": "c2y",
+          "met": [
+            "c1",
+            "c2x",
+            "c2y",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "false",
+            "lost",
+            "true"
+          ],
+          "taken_back": [
+            "false",
+            "lost"
+          ],
+          "one": [
+            [
+              "ada",
+              "di"
+            ]
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "c2x",
+            "c2y",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "false",
+            "lost",
+            "true"
+          ],
+          "taken_back": [
+            "false",
+            "lost"
+          ],
+          "one": [
+            [
+              "ada",
+              "di"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "c2x",
+            "c2y",
+            "book",
+            "ada",
+            "bo",
+            "cy",
+            "di",
+            "false",
+            "lost",
+            "true"
+          ],
+          "taken_back": [
+            "false",
+            "lost"
+          ],
+          "one": [
+            [
+              "ada",
+              "di"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an Event met early that links the Relation joins nobody before the chapter does",
+      "from": [
+        "what each of those links, in any link field of the standard but `parent_narrative`, by id, whether or not the reader holds the element;",
+        "and for a Relation that is met and held, its `actor` and its `characters`, by id: a Relation brings its own people.",
+        "All whom its `actor` and its `characters` name, by id, held or not and whatever the id is of, are one person to a reader who has met the Relation and holds it, and to whom it is not taken back;"
+      ],
+      "elements": [
+        {
+          "type": "narrative",
+          "id": "book",
+          "name": "Narrative book"
+        },
+        {
+          "type": "narrative",
+          "id": "c1",
+          "name": "Narrative c1",
+          "parent_narrative": "book",
+          "order": 1,
+          "characters": [
+            "ada",
+            "bo"
+          ],
+          "events": [
+            "ball"
+          ]
+        },
+        {
+          "type": "narrative",
+          "id": "c2",
+          "name": "Narrative c2",
+          "parent_narrative": "book",
+          "order": 2,
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "character",
+          "id": "ada",
+          "name": "Ada"
+        },
+        {
+          "type": "character",
+          "id": "bo",
+          "name": "Bo"
+        },
+        {
+          "type": "event",
+          "id": "ball",
+          "name": "The ball",
+          "relations": [
+            "tells"
+          ]
+        },
+        {
+          "type": "relation",
+          "id": "tells",
+          "name": "Bo was Ada",
+          "supertype": "Same person",
+          "actor": "ada",
+          "characters": [
+            "bo"
+          ]
+        }
+      ],
+      "want": [
+        {
+          "at": "c1",
+          "met": [
+            "c1",
+            "ada",
+            "bo",
+            "ball"
+          ],
+          "taken_back": [],
+          "left_out": [
+            {
+              "from": "ball",
+              "field": "relations",
+              "to": "tells"
+            }
+          ]
+        },
+        {
+          "at": "c2",
+          "met": [
+            "c1",
+            "c2",
+            "ada",
+            "bo",
+            "ball",
+            "tells"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
+          ]
+        },
+        {
+          "at": "book",
+          "met": [
+            "c1",
+            "c2",
+            "book",
+            "ada",
+            "bo",
+            "ball",
+            "tells"
+          ],
+          "taken_back": [],
+          "one": [
+            [
+              "ada",
+              "bo"
+            ]
           ]
         }
       ]
