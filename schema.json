@@ -118,7 +118,7 @@
       {
         "name": "prevalence",
         "kind": "scalar_str",
-        "desc": "How widely the ability is known or practiced, and potential clues to its origins and cultural diffusion",
+        "desc": "How widely the ability is known or practiced, among whom, and how it has spread",
         "section": "World",
         "required": false
       },
@@ -126,7 +126,7 @@
         "name": "tradition",
         "kind": "single",
         "target": "construct",
-        "desc": "A construct that expresses the conceptual, social, or institutional system this ability operates within",
+        "desc": "The school, custom, or teaching, as a construct, in which this ability is practiced",
         "section": "World",
         "required": false
       },
@@ -158,7 +158,7 @@
         "name": "systems",
         "kind": "multi",
         "target": "construct",
-        "desc": "Magic frameworks or structures that the ability associates with",
+        "desc": "Frameworks, magical or otherwise, that the ability is associated with",
         "section": "World",
         "required": false
       }
@@ -211,7 +211,7 @@
       {
         "name": "disposition",
         "kind": "scalar_str",
-        "desc": "Emotional control or volatility expressed by the collective",
+        "desc": "Usual temper and attitude of the collective, and how steady or volatile it is",
         "section": "Dynamics",
         "required": false
       },
@@ -364,7 +364,7 @@
       {
         "name": "reputation",
         "kind": "scalar_str",
-        "desc": "Brief summary of the character's current condition, role, or predicament",
+        "desc": "How the character is seen: what others say and think of them, by whom and where",
         "section": "World",
         "required": false
       },
@@ -566,7 +566,7 @@
       {
         "name": "end_date",
         "kind": "scalar_int",
-        "desc": "The point in time when the construct ceased to function or lost its meaning",
+        "desc": "The point in time when the construct ceased to function or lost its meaning, in the world's time unit (World time_basic_unit)",
         "section": "Nature",
         "required": false
       },
@@ -802,7 +802,7 @@
       {
         "name": "status",
         "kind": "scalar_str",
-        "desc": "Current situation or classification of the creature",
+        "desc": "Current condition or situation of the creature",
         "section": "World",
         "required": false
       },
@@ -891,14 +891,14 @@
       {
         "name": "start_date",
         "kind": "scalar_int",
-        "desc": "Date on which the event began",
+        "desc": "Date on which the event began, in the world's time unit (World time_basic_unit)",
         "section": "Nature",
         "required": false
       },
       {
         "name": "end_date",
         "kind": "scalar_int",
-        "desc": "Date on which the event concluded",
+        "desc": "Date on which the event concluded, in the world's time unit (World time_basic_unit)",
         "section": "Nature",
         "required": false
       },
@@ -1034,7 +1034,7 @@
         "name": "constructs",
         "kind": "multi",
         "target": "construct",
-        "desc": "Concepts, systems or built entities relevant to the event",
+        "desc": "Concepts, systems or other constructs relevant to the event",
         "section": "Involves",
         "required": false
       }
@@ -1379,7 +1379,7 @@
       {
         "name": "founding_date",
         "kind": "scalar_int",
-        "desc": "Date on which the location was founded, established, or designated",
+        "desc": "Date on which the location was founded, established, or designated, in the world's time unit (World time_basic_unit)",
         "section": "Setting",
         "required": false
       },
@@ -1426,7 +1426,7 @@
         "name": "governing_title",
         "kind": "single",
         "target": "title",
-        "desc": "Governing figure assigned by the location's primary power",
+        "desc": "Title of the office that governs the location, assigned by its primary power",
         "section": "Politics",
         "required": false
       },
@@ -1676,7 +1676,7 @@
         "name": "zone",
         "kind": "single",
         "target": "zone",
-        "desc": "Zone that is defined by this marker",
+        "desc": "Zone that this marker helps to define",
         "section": "Details",
         "required": false
       },
@@ -2182,7 +2182,7 @@
       {
         "name": "intensity",
         "kind": "scalar_int",
-        "desc": "Significance of the relation, on a relative scale of 0 to 100",
+        "desc": "Strength of the relation, on a relative scale of 0 to 100",
         "section": "Nature",
         "required": false,
         "minimum": 0,
@@ -2403,7 +2403,7 @@
       {
         "name": "communication",
         "kind": "scalar_str",
-        "desc": "Typical methods and approaches of interaction",
+        "desc": "How members of the species typically communicate",
         "section": "Psychology",
         "required": false
       },
@@ -2420,7 +2420,7 @@
         "name": "traits",
         "kind": "multi",
         "target": "trait",
-        "desc": "Behavioral patterns associated with the species",
+        "desc": "Traits associated with the species",
         "section": "Psychology",
         "required": false
       },
@@ -2838,7 +2838,7 @@
         "name": "principles",
         "kind": "multi",
         "target": "construct",
-        "desc": "Influential mechanics acted within, upon, or by the zone",
+        "desc": "Constructs at work within the zone, upon it, or through it",
         "section": "World",
         "required": false
       }
