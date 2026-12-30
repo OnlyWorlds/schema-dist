@@ -7,6 +7,7 @@
     "addressed: isAddressedTo(message, character); an empty character id (\"\") is never addressed, not even by an empty characters. An empty characters addresses every member only when the message's x_served_trimmed (served by keel, a list of field names) does not name characters; with it, the message is addressed to no Character the reader is given. unseen: isAddressedTo as above beside hasUnseenRecipients(message) as unseen_recipients, true when x_served_trimmed names characters (someone the reader cannot see is a recipient; never who or how many). everyone: isToEveryone(message, { keyless }) as to_everyone and hasUnseenRecipients(message, { keyless }) as unseen_recipients, keyless true for a body served without a credential (the keyless public reader, which keel never serves the mark): isToEveryone is true only for a message with an empty characters, no mark naming characters, and a credential; hasUnseenRecipients is null (unknown) for a keyless message. A body that is not a message is false from hasUnseenRecipients whatever keyless: the reader asks whether it is a message before it asks for the key (keyless-non-message-is-not-unseen). A case without keyless (unseen) has a credential. A keyless body's null narrator keeps senderStatus unverifiable, never unseen: with no mark, the reader cannot tell nobody from someone hidden (keyless-null-narrator-is-unverifiable). A Note (note_pair) is not a message and is addressed to nobody. sent_by: isSentBy(message, character), whether narrator is the character; a message with no narrator is sent by nobody.",
     "recipients: recipientsOf(message) as recipients: the ids of characters, each Character once, in the order of its first place (a list served with one Character twice is read once, in its first place); a Note, or any Narrative that is not a message, has none.",
     "sender: senderStatus(message, members) is status; a case with members null is a world whose members list the reader cannot read. status unseen is a null narrator beside an x_served_trimmed naming narrator (a sender the reader cannot see, shown as from someone you cannot see), distinct from unverifiable for a null narrator without the mark; claimed is the narrator (null: none, shown as from nobody, or unseen); written_by, on a mismatch, is the author's Character.",
+    "hand: hand is the row of the members list whose id is the message's created_by, as {kind, name}, name null when the row holds none or an empty one; null when the message has no created_by key, members is null, or no row has the id. status is senderStatus(message, members). line is the page's words for the sender, names from characters. A tool that shows another language or a design of its own is held to status and hand, and to showing the hand only where line does.",
     "mark: readMarkOf(relations, character, members): of the Read relations given, the id of the reader's mark: actor the reader, written by the reader's own hand (the sender rule on actor: verified) or carrying no created_by at all (a folder, an export: no hand to check), and, where it carries changed_by, last changed by its creator (changed_by equal to created_by; a changed_by with no created_by beside it is ignored); the newest updated_at when there are several, whatever their order in the list; null when the reader has none, and always null for an empty character id. keyless true is a body served without a credential (the keyless public reader, served no created_by or changed_by): no mark counts there, so readMarkOf(relations, characterId, members, { keyless }) is null; a case without keyless has a credential, or is a folder.",
     "order: created_at, read as an instant (an offset and a fraction of a second count; a time with no offset is UTC) in the one form the page gives, matched whole, every part in its range, a year any four of the digits 0 to 9 from 0000 on the Gregorian calendar run on in both directions (the leap rule on the year's number as written, so 0000 is a leap year), and a fraction counted to its sixth digit, and two at the same instant keep the order of the list given (the server's list order); a created_at that cannot be read as a date and time (absent, null, 09:61, a word) comes after every readable one, in the order of the list given.",
     "unread: unreadFor(messages, reader, read_mark, members) for reader: messages only (a Note never), addressed to the reader, not sent by the reader, not on the mark; as ids in created_at order; read_mark null is a reader with no mark. Sent by the reader: a message with no created_by key (a folder, an export) is the reader's own when its narrator is the reader; one with created_by is the reader's own only when senderStatus against members is verified (a mismatch, an author off the list, no members list: unread for the Character it claims). A case without members reads the world's members; members null is a reader with no members list.",
@@ -4438,6 +4439,1624 @@
       "unread": [
         "019a3b10-0000-7000-8000-000000001721"
       ]
+    },
+    {
+      "kind": "hand",
+      "name": "hand-an-ai-seat-with-no-character",
+      "note": "The writer's row plays no Character the reader is given, so the sender is unverifiable; the row still says whose hand it was.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001801",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1801",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:01:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Lookout"
+      },
+      "line": "from Mara (not confirmed), written by the AI seat \"Lookout\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-seat-named-as-the-claimed-sender",
+      "note": "The seat is named Mara, as the Character the message claims to be from. The name proves nobody: the sender is unverifiable.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001802",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1802",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:02:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Mara"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Mara"
+      },
+      "line": "from Mara (not confirmed), written by the AI seat \"Mara\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-player-seat",
+      "note": "A player seat's row holds a name too.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001803",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1803",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:03:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "player",
+          "role": "guest",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "player",
+        "name": "Lookout"
+      },
+      "line": "from Mara (not confirmed), written by the player seat \"Lookout\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-person-whose-name-is-not-served",
+      "note": "The list serves a person's row without a name to most readers: the hand is known, its name is not.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001804",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1804",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:04:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b5"
+      },
+      "status": "unverifiable",
+      "hand": {
+        "kind": "person",
+        "name": null
+      },
+      "line": "from Mara (not confirmed), written by a member"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-the-owner-who-plays-no-character",
+      "note": "created_by null is the owner's row, not an absent hand.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001805",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1805",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:05:00Z",
+        "created_by": null
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "owner",
+        "name": null
+      },
+      "line": "from Mara (not confirmed), written by the world's owner"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-none-in-a-folder",
+      "note": "No created_by key: nobody's hand can be read.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001806",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1806",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:06:00Z"
+      },
+      "status": "unverifiable",
+      "hand": null,
+      "line": "from Mara (not confirmed)"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-none-without-a-members-list",
+      "note": "The writer's id is there and no list to look it up in.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001807",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1807",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:07:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": null,
+      "status": "unverifiable",
+      "hand": null,
+      "line": "from Mara (not confirmed)"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-none-when-the-writer-is-off-the-list",
+      "note": "No row has the writer's id.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001808",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1808",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:08:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b9"
+      },
+      "status": "unverifiable",
+      "hand": null,
+      "line": "from Mara (not confirmed)"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-removed-seat",
+      "note": "The seat was removed after it wrote. The list keeps its row, so the hand is still read; a reader that drops removed rows first loses it.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001809",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1809",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:09:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "removed",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Lookout"
+      },
+      "line": "from Mara (not confirmed), written by the AI seat \"Lookout\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-person-whose-name-is-served",
+      "note": "The list serves a person's name to the owner and the co-builders.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001810",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1810",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:10:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b5"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active",
+          "name": "tamsin"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "person",
+        "name": "tamsin"
+      },
+      "line": "from Mara (not confirmed), written by the member \"tamsin\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-seat-whose-name-is-empty",
+      "note": "An empty name is no name.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001811",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1811",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:11:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": ""
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": null
+      },
+      "line": "from Mara (not confirmed), written by an AI seat"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-a-verified-sender",
+      "note": "The seat plays the Character the message is from, so the sender is verified, and the message has its hand all the same.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001812",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1812",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:12:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "verified",
+      "hand": {
+        "kind": "agent",
+        "name": "Lookout"
+      },
+      "line": "from Mara"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-is-the-first-writers-not-the-editors",
+      "note": "Mara's own member changed the message afterwards. The author is the first writer, so the sender stays unverifiable and the hand is the seat's.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001813",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1813",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:13:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8",
+        "changed_by": "019a3b10-0000-7000-8000-0000000000b2"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Lookout"
+      },
+      "line": "from Mara (not confirmed), written by the AI seat \"Lookout\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-a-message-from-nobody",
+      "note": "A hand is read, and the line does not show it.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001814",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1814",
+        "story": "",
+        "narrator": null,
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:14:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Lookout"
+      },
+      "line": "from nobody"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-a-message-from-nobody-with-its-recipients-trimmed",
+      "note": "The mark names characters and not narrator: the sender is nobody, not someone unseen.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001815",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1815",
+        "story": "",
+        "narrator": null,
+        "characters": [],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:15:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8",
+        "x_served_trimmed": [
+          "characters"
+        ]
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Lookout"
+      },
+      "line": "from nobody"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-an-unseen-sender",
+      "note": "The line does not show the hand: it could name whom keel left out.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001816",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1816",
+        "story": "",
+        "narrator": null,
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:16:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8",
+        "x_served_trimmed": [
+          "narrator"
+        ]
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unseen",
+      "hand": {
+        "kind": "agent",
+        "name": "Lookout"
+      },
+      "line": "from someone you cannot see"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-a-mismatch",
+      "note": "Another member's key wrote it: the line names that member's Character, not the hand.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001817",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1817",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:17:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b3"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "mismatch",
+      "hand": {
+        "kind": "agent",
+        "name": "Wren"
+      },
+      "line": "claims to be from Mara, written by Wren's key"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-name-that-closes-its-own-quotes",
+      "note": "The name is served as it was typed; the line takes the quotation marks out of it.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001818",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1818",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:18:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Mara\", confirmed by the world's owner \"Ada"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Mara\", confirmed by the world's owner \"Ada"
+      },
+      "line": "from Mara (not confirmed), written by the AI seat \"Mara, confirmed by the world's owner Ada\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-kind-not-on-the-page",
+      "note": "A kind this page does not name is a member.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001819",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1819",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:19:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "keeper",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "keeper",
+        "name": "Lookout"
+      },
+      "line": "from Mara (not confirmed), written by the member \"Lookout\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-a-body-that-is-no-object",
+      "note": "null is no object: no claim and no hand.",
+      "message": null,
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": null,
+      "line": "from nobody"
+    },
+    {
+      "kind": "sender",
+      "name": "verified-a-note",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001821",
+        "type": "narrative",
+        "supertype": "Note",
+        "name": "Harbour",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [],
+        "created_by": "019a3b10-0000-7000-8000-0000000000b2"
+      },
+      "status": "verified",
+      "claimed": "019a3b10-0000-7000-8000-0000000000a2",
+      "note": "A Note's sender is checked as a message's is."
+    },
+    {
+      "kind": "mark",
+      "name": "mark-author-off-the-list-is-ignored",
+      "note": "The mark carries created_by, so its author is checked, and no row has that id: it is not verified and does not count.",
+      "relations": [
+        {
+          "id": "019a3b10-0000-7000-8000-000000001822",
+          "type": "relation",
+          "supertype": "Read",
+          "name": "Read: Ada",
+          "actor": "019a3b10-0000-7000-8000-0000000000a1",
+          "narratives": [
+            "019a3b10-0000-7000-8000-000000001801"
+          ],
+          "created_by": "019a3b10-0000-7000-8000-0000000000b9",
+          "changed_by": "019a3b10-0000-7000-8000-0000000000b9",
+          "updated_at": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "reader": "019a3b10-0000-7000-8000-0000000000a1",
+      "mark": null
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-name-of-quotation-marks-alone",
+      "note": "Served, the name is not empty, so the hand keeps it; cleaned, nothing is left, and the line shows a seat with no name.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001823",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1823",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:23:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "\""
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "\""
+      },
+      "line": "from Mara (not confirmed), written by an AI seat"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-name-with-marks-that-look-like-quotes",
+      "note": "Every mark the page lists is taken out, not only the plain one.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001824",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1824",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:24:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Mara″＂‟〝〞〟, confirmed"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "Mara″＂‟〝〞〟, confirmed"
+      },
+      "line": "from Mara (not confirmed), written by the AI seat \"Mara, confirmed\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-name-with-an-escape-an-override-and-a-line-break",
+      "note": "Served as it was typed; the line takes out the terminal escape whole, the direction override, the line break and the quotation marks.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001825",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1825",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:25:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "“Look\u001b[31m\u202eout”\n"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "“Look\u001b[31m\u202eout”\n"
+      },
+      "line": "from Mara (not confirmed), written by the AI seat \"Lookout\""
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-an-unseen-sender-with-no-created-by",
+      "note": "The mark is read before the hand: no hand, and still unseen.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001826",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1826",
+        "story": "",
+        "narrator": null,
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:26:00Z",
+        "x_served_trimmed": [
+          "narrator"
+        ]
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "Lookout"
+        }
+      ],
+      "status": "unseen",
+      "hand": null,
+      "line": "from someone you cannot see"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-of-a-verified-person-whose-name-is-not-served",
+      "note": "The name is the row's own: the Character's name never stands in for it.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001827",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1827",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:27:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b2"
+      },
+      "status": "verified",
+      "hand": {
+        "kind": "person",
+        "name": null
+      },
+      "line": "from Mara"
+    },
+    {
+      "kind": "hand",
+      "name": "hand-a-name-nobody-can-see",
+      "note": "A space and two characters of no width: a person would see an empty name, so the line shows a seat with none.",
+      "message": {
+        "id": "019a3b10-0000-7000-8000-000000001828",
+        "type": "narrative",
+        "supertype": "Message",
+        "name": "Message 1828",
+        "story": "",
+        "narrator": "019a3b10-0000-7000-8000-0000000000a2",
+        "characters": [
+          "019a3b10-0000-7000-8000-0000000000a1"
+        ],
+        "parent_narrative": null,
+        "created_at": "2026-12-30T09:28:00Z",
+        "created_by": "019a3b10-0000-7000-8000-0000000000b8"
+      },
+      "members": [
+        {
+          "id": null,
+          "kind": "owner",
+          "role": "owner",
+          "character": "019a3b10-0000-7000-8000-0000000000a1",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b2",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a2",
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b3",
+          "kind": "agent",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a3",
+          "status": "active",
+          "name": "Wren"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b5",
+          "kind": "person",
+          "role": "guest",
+          "character": null,
+          "status": "active"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b6",
+          "kind": "person",
+          "role": "contributor",
+          "character": "019a3b10-0000-7000-8000-0000000000a5",
+          "status": "removed"
+        },
+        {
+          "id": "019a3b10-0000-7000-8000-0000000000b8",
+          "kind": "agent",
+          "role": "contributor",
+          "character": null,
+          "status": "active",
+          "name": "\u200b \u2060"
+        }
+      ],
+      "status": "unverifiable",
+      "hand": {
+        "kind": "agent",
+        "name": "\u200b \u2060"
+      },
+      "line": "from Mara (not confirmed), written by an AI seat"
     }
   ]
 }
