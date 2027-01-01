@@ -384,6 +384,7 @@ TWIN_HIDDEN_FILE = "elements/character/pair-b--0000ab08.json"
 UNTYPED_FILE = "elements/vessel/skiff--0000ab0b.json"
 SHARE_UNREAD = sorted([UNREAD_FILE, NOTES_FILE, MOVED_FILE, TWIN_PLAIN_FILE, TWIN_HIDDEN_FILE, UNTYPED_FILE],
                       key=lambda rel: rel.encode("utf-8"))
+SHARE_MEDIA = ["media/a.png"]  # the base's picture: nothing in the world names it (section 4.8, ruled 2027-01-01)
 
 
 def hidden_files():
@@ -392,8 +393,9 @@ def hidden_files():
     element's file moved by hand into a deeper folder, old/, two files holding one id (the unmarked one sorting first,
     so a reader serves it and skips the hidden one after it), and an element in a folder that is not one of the 22
     types. A share leaves the last six out whole, counted apart from the hidden one: no reader serves the first three
-    as an element, the share cannot say which of the two files' marks is the element's, and a folder no type names is
-    unread on a share. The share case's source. The base world itself never changes, so no other fixture's bytes move."""
+    as an element, with one of the two files hidden the share cannot say which mark is the element's, and a folder no type
+    names is unread on a share. The base's media/a.png stays out too, in a list of its own: nothing that travels names it.
+    The share case's source. The base world itself never changes, so no other fixture's bytes move."""
     files = base_files()
     files[HIDDEN_FILE] = element(5, "Veiled", hidden=True)
     files[UNREAD_FILE] = b'{"id": "0695db83-0000-7000-8000-00000000ab06", "hidden": true, '
@@ -985,24 +987,27 @@ def fixtures():
     # the type folder, a hidden element's file moved into old/, two files holding one id with the unmarked one first,
     # and an element in a folder no type names), the two sides a writer emits, and the ways to get the share wrong.
     # The want is written by hand: the share leaves all seven out whole, the first counted hidden and the other six
-    # counted apart as unread, each named in the writer's report; the copy carries all seven byte for byte. Every
-    # reader opens every one of them.
+    # counted apart as unread, and media/a.png, which nothing in the world names, in a third list, each named in the
+    # writer's report; the copy carries all eight byte for byte. Each way to get it wrong carries one of them alone.
+    # Every reader opens every one of them.
     hid = hidden_files()
-    left = [HIDDEN_FILE] + SHARE_UNREAD
+    left = [HIDDEN_FILE] + SHARE_UNREAD + SHARE_MEDIA
 
     def hidden_world(drop=()):
         return build_zip(world_entries({rel: data for rel, data in hid.items() if rel not in drop}))
 
     add("pass-OW-23-share-leaves-unread-out.owworld", hidden_world(drop=left), test="OW-23", role="writer",
-        source="hidden", side="share", left_out={"hidden": [HIDDEN_FILE], "unread": SHARE_UNREAD},
+        source="hidden", side="share", left_out={"hidden": [HIDDEN_FILE], "unread": SHARE_UNREAD, "media": SHARE_MEDIA},
         rule="Writer, a share (includeHidden false): nothing under elements/ travels but a file the folder reader "
              "serves as an element with no mark. The hidden element's file is left out whole and named as hidden; the "
-             "file cut short, the notes.txt, the hidden file moved into old/, both files of the id two files hold and "
-             "the element in a folder that is not one of the 22 types are left out whole and named apart, as unread.")
+             "file cut short, the notes.txt, the hidden file moved into old/, both files of the id two files hold, one of "
+             "them hidden, and the element in a folder that is not one of the 22 types are left out whole and named "
+             "apart, as unread. media/a.png, which no value in the world names, is left out and named apart again, as "
+             "media.")
     add("pass-OW-23-copy-carries-unread.owworld", hidden_world(), test="OW-23", role="writer", source="hidden",
         side="copy",
         rule="Writer, a copy (the default): all ten files under elements/, the seven the share leaves out among them, "
-             "travel byte for byte, the cut one included, since a copy is "
+             "and media/a.png travel byte for byte, the cut one included, since a copy is "
              "how a person moves their own world, broken file and all. Nothing is reported left out.")
     add("fail-OW-23-share-carries-unread.owworld", hidden_world(drop=[f for f in left if f != UNREAD_FILE]),
         test="OW-23", role="writer", writer="refuse", source="hidden", side="share",
@@ -1022,12 +1027,18 @@ def fixtures():
     add("fail-OW-23-share-carries-twin.owworld", hidden_world(drop=[f for f in left if f != TWIN_PLAIN_FILE]),
         test="OW-23", role="writer", writer="refuse", source="hidden", side="share",
         rule="Writer, a share: the unmarked file of an id two files hold carried, because it sorts first and a reader "
-             "serves it with no mark while the hidden file after it is skipped. With two files for one id the share "
-             "cannot say which mark is the element's, so it carries neither.")
+             "serves it with no mark while the hidden file after it is skipped. With one of the two files hidden the "
+             "share cannot say which mark is the element's, so it carries neither; with none of them hidden the one "
+             "the reader serves would travel.")
     add("fail-OW-23-share-carries-untyped.owworld", hidden_world(drop=[f for f in left if f != UNTYPED_FILE]),
         test="OW-23", role="writer", writer="refuse", source="hidden", side="share",
         rule="Writer, a share: an element in elements/vessel/, a folder that is not one of the 22 types, carried; such "
              "a folder is unread on a share.")
+    add("fail-OW-23-share-carries-media.owworld", hidden_world(drop=[f for f in left if f not in SHARE_MEDIA]),
+        test="OW-23", role="writer", writer="refuse", source="hidden", side="share",
+        rule="Writer, a share: media/a.png carried though nothing in the world names it. A file of media/ travels in a "
+             "share only where a value of an element that travels, or of world.json, names its path, or as the picture of "
+             "a Map that travels.")
 
     # -- OW-24: under spatial/ a reader reads the four and only the four (section 4.8, ruled 2026-11-25) -------------
     # map, pin, zone, marker, lower case as under elements/. A reader accepts the world and serves nothing from any
@@ -1174,7 +1185,7 @@ def verdicts_doc(entries):
         "set": "owworld-conformance",
         "generated_by": "generate.py",
         "spec": "folder format spec section 4.7, the archive (drafted 2026-10-22), on 0.3.12; tests OW-1..OW-22; "
-                "OW-23, the share, section 4.8 (ruled 2026-11-23); OW-24, which folders under spatial/ a reader serves, "
+                "OW-23, the share, section 4.8 (ruled 2026-11-23, its two files of one id and its media/ 2027-01-01); OW-24, which folders under spatial/ a reader serves, "
                 "section 4.8 (ruled 2026-11-25); OW-25, an element file nested past 200 not read "
                 "(ruled 2026-11-25)",
         "notes": [
@@ -1204,12 +1215,14 @@ def verdicts_doc(entries):
             "or `asked` (the caller asked for them). Both are files a conforming writer emits; which one depends on "
             "the call, not the bytes.",
             "side, on the share case (OW-23, section 4.8, source `hidden`): `share` (includeHidden false) or `copy` "
-            "(the default). A source's `hidden` and `unread` are the two sets of paths a share leaves out whole: the "
+            "(the default). A source's `hidden`, `unread` and `media` are the three sets of paths a share leaves out whole: the "
             "hidden ones for their mark, the unread ones because the folder reader would not serve them as an element "
-            "(it could not read them, or they are no element file) or a second file holds the same id. On a `share` side each is absent; on a `copy` side "
+            "(it could not read them, they are no element file, or another file of the same id is the one it serves), or because "
+            "one of several files with the same id is hidden, and then none of them travels, while with none hidden the one "
+            "the reader serves does; the media ones because nothing that travels names them. On a `share` side each is absent; on a `copy` side "
             "each is present byte-exact.",
-            "left_out: on the share side a writer emits, the two sets of paths its report names, inside the world: "
-            "`hidden` and, counted apart, `unread`. A writer runner compares its own report with it; the shape of "
+            "left_out: on the share side a writer emits, the three sets of paths its report names, inside the world: "
+            "`hidden` and, each counted apart, `unread` and `media`. A writer runner compares its own report with it; the shape of "
             "each writer's report stays its own.",
             "left_out on a reader case (OW-25): the element files a reader leaves out of the world it reads, by "
             "reason, inside the world (`too_deep`: any object or array past 200, the file's top object at 1); an "
@@ -1232,7 +1245,7 @@ def verdicts_doc(entries):
                              "files": {rel: hashlib.sha256(data).hexdigest()
                                        for rel, data in sorted(junk_files().items())}},
                     "hidden": {"world_id": WORLD_ID, "top": TOP.rstrip("/"), "hidden": [HIDDEN_FILE],
-                               "unread": SHARE_UNREAD,
+                               "unread": SHARE_UNREAD, "media": SHARE_MEDIA,
                                "files": {rel: hashlib.sha256(data).hexdigest()
                                          for rel, data in sorted(hidden_files().items())}}},
         "fixtures": entries,

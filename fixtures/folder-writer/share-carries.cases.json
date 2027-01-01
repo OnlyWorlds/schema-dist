@@ -1,0 +1,1394 @@
+{
+ "about": "Small world folders and what a share of each carries: a world file made to hand to somebody else (folder format 4.8; include_hidden=False in Python, includeHidden: false in TypeScript). `files` is the folder: a file's value is the JSON in it, or its text under `raw`. `carries`: the files in the share. `hidden`: the files left out because their element is hidden. `left_out`: every other file left out, each of which the writer names. A file under media/ is named by an element that travels or by world.json, never by a record. `outside`: files that are no part of a share at all, which the writer may name or not. Those apart, a copy carries every file of every case. What each share should carry was written by hand, not taken from a program.",
+ "cases": [
+  {
+   "name": "one id, two files, both open",
+   "rule": "the one a reader serves travels, the other stays out",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "elements/character/c.json": {
+     "id": "x",
+     "name": "Second"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/c.json"
+   ]
+  },
+  {
+   "name": "one id, two files, the later one hidden",
+   "rule": "one of them is hidden: none travels",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "elements/character/c.json": {
+     "id": "x",
+     "name": "Second",
+     "hidden": true
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/b.json",
+    "elements/character/c.json"
+   ]
+  },
+  {
+   "name": "one id, two files, the first one hidden",
+   "rule": "one of them is hidden: none travels",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "x",
+     "name": "First",
+     "hidden": true
+    },
+    "elements/character/c.json": {
+     "id": "x",
+     "name": "Second"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/b.json",
+    "elements/character/c.json"
+   ]
+  },
+  {
+   "name": "one id in two types, both open",
+   "rule": "two types are the same case: character sorts before location",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "elements/location/c.json": {
+     "id": "x",
+     "name": "Second"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/location/c.json"
+   ]
+  },
+  {
+   "name": "one id in both layouts, both open",
+   "rule": "elements/ comes before the old spatial/, whatever the file names say",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/pin/c.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "spatial/pin/b.json": {
+     "id": "x",
+     "name": "Second"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/pin/c.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "spatial/pin/b.json"
+   ]
+  },
+  {
+   "name": "one id in both layouts, the old one hidden",
+   "rule": "one of them is hidden: none travels",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/pin/c.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "spatial/pin/b.json": {
+     "id": "x",
+     "name": "Second",
+     "hidden": true
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/pin/c.json",
+    "spatial/pin/b.json"
+   ]
+  },
+  {
+   "name": "one id, three files, the last one hidden",
+   "rule": "one of them is hidden: none travels",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "elements/character/c.json": {
+     "id": "x",
+     "name": "Second"
+    },
+    "elements/character/d.json": {
+     "id": "x",
+     "name": "Third",
+     "hidden": true
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/b.json",
+    "elements/character/c.json",
+    "elements/character/d.json"
+   ]
+  },
+  {
+   "name": "an open file beside one cut short that has its id in it",
+   "rule": "a file that can't be read holds no id anybody knows: it stays out by its own rule and changes nothing",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "elements/character/c.json": {
+     "raw": "{\"id\": \"x\", \"hidden\": true, "
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/c.json"
+   ]
+  },
+  {
+   "name": "a hidden mark that is not true or false",
+   "rule": "any value but false and null keeps the element out: what carries a doubt stays home",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/h0.json": {
+     "id": "h0",
+     "name": "N",
+     "hidden": "true"
+    },
+    "elements/character/h1.json": {
+     "id": "h1",
+     "name": "N",
+     "hidden": 1
+    },
+    "elements/character/h2.json": {
+     "id": "h2",
+     "name": "N",
+     "hidden": "false"
+    },
+    "elements/character/h3.json": {
+     "id": "h3",
+     "name": "N",
+     "hidden": ""
+    },
+    "elements/character/h4.json": {
+     "id": "h4",
+     "name": "N",
+     "hidden": 0
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [
+    "elements/character/h0.json",
+    "elements/character/h1.json",
+    "elements/character/h2.json",
+    "elements/character/h3.json",
+    "elements/character/h4.json"
+   ],
+   "left_out": []
+  },
+  {
+   "name": "a mark that says it is not hidden",
+   "rule": "false and null are no mark",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "hidden": false
+    },
+    "elements/character/c.json": {
+     "id": "c",
+     "name": "C",
+     "hidden": null
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "elements/character/c.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "an id that is no string",
+   "rule": "an element's id is a string and not an empty one; without it the file is no element",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": 7,
+     "name": "B"
+    },
+    "elements/character/c.json": {
+     "id": "",
+     "name": "C"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/b.json",
+    "elements/character/c.json"
+   ]
+  },
+  {
+   "name": "a Map with its picture and an older one left behind",
+   "rule": "the note of the picture the Map holds names the file; the older pair stays out",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "new"
+    },
+    "media/m1/base-image/new.meta.json": {
+     "id": "new",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "new.png"
+    },
+    "media/m1/base-image/new.png": {
+     "raw": "PNG"
+    },
+    "media/m1/base-image/old.meta.json": {
+     "id": "old",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "old.png"
+    },
+    "media/m1/base-image/old.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "media/m1/base-image/new.meta.json",
+    "media/m1/base-image/new.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/old.meta.json",
+    "media/m1/base-image/old.png"
+   ]
+  },
+  {
+   "name": "a hidden Map with a picture",
+   "rule": "the Map stays out, and its picture with it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/h.json": {
+     "id": "m1",
+     "name": "Map",
+     "hidden": true,
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "id": "p",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "p.png"
+    },
+    "media/m1/base-image/p.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [
+    "elements/map/h.json"
+   ],
+   "left_out": [
+    "media/m1/base-image/p.meta.json",
+    "media/m1/base-image/p.png"
+   ]
+  },
+  {
+   "name": "a path named in a text",
+   "rule": "an element that travels names the path",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "![the gate](media/gate.png)"
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/gate.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "a path named in a text, percent-encoded",
+   "rule": "the path written encoded names the same file",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "![](media/notion/The%20old%20gate.png)"
+    },
+    "media/notion/The old gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/notion/The old gate.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "a path named in a text, its accent written as a JSON escape",
+   "rule": "a path is looked for in the strings a JSON reader hands over, never in the file's raw text",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "raw": "{\"id\": \"b\", \"name\": \"B\", \"description\": \"![](media/caf\\u00e9.png)\"}"
+    },
+    "media/café.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/café.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "a path only a hidden element names",
+   "rule": "the element stays out, and its picture with it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "hidden": true,
+     "description": "![](media/gate.png)"
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [
+    "elements/character/b.json"
+   ],
+   "left_out": [
+    "media/gate.png"
+   ]
+  },
+  {
+   "name": "a path a hidden and an open element both name",
+   "rule": "something that travels names it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "hidden": true,
+     "description": "![](media/gate.png)"
+    },
+    "elements/character/c.json": {
+     "id": "c",
+     "name": "C",
+     "description": "![](media/gate.png)"
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/c.json",
+    "media/gate.png",
+    "world.json"
+   ],
+   "hidden": [
+    "elements/character/b.json"
+   ],
+   "left_out": []
+  },
+  {
+   "name": "a path only an unread file names",
+   "rule": "the file can't be read, so it names nothing",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "raw": "{\"id\": \"b\", \"description\": \"media/gate.png\", "
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/b.json",
+    "media/gate.png"
+   ]
+  },
+  {
+   "name": "a file nobody names",
+   "rule": "nothing names it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/gate.png"
+   ]
+  },
+  {
+   "name": "a path only the second file of an id names",
+   "rule": "the second file stays out, and what it names with it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "x",
+     "name": "First"
+    },
+    "elements/character/c.json": {
+     "id": "x",
+     "name": "Second",
+     "description": "media/gate.png"
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "elements/character/c.json",
+    "media/gate.png"
+   ]
+  },
+  {
+   "name": "a note whose filename leads out of its folder",
+   "rule": "a filename with /, \\ or .. names nothing",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "id": "p",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "../secret.png"
+    },
+    "media/m1/secret.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/p.meta.json",
+    "media/m1/secret.png"
+   ]
+  },
+  {
+   "name": "a note with no filename",
+   "rule": "a note without a filename names nothing, and the share is made all the same",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "id": "p",
+     "element_id": "m1",
+     "folder": "base-image"
+    },
+    "media/m1/base-image/p.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/p.meta.json",
+    "media/m1/base-image/p.png"
+   ]
+  },
+  {
+   "name": "a note that is no JSON",
+   "rule": "a note that can't be read names nothing, and the share is made all the same",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "raw": "{\"id\": \"p\", "
+    },
+    "media/m1/base-image/p.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/p.meta.json",
+    "media/m1/base-image/p.png"
+   ]
+  },
+  {
+   "name": "a note that is a list",
+   "rule": "a note that is no JSON object names nothing",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "raw": "[\"p.png\"]"
+    },
+    "media/m1/base-image/p.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/p.meta.json",
+    "media/m1/base-image/p.png"
+   ]
+  },
+  {
+   "name": "a note whose filename is no text",
+   "rule": "a filename that is no text names nothing",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "id": "p",
+     "filename": 7
+    },
+    "media/m1/base-image/p.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/p.meta.json",
+    "media/m1/base-image/p.png"
+   ]
+  },
+  {
+   "name": "two notes with one picture id",
+   "rule": "neither note names anything",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "id": "p",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "one.png"
+    },
+    "media/m1/base-image/one.png": {
+     "raw": "PNG"
+    },
+    "media/m2/base-image/p.meta.json": {
+     "id": "p",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "two.png"
+    },
+    "media/m2/base-image/two.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/one.png",
+    "media/m1/base-image/p.meta.json",
+    "media/m2/base-image/p.meta.json",
+    "media/m2/base-image/two.png"
+   ]
+  },
+  {
+   "name": "an Object that holds an image_media_id",
+   "rule": "only a Map names a picture by its id",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/object/o.json": {
+     "id": "o1",
+     "name": "O",
+     "image_media_id": "p"
+    },
+    "media/o1/base-image/p.meta.json": {
+     "id": "p",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "p.png"
+    },
+    "media/o1/base-image/p.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/object/o.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/o1/base-image/p.meta.json",
+    "media/o1/base-image/p.png"
+   ]
+  },
+  {
+   "name": "a note whose picture is missing",
+   "rule": "note and picture travel together or not at all",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/map/m.json": {
+     "id": "m1",
+     "name": "Map",
+     "image_media_id": "p"
+    },
+    "media/m1/base-image/p.meta.json": {
+     "id": "p",
+     "element_id": "m1",
+     "folder": "base-image",
+     "filename": "p.png"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/map/m.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/m1/base-image/p.meta.json"
+   ]
+  },
+  {
+   "name": "a path that begins like a longer one, and only the longer one is named",
+   "rule": "where several paths fit at one place in a text, the longest is the one it names",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "![](media/gate.png.jpg)"
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    },
+    "media/gate.png.jpg": {
+     "raw": "JPG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/gate.png.jpg",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/gate.png"
+   ]
+  },
+  {
+   "name": "a longer path named percent-encoded, a shorter one beside it",
+   "rule": "the text is read decoded, so the longer path is the one it names; the shorter one only seems to stand in it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "![](media/gate.png%20old/back.png)"
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    },
+    "media/gate.png old/back.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/gate.png old/back.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "media/gate.png"
+   ]
+  },
+  {
+   "name": "a file whose own name holds a percent sign",
+   "rule": "a path that holds a percent sign itself is also looked for as written",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "media/50%25.png"
+    },
+    "media/50%25.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/50%25.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "a path named inside a list and an object of an element",
+   "rule": "an element's strings are read as deep as they stand, in lists and objects too",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "x_album_pages": [
+      {
+       "title": "One",
+       "pictures": [
+        "media/gate.png"
+       ]
+      }
+     ]
+    },
+    "media/gate.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/gate.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "a path beside a lone percent sign",
+   "rule": "a percent sign that begins no escape stays as it is, and the text is read on",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "100% wool, media/The%20coat.png"
+    },
+    "media/The coat.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/The coat.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "a text that names one file decoded and another as written",
+   "rule": "each reading of the text names its own file, so both travel; the longest counts within one reading, never across the two",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "media/a%20b.png"
+    },
+    "media/a b.png": {
+     "raw": "PNG"
+    },
+    "media/a%20b.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/a b.png",
+    "media/a%20b.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  },
+  {
+   "name": "a tool's own folder with a hidden element's copy in it",
+   "rule": "no folder whose name begins with a dot goes into a share, whatever names it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": ".atlas/quarantine/h.json"
+    },
+    ".atlas/quarantine/h.json": {
+     "id": "h",
+     "name": "Hidden",
+     "hidden": true
+    },
+    ".atlas/cast.json": {
+     "raw": "{}"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [],
+   "outside": [
+    ".atlas/cast.json",
+    ".atlas/quarantine/h.json"
+   ]
+  },
+  {
+   "name": "another tool's folder, and files beside the world's own",
+   "rule": "of a folder only world.json, elements/, spatial/, media/ and records/ go into a share",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    ".env": {
+     "raw": "KEY=1"
+    },
+    ".obsidian/workspace.json": {
+     "raw": "{}"
+    },
+    ".notes/plot.md": {
+     "raw": "The priest did it."
+    },
+    "notes.md": {
+     "raw": "The priest did it."
+    },
+    "drafts/one.json": {
+     "id": "d",
+     "name": "D"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [],
+   "outside": [
+    ".env",
+    ".notes/plot.md",
+    ".obsidian/workspace.json",
+    "drafts/one.json",
+    "notes.md"
+   ]
+  },
+  {
+   "name": "a hidden element under spatial/ in a folder that is none of the four",
+   "rule": "spatial/ holds Maps, Pins, Zones and Markers alone; any other file there is no element and stays out",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "spatial/character/spy.json": {
+     "id": "s",
+     "name": "Spy",
+     "hidden": true
+    },
+    "spatial/character/open.json": {
+     "id": "o",
+     "name": "Open"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [
+    "spatial/character/open.json",
+    "spatial/character/spy.json"
+   ]
+  },
+  {
+   "name": "a picture in a dot-folder under media/, and one whose name ends in .meta",
+   "rule": "under elements/, spatial/ and media/ nothing goes in whose name, or a folder's on its way, begins with a dot, and no .meta file, whatever names it",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "elements/character/b.json": {
+     "id": "b",
+     "name": "B",
+     "description": "media/.x/a.png media/b.meta media/c.png"
+    },
+    "media/.x/a.png": {
+     "raw": "P"
+    },
+    "media/b.meta": {
+     "raw": "M"
+    },
+    "media/c.png": {
+     "raw": "P"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "elements/character/b.json",
+    "media/c.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": [],
+   "outside": [
+    "media/.x/a.png",
+    "media/b.meta"
+   ]
+  },
+  {
+   "name": "a path the world's own record names",
+   "rule": "world.json travels, and it names the path",
+   "files": {
+    "world.json": {
+     "id": "w1",
+     "name": "W",
+     "image_url": "media/cover.png"
+    },
+    "elements/character/a.json": {
+     "id": "ana",
+     "name": "Ana"
+    },
+    "media/cover.png": {
+     "raw": "PNG"
+    }
+   },
+   "carries": [
+    "elements/character/a.json",
+    "media/cover.png",
+    "world.json"
+   ],
+   "hidden": [],
+   "left_out": []
+  }
+ ]
+}

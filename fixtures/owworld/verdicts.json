@@ -1,7 +1,7 @@
 {
   "set": "owworld-conformance",
   "generated_by": "generate.py",
-  "spec": "folder format spec section 4.7, the archive (drafted 2026-10-22), on 0.3.12; tests OW-1..OW-22; OW-23, the share, section 4.8 (ruled 2026-11-23); OW-24, which folders under spatial/ a reader serves, section 4.8 (ruled 2026-11-25); OW-25, an element file nested past 200 not read (ruled 2026-11-25)",
+  "spec": "folder format spec section 4.7, the archive (drafted 2026-10-22), on 0.3.12; tests OW-1..OW-22; OW-23, the share, section 4.8 (ruled 2026-11-23, its two files of one id and its media/ 2027-01-01); OW-24, which folders under spatial/ a reader serves, section 4.8 (ruled 2026-11-25); OW-25, an element file nested past 200 not read (ruled 2026-11-25)",
   "notes": [
     "reader: what a reader does with the file (accept, or refuse with `reason`). Every reader runner checks this field.",
     "writer: whether the file is one a conforming writer may emit as a portable .owworld, checked against `source` (every source file present byte-exact) and the writer's MUST rules (only the folder's parts, a marker only in its shape, no api, 1980 stamps, UTF-8 byte order, methods 0 and 8). A SHOULD never makes it refuse; `should` names one a fixture breaks. Only a reference checker checks it; the role says which side the test is about.",
@@ -12,8 +12,8 @@
     "budget: reader verdicts hold for a reader whose budget is the floor (`floor`: 500,000 entries, 2 GiB). A reader whose budget is larger reads the fixtures marked `budget: floor` with the floor's budget; one whose budget is smaller fails the floor cases (pass-OW-15-floor, pass-OW-15-floor-bytes).",
     "source: a fixture's writer verdict is checked against `source` unless it names one of `sources` (the private case's world, OW-8). A source's `private` lists producers marked private in its RECORDS.json (section 4.5 rule 11): each one's directory is present whole and byte-exact, or absent whole; the manifest itself travels byte-exact either way.",
     "side: on the private case, which side of the export the file is: `default` (private records left out) or `asked` (the caller asked for them). Both are files a conforming writer emits; which one depends on the call, not the bytes.",
-    "side, on the share case (OW-23, section 4.8, source `hidden`): `share` (includeHidden false) or `copy` (the default). A source's `hidden` and `unread` are the two sets of paths a share leaves out whole: the hidden ones for their mark, the unread ones because the folder reader would not serve them as an element (it could not read them, or they are no element file) or a second file holds the same id. On a `share` side each is absent; on a `copy` side each is present byte-exact.",
-    "left_out: on the share side a writer emits, the two sets of paths its report names, inside the world: `hidden` and, counted apart, `unread`. A writer runner compares its own report with it; the shape of each writer's report stays its own.",
+    "side, on the share case (OW-23, section 4.8, source `hidden`): `share` (includeHidden false) or `copy` (the default). A source's `hidden`, `unread` and `media` are the three sets of paths a share leaves out whole: the hidden ones for their mark, the unread ones because the folder reader would not serve them as an element (it could not read them, they are no element file, or another file of the same id is the one it serves), or because one of several files with the same id is hidden, and then none of them travels, while with none hidden the one the reader serves does; the media ones because nothing that travels names them. On a `share` side each is absent; on a `copy` side each is present byte-exact.",
+    "left_out: on the share side a writer emits, the three sets of paths its report names, inside the world: `hidden` and, each counted apart, `unread` and `media`. A writer runner compares its own report with it; the shape of each writer's report stays its own.",
     "left_out on a reader case (OW-25): the element files a reader leaves out of the world it reads, by reason, inside the world (`too_deep`: any object or array past 200, the file's top object at 1); an empty list says the reader leaves none out for that reason. A reader runner compares the files it left out with it; the world is accepted either way.",
     "left_out on the junk case (OW-4, `junk`): the paths inside the world with a segment that is exactly __MACOSX, .DS_Store or Thumbs.db, which a reader leaves out of what it holds, at any depth. Source `junk` holds them, and lists them as `junk`: a writer never emits one, and every other file of the source travels byte-exact."
   ],
@@ -114,6 +114,9 @@
         "elements/character/pair-b--0000ab08.json",
         "elements/character/torn--0000ab06.json",
         "elements/vessel/skiff--0000ab0b.json"
+      ],
+      "media": [
+        "media/a.png"
       ],
       "files": {
         "elements/character/ana--0000ab01.json": "1fb89188a024f91cf4ce2ef88c04fcd62ac7bd6a3162f7706f1387e718a4d1bf",
@@ -1291,7 +1294,7 @@
       "role": "writer",
       "reader": "accept",
       "writer": "accept",
-      "rule": "Writer, a share (includeHidden false): nothing under elements/ travels but a file the folder reader serves as an element with no mark. The hidden element's file is left out whole and named as hidden; the file cut short, the notes.txt, the hidden file moved into old/, both files of the id two files hold and the element in a folder that is not one of the 22 types are left out whole and named apart, as unread.",
+      "rule": "Writer, a share (includeHidden false): nothing under elements/ travels but a file the folder reader serves as an element with no mark. The hidden element's file is left out whole and named as hidden; the file cut short, the notes.txt, the hidden file moved into old/, both files of the id two files hold, one of them hidden, and the element in a folder that is not one of the 22 types are left out whole and named apart, as unread. media/a.png, which no value in the world names, is left out and named apart again, as media.",
       "source": "hidden",
       "side": "share",
       "left_out": {
@@ -1305,10 +1308,13 @@
           "elements/character/pair-b--0000ab08.json",
           "elements/character/torn--0000ab06.json",
           "elements/vessel/skiff--0000ab0b.json"
+        ],
+        "media": [
+          "media/a.png"
         ]
       },
-      "sha256": "11a577b054b87cc8e7d66f8070d791d413f3ab7527d4de82a9d19abbf5d1e856",
-      "bytes": 2424
+      "sha256": "675473865456ed76e9c47ef82a05cb054c13ac78d664b3f24bd9415ebbafd0c6",
+      "bytes": 2241
     },
     {
       "file": "pass-OW-23-copy-carries-unread.owworld",
@@ -1316,7 +1322,7 @@
       "role": "writer",
       "reader": "accept",
       "writer": "accept",
-      "rule": "Writer, a copy (the default): all ten files under elements/, the seven the share leaves out among them, travel byte for byte, the cut one included, since a copy is how a person moves their own world, broken file and all. Nothing is reported left out.",
+      "rule": "Writer, a copy (the default): all ten files under elements/, the seven the share leaves out among them, and media/a.png travel byte for byte, the cut one included, since a copy is how a person moves their own world, broken file and all. Nothing is reported left out.",
       "source": "hidden",
       "side": "copy",
       "sha256": "bf02ce9ee885bea0d677d917bc83dda4e8b4833595818cdb5140ce2ac6f2ef05",
@@ -1331,8 +1337,8 @@
       "rule": "Writer, a share: the file cut short after its mark carried; a writer that read a refusal as 'no element' made it. A file whose mark cannot be read never travels in a share.",
       "source": "hidden",
       "side": "share",
-      "sha256": "3f1b2e7f7ca3e411f519e869c1ae3a8849ff2bdd7626ee28c55f09be68b205e9",
-      "bytes": 2653
+      "sha256": "5dcdc24e9c6651f0af86933e19b396d816f5ff935e706ee76e38dd847a13efb5",
+      "bytes": 2470
     },
     {
       "file": "fail-OW-23-share-carries-hidden.owworld",
@@ -1343,8 +1349,8 @@
       "rule": "Writer, a share: the whole hidden element's file carried; the mark keeps it out.",
       "source": "hidden",
       "side": "share",
-      "sha256": "39f9df63b670ea3d57f7ed7ad84f3b3294fa026949939835ac35e964649f2ae9",
-      "bytes": 2683
+      "sha256": "22f9a3712d5abbdacf7e1cba803ee8a393635ac659c94fcb1687d02c6aeaebf7",
+      "bytes": 2500
     },
     {
       "file": "fail-OW-23-share-carries-moved.owworld",
@@ -1355,8 +1361,8 @@
       "rule": "Writer, a share: another hidden element's file (Kept, ab07), moved by hand into old/, carried, since no folder reader serves it; a share carries under elements/ only an element it read with no mark.",
       "source": "hidden",
       "side": "share",
-      "sha256": "d3653fb3e858183e8e890add1323b51a05921b3ebbdd7cccc84a6bc2d20f0085",
-      "bytes": 2685
+      "sha256": "939acfbf73a2f0dc08b9ccc8e65c3cfe3546cc0d9ea92d9d1b18d044f422b97f",
+      "bytes": 2502
     },
     {
       "file": "fail-OW-23-share-carries-notes.owworld",
@@ -1367,8 +1373,8 @@
       "rule": "Writer, a share: the notes.txt in the type folder carried; a file of another kind under elements/ is left out with the unread.",
       "source": "hidden",
       "side": "share",
-      "sha256": "41ea479cc05ab3cec1a5ef234232b89137d63963503ff98c5fbd76313f00a730",
-      "bytes": 2639
+      "sha256": "167f83d528e249eab55e78acd70b8ba4231981365442ea07b53cd91ddfcc8e50",
+      "bytes": 2456
     },
     {
       "file": "fail-OW-23-share-carries-twin.owworld",
@@ -1376,11 +1382,11 @@
       "role": "writer",
       "reader": "accept",
       "writer": "refuse",
-      "rule": "Writer, a share: the unmarked file of an id two files hold carried, because it sorts first and a reader serves it with no mark while the hidden file after it is skipped. With two files for one id the share cannot say which mark is the element's, so it carries neither.",
+      "rule": "Writer, a share: the unmarked file of an id two files hold carried, because it sorts first and a reader serves it with no mark while the hidden file after it is skipped. With one of the two files hidden the share cannot say which mark is the element's, so it carries neither; with none of them hidden the one the reader serves would travel.",
       "source": "hidden",
       "side": "share",
-      "sha256": "3d14536c777e1b9b53832479d4b6aee06036063f70aa590279e0afe5200cb566",
-      "bytes": 2663
+      "sha256": "c6ccb7e3f7a808e34f2ec89c50aa2b0606af72ce9ec5530c45b9594cd9406c9b",
+      "bytes": 2480
     },
     {
       "file": "fail-OW-23-share-carries-untyped.owworld",
@@ -1391,8 +1397,20 @@
       "rule": "Writer, a share: an element in elements/vessel/, a folder that is not one of the 22 types, carried; such a folder is unread on a share.",
       "source": "hidden",
       "side": "share",
-      "sha256": "8a4ea219edac7fc018cb14d82f5457a0f5c2e77367d0b456eb33f388530adb0f",
-      "bytes": 2660
+      "sha256": "6d6625e0bb4a1912a85951cf4447bbfbaab3be4ec396d98982a2fa864d57e2ef",
+      "bytes": 2477
+    },
+    {
+      "file": "fail-OW-23-share-carries-media.owworld",
+      "test": "OW-23",
+      "role": "writer",
+      "reader": "accept",
+      "writer": "refuse",
+      "rule": "Writer, a share: media/a.png carried though nothing in the world names it. A file of media/ travels in a share only where a value of an element that travels, or of world.json, names its path, or as the picture of a Map that travels.",
+      "source": "hidden",
+      "side": "share",
+      "sha256": "11a577b054b87cc8e7d66f8070d791d413f3ab7527d4de82a9d19abbf5d1e856",
+      "bytes": 2424
     },
     {
       "file": "pass-OW-24-spatial-untyped.owworld",

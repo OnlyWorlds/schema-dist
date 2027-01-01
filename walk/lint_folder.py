@@ -64,7 +64,9 @@ from pathlib import Path
 
 # The folder format's version this lint was written against: the folder spec's
 # own version line, the one source. It moves when the spec's version moves, and
-# publish_dist.py writes the dist README's version sentence from it. 0.3.34
+# publish_dist.py writes the dist README's version sentence from it. 0.3.35 (2027-01-01, serial
+# 181) says what a world file made for somebody else carries (the README's "Handing a world on"):
+# a rule of the file's writer, and nothing in a folder changes by it. 0.3.34
 # (2026-12-20, serial 169) says a path with a segment that is exactly `__MACOSX`, `.DS_Store` or
 # `Thumbs.db`, compared as written, is never part of a world at any depth: a reader ignores it and a
 # writer never emits it. This lint passes over a file under such a folder as it passes over one
@@ -116,7 +118,7 @@ from pathlib import Path
 # this lint reads no prose and gained no check. 0.3.22 (2026-11-12) says what a draft
 # world is and that a writer adds no `world` key to an element file (already reported
 # as no field of its type).
-FORMAT_VERSION = "0.3.34"
+FORMAT_VERSION = "0.3.35"
 # The three names an operating system writes into a folder a person opens or zips (folder spec
 # 4.7, OW-4, 0.3.34): a path with a segment that is exactly one of them, compared as written, is
 # never part of a world at any depth.
