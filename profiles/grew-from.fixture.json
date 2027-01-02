@@ -1,0 +1,4742 @@
+{
+  "profile": "grew-from",
+  "profile_page": "profiles/grew-from.md",
+  "notes": [
+    "cases: world is the World's own record; where it has no id, the reader knows none. elements is all a reader finds in the world it reads, as bodies carry them (type is the type's word, in lowercase). may_not_show lists the ids of those among them that this reader may not show whoever asks; why it may not is another page's. ask is what is asked about: an element, by type and id, or the string world for the World itself. want is the seeds a reader gives for it, compared as a set: the order carries nothing, and a seed given twice is a seed too many.",
+    "want, a seed in this world: element, its type and id, and part where there is one. want, any other seed: what, and words, by, part and at, each where it is there. No seed has both element and what.",
+    "want, an at: an object with one key. press holds an at that can be pressed, text one that is text; either way the value is the entry's own string, trimmed.",
+    "An empty want says that the reader gives no seed, never that there is none. A reader that tells of an entry it may not give (\"a seed you may not see\", a count) fails the case.",
+    "from: the sentences of the page that yield the answer, word for word. beyond, on a case that has it: the sentence of another page the answer rests on too. Both are prose for the reader of the fixture, never an input.",
+    "Some strings hold white space and control characters, written as JSON escapes: read the file with a JSON reader, never by eye.",
+    "What a reader says beside a seed (the element's name, its own words for the line, where a press goes) is its own, and no case asks for it."
+  ],
+  "cases": [
+    {
+      "name": "an outside seed with all five keys",
+      "from": [
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "words": "Nobody came in by it.",
+              "by": "Odile Farr, a person",
+              "part": "the way she stands",
+              "at": "https://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "words": "Nobody came in by it.",
+          "by": "Odile Farr, a person",
+          "part": "the way she stands",
+          "at": {
+            "press": "https://example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "an outside seed with every key but what says nothing",
+      "from": [
+        "Without a `what` it says nothing."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "words": "Nobody came in by it.",
+              "by": "Odile Farr, a person",
+              "part": "the way she stands",
+              "at": "https://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a key the page does not name is not given",
+      "from": [
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "mood": "grey"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        }
+      ]
+    },
+    {
+      "name": "a seed in this world",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a seed in this world with no part",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "what, words and by beside a seed in this world are not given",
+      "from": [
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a seed in this world by the spelling with the world's id",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a seed in this world with both ids in upper case",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "beyond": [
+        "address.md: \"A reader reads their hex in either case\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://3F2A9C10-5B7E-4D21-9A44-C1D2E3F40516/location/B2D5F8A1-3C4E-4F60-9B7C-0D1E2F3A4B5C",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a moment on a seed in this world changes nothing",
+      "from": [
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on.",
+        "A moment or a lens in the address changes nothing."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c@-12",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a lens on a seed in this world changes nothing",
+      "from": [
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on.",
+        "A moment or a lens in the address changes nothing."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c?lens=f6b9dce5-7082-43a4-9fb0-4b5c6d7e8f90",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a seed in this world the reader does not find",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/d4f7bac3-5e60-4182-9d9e-2f3a4b5c6d7e",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an id the reader finds under another type",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://narrative/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a seed the reader may not show",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a seed the reader may not show, with its part alone",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an element whose own id is in upper case is not the one an address names",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "beyond": [
+        "address.md: \"an element whose own `id` is not lowercase is not the element a lowercase id names\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/B2D5F8A1-3C4E-4F60-9B7C-0D1E2F3A4B5C",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "B2D5F8A1-3C4E-4F60-9B7C-0D1E2F3A4B5C",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an entry that names the element it stands on",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://character/a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an entry that names the element it stands on, by the world's id and with a moment",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on.",
+        "A moment or a lens in the address changes nothing."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/character/a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b@5",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: a type that is none of the 22",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://dragon/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: a full stop after the id",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c.",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: a type in upper case",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://Location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: a world's short name for its id",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://reed-coast/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: another world's id and a full stop at the end",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f.",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: OW in upper case",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "OW://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: a sentence",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "see ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: a Markdown link",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "[the mill](ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c)",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: a web link that carries one",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://example.org/go?to=ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an at with ow:// in it that is no address: another scheme that ends in ow://",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "flow://board/12",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an id and nothing more says nothing, in each of five spellings",
+      "from": [
+        "An id and nothing more points into this world too: in either letter case, with its hyphens or without, alone, in braces or after `urn:uuid:`.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "B2D5F8A1-3C4E-4F60-9B7C-0D1E2F3A4B5C",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "b2d5f8a13c4e4f609b7c0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "{b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c}",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "urn:uuid:b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show, and nothing more: as it is",
+      "from": [
+        "An id and nothing more points into this world too: in either letter case, with its hyphens or without, alone, in braces or after `urn:uuid:`.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show, and nothing more: in capitals",
+      "from": [
+        "An id and nothing more points into this world too: in either letter case, with its hyphens or without, alone, in braces or after `urn:uuid:`.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "B2D5F8A1-3C4E-4F60-9B7C-0D1E2F3A4B5C",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show, and nothing more: without hyphens",
+      "from": [
+        "An id and nothing more points into this world too: in either letter case, with its hyphens or without, alone, in braces or after `urn:uuid:`.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "b2d5f8a13c4e4f609b7c0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show, and nothing more: in braces",
+      "from": [
+        "An id and nothing more points into this world too: in either letter case, with its hyphens or without, alone, in braces or after `urn:uuid:`.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "{b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c}",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show, and nothing more: after urn:uuid:",
+      "from": [
+        "An id and nothing more points into this world too: in either letter case, with its hyphens or without, alone, in braces or after `urn:uuid:`.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "urn:uuid:b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "this world itself is no element of it",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "the coast before anyone lived there",
+              "at": "ow://3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "no world id known: an address with a world's id names an element of this world",
+      "from": [
+        "A reader that cannot tell its own world's id (it knows none, or one that is not written as the address profile writes ids) takes an address with any world's id for one of this world.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "no world id known: an address with a world's id and an element the reader does not find",
+      "from": [
+        "A reader that cannot tell its own world's id (it knows none, or one that is not written as the address profile writes ids) takes an address with any world's id for one of this world.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "no world id known: a site link with a world's id names an element of this world",
+      "from": [
+        "A reader that cannot tell its own world's id (it knows none, or one that is not written as the address profile writes ids) takes an address with any world's id for one of this world.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "the World's id is no id: an address with a world's id names an element of this world",
+      "from": [
+        "A reader that cannot tell its own world's id (it knows none, or one that is not written as the address profile writes ids) takes an address with any world's id for one of this world.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "reed-coast",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "the World's id is in capitals: an address with a world's id names an element of this world",
+      "from": [
+        "A reader that cannot tell its own world's id (it knows none, or one that is not written as the address profile writes ids) takes an address with any world's id for one of this world.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "3F2A9C10-5B7E-4D21-9A44-C1D2E3F40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "an element of another world",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "Two are not meant: one that is as a whole an address that holds another world's id, and a link to a file on `media.onlyworlds.com`.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "the ferryman of another coast",
+              "by": "his maker",
+              "part": "her patience",
+              "at": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "the ferryman of another coast",
+          "by": "his maker",
+          "part": "her patience",
+          "at": {
+            "press": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f"
+          }
+        }
+      ]
+    },
+    {
+      "name": "an element of another world whose type and id this world has too",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "Two are not meant: one that is as a whole an address that holds another world's id, and a link to a file on `media.onlyworlds.com`.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a mill on another coast",
+              "at": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a mill on another coast",
+          "at": {
+            "press": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "an address into another world is given as it is written",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "Two are not meant: one that is as a whole an address that holds another world's id, and a link to a file on `media.onlyworlds.com`.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a mill on another coast",
+              "at": "ow://7B1E0D52-8C33-4F6A-B0E9-2A4C6D8E0F13/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c@302?lens=f6b9dce5-7082-43a4-9fb0-4b5c6d7e8f90"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a mill on another coast",
+          "at": {
+            "press": "ow://7B1E0D52-8C33-4F6A-B0E9-2A4C6D8E0F13/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c@302?lens=f6b9dce5-7082-43a4-9fb0-4b5c6d7e8f90"
+          }
+        }
+      ]
+    },
+    {
+      "name": "another world itself",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "Two are not meant: one that is as a whole an address that holds another world's id, and a link to a file on `media.onlyworlds.com`.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a world of ferries",
+              "at": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a world of ferries",
+          "at": {
+            "press": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a site link with this world's id is a seed in this world",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a site link to an element the reader may not show",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a site link with this world's id and an ow:// after its address",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c?from=ow://character/a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "a site link with another world's id and an ow:// after its address",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "Two are not meant: one that is as a whole an address that holds another world's id, and a link to a file on `media.onlyworlds.com`.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a mill on another coast",
+              "at": "https://www.onlyworlds.com/w/7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c?from=ow://character/a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a mill on another coast",
+          "at": {
+            "press": "https://www.onlyworlds.com/w/7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c?from=ow://character/a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a site link the reader cannot answer says nothing, in each of five spellings",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c/",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "https://onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "http://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "https://www.OnlyWorlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "https://www.onlyworlds.com/w/reed-coast/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a site link to an element the reader may not show, with a slash at the end",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c/",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a site link to an element the reader may not show, with no www.",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a site link to an element the reader may not show, with http",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "http://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a site link to an element the reader may not show, with the site's name in capitals",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.OnlyWorlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a site link to an element the reader may not show, with a world's short name for its id",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/w/reed-coast/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the owner's page of an element the reader may not show",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://www.onlyworlds.com/account/worlds/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/elements/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the links of the site's own tools are no address, and say nothing",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "onlyworlds://element/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "https://atlas.onlyworlds.com/#/open/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/element/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "https://maps.onlyworlds.com/?world=3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516&element=b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "OnlyWorlds://element/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "at": "https://www.onlyworlds.com/account/worlds/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/elements/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the MCP server's name for an element the reader may not show",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on.",
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "onlyworlds://element/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "Atlas's link for an element the reader may not show",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on.",
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://atlas.onlyworlds.com/#/open/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/element/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the mapper's link for an element the reader may not show",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on.",
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "https://maps.onlyworlds.com/?world=3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516&element=b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a picture on the site's media host, with an id in its name, is any other seed",
+      "from": [
+        "Two are not meant: one that is as a whole an address that holds another world's id, and a link to a file on `media.onlyworlds.com`.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "https://media.onlyworlds.com/pictures/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f.png"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "press": "https://media.onlyworlds.com/pictures/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f.png"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a world by its short name alone has no id in it, and is any other seed",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a world of reeds",
+              "at": "https://www.onlyworlds.com/w/reed-coast"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a world of reeds",
+          "at": {
+            "press": "https://www.onlyworlds.com/w/reed-coast"
+          }
+        }
+      ]
+    },
+    {
+      "name": "this world's own page on the site",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "the coast before anyone lived there",
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a site link with another world's id that is no address",
+      "from": [
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a mill on another coast",
+              "at": "https://www.onlyworlds.com/w/7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/location/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f/"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "somebody else's link with the id of an element the reader may show is any other seed",
+      "from": [
+        "An id and nothing more points into this world too: in either letter case, with its hyphens or without, alone, in braces or after `urn:uuid:`.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written.",
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "https://example.org/items/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "press": "https://example.org/items/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "somebody else's link with the id of an element the reader may not show",
+      "from": [
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "https://example.org/items/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show inside a what",
+      "from": [
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "the mill b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show inside words, by or part",
+      "from": [
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "words": "the mill (b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c)"
+            },
+            {
+              "what": "an ink drawing of a closed gate",
+              "by": "the mill (b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c)"
+            },
+            {
+              "what": "an ink drawing of a closed gate",
+              "part": "the mill (b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c)"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "the id of an element the reader may not show inside a what, in capitals",
+      "from": [
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "beyond": [
+        "address.md: \"A reader reads an id in either case, and takes it in lowercase, in two places: an address, as this page reads one, and a text that a page says is searched for ids\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "the mill B2D5F8A1-3C4E-4F60-9B7C-0D1E2F3A4B5C"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a seed in this world with the id of an element the reader may not show inside its part",
+      "from": [
+        "An entry that has in it, in any of the five keys, the id of an element the reader knows and may not show says nothing, whatever else it is."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": "what she says of d4f7bac3-5e60-4182-9d9e-2f3a4b5c6d7e"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        },
+        {
+          "type": "narrative",
+          "id": "d4f7bac3-5e60-4182-9d9e-2f3a4b5c6d7e",
+          "name": "The Ferry Night"
+        }
+      ],
+      "may_not_show": [
+        "d4f7bac3-5e60-4182-9d9e-2f3a4b5c6d7e"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a seed that is still a proposal, which this reader may not show",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill",
+          "x_review_proposed": {
+            "by": "a guest",
+            "evidence": "the tide table"
+          }
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "asked about an element the reader may not show",
+      "from": [
+        "Asked about an element it does not find or may not show, it gives none, and does not say which."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a hymn hummed in the kitchen"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [
+        "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "asked about an element the reader does not find",
+      "from": [
+        "Asked about an element it does not find or may not show, it gives none, and does not say which."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a hymn hummed in the kitchen"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "d4f7bac3-5e60-4182-9d9e-2f3a4b5c6d7e"
+      },
+      "want": []
+    },
+    {
+      "name": "an http link is text",
+      "from": [
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space.",
+        "Any other is text."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "http://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "text": "http://example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a javascript link is text",
+      "from": [
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space.",
+        "Any other is text."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "javascript:alert(1)"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "text": "javascript:alert(1)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a link with HTTPS in upper case is text",
+      "from": [
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space.",
+        "Any other is text."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "HTTPS://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "text": "HTTPS://example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a link inside a sentence is text",
+      "from": [
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space.",
+        "Any other is text."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "see https://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "text": "see https://example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a link with one slash is text",
+      "from": [
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space.",
+        "Any other is text."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "https:/example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "text": "https:/example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "https:// with nothing after it is text",
+      "from": [
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space.",
+        "Any other is text."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "https://"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "text": "https://"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a link with a space in it is text",
+      "from": [
+        "The `at` of such a seed when it begins with `ow://` or `https://`, has something after that, and holds no white space.",
+        "Any other is text."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "at": "https://example.org/the gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "at": {
+            "text": "https://example.org/the gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "all five values are trimmed",
+      "from": [
+        "A key's value is read trimmed, as the room profile defines trimmed."
+      ],
+      "beyond": [
+        "room.md: \"trimmed is the value with leading and trailing whitespace removed, nothing inside it touched, whitespace being exactly the code points with Unicode's White_Space property\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "\u3000\t\u0085 an ink drawing of a closed gate\u00a0\n\u2028",
+              "words": "\u3000\t\u0085 Nobody came in by it.\u00a0\n\u2028",
+              "by": "\u3000\t\u0085 Odile Farr, a person\u00a0\n\u2028",
+              "part": "\u3000\t\u0085 the way she stands\u00a0\n\u2028",
+              "at": "\u3000\t\u0085 https://example.org/gate\u00a0\n\u2028"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "words": "Nobody came in by it.",
+          "by": "Odile Farr, a person",
+          "part": "the way she stands",
+          "at": {
+            "press": "https://example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "the at and the part of a seed in this world are trimmed",
+      "from": [
+        "A key's value is read trimmed, as the room profile defines trimmed.",
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on."
+      ],
+      "beyond": [
+        "room.md: \"trimmed is the value with leading and trailing whitespace removed, nothing inside it touched, whitespace being exactly the code points with Unicode's White_Space property\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "\u3000\t\u0085 ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c\u00a0\n\u2028",
+              "part": "\u3000\t\u0085 her patience\u00a0\n\u2028"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "each of the 25 white space characters is trimmed",
+      "from": [
+        "A key's value is read trimmed, as the room profile defines trimmed."
+      ],
+      "beyond": [
+        "room.md: \"trimmed is the value with leading and trailing whitespace removed, nothing inside it touched, whitespace being exactly the code points with Unicode's White_Space property\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "\t\n\u000b\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000an ink drawing of a closed gate\t\n\u000b\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        }
+      ]
+    },
+    {
+      "name": "a byte order mark (U+FEFF) is no white space and stays, in all five",
+      "from": [
+        "A key's value is read trimmed, as the room profile defines trimmed.",
+        "Any other is text."
+      ],
+      "beyond": [
+        "room.md: \"trimmed is the value with leading and trailing whitespace removed, nothing inside it touched, whitespace being exactly the code points with Unicode's White_Space property\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "\ufeffan ink drawing of a closed gate",
+              "words": "\ufeffNobody came in by it.",
+              "by": "\ufeffOdile Farr, a person",
+              "part": "\ufeffthe way she stands",
+              "at": "\ufeffhttps://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "\ufeffan ink drawing of a closed gate",
+          "words": "\ufeffNobody came in by it.",
+          "by": "\ufeffOdile Farr, a person",
+          "part": "\ufeffthe way she stands",
+          "at": {
+            "text": "\ufeffhttps://example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a unit separator (U+001F) is no white space and stays, in all five",
+      "from": [
+        "A key's value is read trimmed, as the room profile defines trimmed.",
+        "Any other is text."
+      ],
+      "beyond": [
+        "room.md: \"trimmed is the value with leading and trailing whitespace removed, nothing inside it touched, whitespace being exactly the code points with Unicode's White_Space property\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "\u001fan ink drawing of a closed gate",
+              "words": "\u001fNobody came in by it.",
+              "by": "\u001fOdile Farr, a person",
+              "part": "\u001fthe way she stands",
+              "at": "\u001fhttps://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "\u001fan ink drawing of a closed gate",
+          "words": "\u001fNobody came in by it.",
+          "by": "\u001fOdile Farr, a person",
+          "part": "\u001fthe way she stands",
+          "at": {
+            "text": "\u001fhttps://example.org/gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "with a byte order mark before it an ow:// is no address",
+      "from": [
+        "A key's value is read trimmed, as the room profile defines trimmed.",
+        "An `at` points into this world when it has `ow://` or `onlyworlds://` anywhere in it, or `onlyworlds.com` and an id, in any letter case.",
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "beyond": [
+        "room.md: \"trimmed is the value with leading and trailing whitespace removed, nothing inside it touched, whitespace being exactly the code points with Unicode's White_Space property\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "\ufeffow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "nothing inside a value is touched",
+      "from": [
+        "A key's value is read trimmed, as the room profile defines trimmed."
+      ],
+      "beyond": [
+        "room.md: \"trimmed is the value with leading and trailing whitespace removed, nothing inside it touched, whitespace being exactly the code points with Unicode's White_Space property\""
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "words": " One line,\n\n  and  another. "
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "words": "One line,\n\n  and  another."
+        }
+      ]
+    },
+    {
+      "name": "a what that is no string, null, empty or white space is as if left out",
+      "from": [
+        "One that is no string, or is empty once trimmed, is as if left out.",
+        "Without a `what` it says nothing."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": 7,
+              "words": "Nobody came in by it.",
+              "by": "Odile Farr, a person",
+              "part": "the way she stands",
+              "at": "https://example.org/gate"
+            },
+            {
+              "what": null,
+              "words": "Nobody came in by it.",
+              "by": "Odile Farr, a person",
+              "part": "the way she stands",
+              "at": "https://example.org/gate"
+            },
+            {
+              "what": "",
+              "words": "Nobody came in by it.",
+              "by": "Odile Farr, a person",
+              "part": "the way she stands",
+              "at": "https://example.org/gate"
+            },
+            {
+              "what": " \u3000\u0085",
+              "words": "Nobody came in by it.",
+              "by": "Odile Farr, a person",
+              "part": "the way she stands",
+              "at": "https://example.org/gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "words, by, part and at that are no string are as if left out",
+      "from": [
+        "One that is no string, or is empty once trimmed, is as if left out."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "words": [
+                "Nobody came in by it."
+              ],
+              "by": 1802,
+              "part": true,
+              "at": [
+                "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        }
+      ]
+    },
+    {
+      "name": "words, by, part and at that are null are as if left out",
+      "from": [
+        "One that is no string, or is empty once trimmed, is as if left out."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "words": null,
+              "by": null,
+              "part": null,
+              "at": null
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        }
+      ]
+    },
+    {
+      "name": "words, by, part and at that are empty are as if left out",
+      "from": [
+        "One that is no string, or is empty once trimmed, is as if left out."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "words": "",
+              "by": "",
+              "part": "",
+              "at": ""
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        }
+      ]
+    },
+    {
+      "name": "words, by, part and at that are white space are as if left out",
+      "from": [
+        "One that is no string, or is empty once trimmed, is as if left out."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "words": " \u3000\u0085",
+              "by": " \u3000\u0085",
+              "part": " \u3000\u0085",
+              "at": " \u3000\u0085"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        }
+      ]
+    },
+    {
+      "name": "the part of a seed in this world that is no string is as if left out",
+      "from": [
+        "One that is no string, or is empty once trimmed, is as if left out.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": 3
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a value that is a string",
+      "from": [
+        "The value is a list; anything else says nothing"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": "an ink drawing of a closed gate"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a value that is one entry, not in a list",
+      "from": [
+        "The value is a list; anything else says nothing"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": {
+            "what": "an ink drawing of a closed gate"
+          }
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a value that is null",
+      "from": [
+        "The value is a list; anything else says nothing"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": null
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a value that is a list written out as a string",
+      "from": [
+        "The value is a list; anything else says nothing"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": "[{\"what\": \"an ink drawing of a closed gate\"}]"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "a bad entry first: a string",
+      "from": [
+        "and so does an entry that is no object"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            "a song",
+            {
+              "what": "a hymn hummed in the kitchen"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "a bad entry last: a string",
+      "from": [
+        "and so does an entry that is no object"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a hymn hummed in the kitchen"
+            },
+            "a song"
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "a bad entry first: null",
+      "from": [
+        "and so does an entry that is no object"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            null,
+            {
+              "what": "a hymn hummed in the kitchen"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "a bad entry last: null",
+      "from": [
+        "and so does an entry that is no object"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a hymn hummed in the kitchen"
+            },
+            null
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "a bad entry first: a list with an object in it",
+      "from": [
+        "and so does an entry that is no object"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            [
+              {
+                "what": "a song"
+              }
+            ],
+            {
+              "what": "a hymn hummed in the kitchen"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "a bad entry last: a list with an object in it",
+      "from": [
+        "and so does an entry that is no object"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a hymn hummed in the kitchen"
+            },
+            [
+              {
+                "what": "a song"
+              }
+            ]
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "a bad entry first: a seed the reader may not show",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            },
+            {
+              "what": "a hymn hummed in the kitchen"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "a bad entry last: a seed the reader may not show",
+      "from": [
+        "**In every other case the entry says nothing**, and a reader does not tell that there is a seed: an `at` that is no address, an address with a world's slug in it, a tool's own link, the address of this world itself, an id alone, an element the reader does not find or may not show, the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a hymn hummed in the kitchen"
+            },
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "what": "the old mill by the weir",
+              "words": "It never stopped turning.",
+              "by": "the miller's son, a person",
+              "part": "her patience"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [
+        "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+      ],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "one element by three spellings, a moment and a lens is one seed",
+      "from": [
+        "A reader gives an element's seeds as a set.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on.",
+        "A moment or a lens in the address changes nothing."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            },
+            {
+              "at": "ow://3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            },
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c@5"
+            },
+            {
+              "at": "https://www.onlyworlds.com/w/3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516/location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c@5?lens=f6b9dce5-7082-43a4-9fb0-4b5c6d7e8f90"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "two entries for one element that differ only in what is not given are one seed",
+      "from": [
+        "A reader gives an element's seeds as a set.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": "her patience",
+              "what": "the mill"
+            },
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": "her patience",
+              "words": "It never stopped turning."
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "two outside entries that differ in white space and the order of their keys are one seed",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed.",
+        "A key's value is read trimmed, as the room profile defines trimmed."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate",
+              "by": "Odile Farr, a person"
+            },
+            {
+              "by": " Odile Farr, a person\n",
+              "what": "an ink drawing of a closed gate "
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate",
+          "by": "Odile Farr, a person"
+        }
+      ]
+    },
+    {
+      "name": "two outside entries that differ in a key that is as if left out, or that the page does not name, are one seed",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed.",
+        "One that is no string, or is empty once trimmed, is as if left out.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate"
+            },
+            {
+              "what": "an ink drawing of a closed gate",
+              "by": 7
+            },
+            {
+              "what": "an ink drawing of a closed gate",
+              "part": " "
+            },
+            {
+              "what": "an ink drawing of a closed gate",
+              "mood": "grey"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        }
+      ]
+    },
+    {
+      "name": "two alike with another between them are one seed",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate"
+            },
+            {
+              "what": "a hymn hummed in the kitchen"
+            },
+            {
+              "what": "an ink drawing of a closed gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "an ink drawing of a closed gate"
+        },
+        {
+          "what": "a hymn hummed in the kitchen"
+        }
+      ]
+    },
+    {
+      "name": "two outside entries with one what and another by are two seeds",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a lullaby",
+              "by": "her mother"
+            },
+            {
+              "what": "a lullaby",
+              "by": "a neighbour"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a lullaby",
+          "by": "her mother"
+        },
+        {
+          "what": "a lullaby",
+          "by": "a neighbour"
+        }
+      ]
+    },
+    {
+      "name": "two entries for one element with another part are two seeds",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": "her patience"
+            },
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+              "part": "her limp"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        },
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her limp"
+        }
+      ]
+    },
+    {
+      "name": "a what with a capital and one without are two seeds",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a lullaby"
+            },
+            {
+              "what": "A lullaby"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a lullaby"
+        },
+        {
+          "what": "A lullaby"
+        }
+      ]
+    },
+    {
+      "name": "one letter with an accent and a letter with the accent after it are two seeds",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a café song"
+            },
+            {
+              "what": "a cafe\u0301 song"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a café song"
+        },
+        {
+          "what": "a cafe\u0301 song"
+        }
+      ]
+    },
+    {
+      "name": "one element of another world by two spellings is two seeds",
+      "from": [
+        "Two that come out the same, key for key and character for character, are one seed.",
+        "The entry says its `what`, and with it `words`, `by`, `part` and `at`, each when it is there, trimmed and otherwise as written."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "what": "a ferryman",
+              "at": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f"
+            },
+            {
+              "what": "a ferryman",
+              "at": "https://www.onlyworlds.com/w/7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "what": "a ferryman",
+          "at": {
+            "press": "ow://7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f"
+          }
+        },
+        {
+          "what": "a ferryman",
+          "at": {
+            "press": "https://www.onlyworlds.com/w/7b1e0d52-8c33-4f6a-b0e9-2a4c6d8e0f13/character/e5a8cbd4-6f71-4293-8eaf-3a4b5c6d7e8f"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a seed's own seeds are its own",
+      "from": [
+        "An entry names what this came out of directly",
+        "what the seed itself grew from stands at the seed"
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn",
+          "x_grew_from": [
+            {
+              "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+            }
+          ]
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill",
+          "x_grew_from": [
+            {
+              "what": "an ink drawing of a closed gate"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "the World's own seed",
+      "from": [
+        "What stands on the World is read by the same rules, and is the world's."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast",
+        "x_grew_from": [
+          {
+            "what": "a page of notes kept in a tide table",
+            "by": "the harbour master"
+          }
+        ]
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn"
+        }
+      ],
+      "may_not_show": [],
+      "ask": "world",
+      "want": [
+        {
+          "what": "a page of notes kept in a tide table",
+          "by": "the harbour master"
+        }
+      ]
+    },
+    {
+      "name": "the World grew from an element of its own",
+      "from": [
+        "What stands on the World is read by the same rules, and is the world's.",
+        "**The seed** is an element, and with it `part`, when the whole `at` is the address of an element, without a world's slug, the reader finds an element of that type and id in the world it reads, it may show it, and it is not the element the entry stands on.",
+        "A reader gives neither `what` nor `words` nor `by`, whatever stands there."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast",
+        "x_grew_from": [
+          {
+            "at": "ow://location/b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+            "what": "the old mill by the weir",
+            "words": "It never stopped turning.",
+            "by": "the miller's son, a person",
+            "part": "her patience"
+          }
+        ]
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn"
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill"
+        }
+      ],
+      "may_not_show": [],
+      "ask": "world",
+      "want": [
+        {
+          "element": {
+            "type": "location",
+            "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c"
+          },
+          "part": "her patience"
+        }
+      ]
+    },
+    {
+      "name": "the World's seed is none of its elements'",
+      "from": [
+        "It is no seed of any one element."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast",
+        "x_grew_from": [
+          {
+            "what": "a page of notes kept in a tide table",
+            "by": "the harbour master"
+          }
+        ]
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn"
+        }
+      ],
+      "may_not_show": [],
+      "ask": {
+        "type": "character",
+        "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b"
+      },
+      "want": []
+    },
+    {
+      "name": "an element's seed is none of the World's",
+      "from": [
+        "What stands on the World is read by the same rules, and is the world's."
+      ],
+      "world": {
+        "id": "3f2a9c10-5b7e-4d21-9a44-c1d2e3f40516",
+        "name": "The Reed Coast"
+      },
+      "elements": [
+        {
+          "type": "character",
+          "id": "a1c4e7f0-2b3d-4e5f-8a6b-9c0d1e2f3a4b",
+          "name": "Ilse Varn"
+        },
+        {
+          "type": "location",
+          "id": "b2d5f8a1-3c4e-4f60-9b7c-0d1e2f3a4b5c",
+          "name": "The Low Mill",
+          "x_grew_from": [
+            {
+              "what": "a hymn hummed in the kitchen"
+            }
+          ]
+        }
+      ],
+      "may_not_show": [],
+      "ask": "world",
+      "want": []
+    }
+  ]
+}
