@@ -10,7 +10,8 @@
     {"name": "changed_by", "kind": "author", "meaning": "The world membership that last changed the element."},
     {"name": "changed_via", "kind": "author", "meaning": "The door the last change came through."},
     {"name": "changed_client", "kind": "author", "meaning": "The name the client gave itself on the last change."},
-    {"name": "doors", "kind": "author", "meaning": "The tools that have written the element, each with the time of its last write."}
+    {"name": "doors", "kind": "author", "meaning": "The tools that have written the element, each with the time of its last write."},
+    {"name": "came_in", "kind": "author", "meaning": "By which way the element came in."}
   ],
   "marks": [
     {"name": "hidden", "meaning": "Set on a hidden element, where the reader may see it."},

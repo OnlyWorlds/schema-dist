@@ -11,7 +11,7 @@ world's profile found three hundred of: `creature.characters`,
 `event.location`, `event.actor`), a value of the wrong shape for its kind, and
 a link that does not resolve inside the folder or resolves to the wrong type.
 Server-managed keys (`type`, `created_at`, `updated_at`, `change_seq`,
-`created_by`, `changed_by`, `changed_via`, `changed_client`, `doors`) and marks (`hidden` when
+`created_by`, `changed_by`, `changed_via`, `changed_client`, `doors`, `came_in`) and marks (`hidden` when
 it is true or false, `known_of` when it is true, `x_served_trimmed` when it is a list), the key a
 tool sends back (`left_out_seal` when it is a string that is not empty), the key a door derives
 (`date_labels` when it is an object), the folder format's own
@@ -128,7 +128,7 @@ OS_NAMES = ("__MACOSX", ".DS_Store", "Thumbs.db")
 # slug and the server-managed fields (elements/serialize.py READONLY_FIELDS
 # minus `world`, which bodies never carry). Extension prefixes as served.
 BODY_EXTRA_KEYS = {"type", "created_at", "updated_at", "change_seq", "created_by",
-                   "changed_by", "changed_via", "changed_client", "doors"}
+                   "changed_by", "changed_via", "changed_client", "doors", "came_in"}
 # The key a tool sends back with a write (server_fields.json's `sent_back`): an opaque string
 # naming, sealed, the ids left out of a copy served to a reader who is not served everything. A
 # file keeps it byte for byte with that copy's values; it must be a string, and a seal is never
